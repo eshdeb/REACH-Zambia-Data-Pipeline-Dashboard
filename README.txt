@@ -1,0 +1,2 @@
+REACH Zambia V02 • audited module-specific source guide and plot archive
+Extract entire ZIP and open START_DASHBOARD.html. No server or install. Current / selected plots default; Earlier versions archive is explicitly superseded or diagnostic. Source cards distinguish product links, local evidence, derived data and assumptions. All tables and figure assets retain original archive/member information. Preview search is not full CSV search. No new simulation or calibration performed. Only plots in accessible archived files can be recovered.
