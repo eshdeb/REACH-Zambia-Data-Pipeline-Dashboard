@@ -1,0 +1,53 @@
+district,variable,value,unit,source_id,status,limitation,lower,upper,approved_for_import
+Senanga,EarlyWarningPreparednessLevel,0.0,%,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,compoundwarningthreshold,0.4,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,earlywarningeffectiveness,40.0,%,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",0.0,40.0,False
+Senanga,earlywarningon,1.0,switch,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,floodwarningthreshold,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,generalwarningthreshold,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,heatwarningthreshold,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,severeextremelevel,0.75,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,warningbuildtime,7.0,days,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",3.0,14.0,False
+Senanga,warningdecaytime,30.0,days,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",14.0,60.0,False
+Senanga,warningmajorlevel,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,warningmemorytime,14.0,days,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",1.0,14.0,False
+Senanga,watchminorlevel,0.25,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Senanga,forecast_lead_days,7.0,days,ZRC,external precedent,"National flood EAP lead, not measured local forecast skill",1.0,10.0,False
+Senanga,warning_reach_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,action_uptake_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,forecast_detection_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,false_alerts_per_year,,alerts/year,,unresolved,No district-specific observation,,,False
+Senanga,infrastructure_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,funding_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,commodity_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,staff_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,service_continuity_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Senanga,action_cost_ZMW,,ZMW,,unresolved,No district-specific observation,,,False
+Senanga,SEN_LUI_warning_reach_pct,,%,,unresolved,No facility warning delivery records,,,False
+Senanga,SEN_MUM_warning_reach_pct,,%,,unresolved,No facility warning delivery records,,,False
+Sinazongwe,EarlyWarningPreparednessLevel,0.0,%,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,compoundwarningthreshold,0.4,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,earlywarningeffectiveness,40.0,%,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",0.0,40.0,False
+Sinazongwe,earlywarningon,1.0,switch,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,floodwarningthreshold,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,generalwarningthreshold,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,heatwarningthreshold,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,severeextremelevel,0.75,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,warningbuildtime,7.0,days,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",3.0,14.0,False
+Sinazongwe,warningdecaytime,30.0,days,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",14.0,60.0,False
+Sinazongwe,warningmajorlevel,0.5,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,warningmemorytime,14.0,days,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",1.0,14.0,False
+Sinazongwe,watchminorlevel,0.25,dimensionless index,MODEL,original uncalibrated,"Ranges are analyst-selected scenario bounds, not confidence intervals",,,False
+Sinazongwe,forecast_lead_days,7.0,days,ZRC,external precedent,"National flood EAP lead, not measured local forecast skill",1.0,10.0,False
+Sinazongwe,warning_reach_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,action_uptake_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,forecast_detection_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,false_alerts_per_year,,alerts/year,,unresolved,No district-specific observation,,,False
+Sinazongwe,infrastructure_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,funding_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,commodity_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,staff_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,service_continuity_effect_pct,,%,,unresolved,No district-specific observation,,,False
+Sinazongwe,action_cost_ZMW,,ZMW,,unresolved,No district-specific observation,,,False
+Sinazongwe,SIN_KAF_warning_reach_pct,,%,,unresolved,No facility warning delivery records,,,False
+Sinazongwe,SIN_SIM_warning_reach_pct,,%,,unresolved,No facility warning delivery records,,,False

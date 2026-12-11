@@ -1,0 +1,5 @@
+indicator,arm,value,units,source,scope
+stockout frequency,comparison,47.9,percent,https://pubmed.ncbi.nlm.nih.gov/31194645/,"Zambia trial of pediatric malaria medicines, 439 facilities/24 districts; not local MCH tracer data"
+stockout frequency,intervention,13.3,percent,https://pubmed.ncbi.nlm.nih.gov/31194645/,"Zambia trial of pediatric malaria medicines, 439 facilities/24 districts; not local MCH tracer data"
+stockout days per quarter,comparison,27.0,days,https://pubmed.ncbi.nlm.nih.gov/31194645/,"Zambia trial of pediatric malaria medicines, 439 facilities/24 districts; not local MCH tracer data"
+stockout days per quarter,intervention,5.0,days,https://pubmed.ncbi.nlm.nih.gov/31194645/,"Zambia trial of pediatric malaria medicines, 439 facilities/24 districts; not local MCH tracer data"

@@ -1,0 +1,9 @@
+check,status,detail
+four core sites and 402 survey respondents,PASS,
+all original model variables reviewed,PASS,
+historical upstream daily keys unique,PASS,
+OPD monthly keys unique,PASS,
+no automatic STELLA import,PASS,
+core facility model parameters resolved,REVIEW,No automatic promotion; actual headcount and capacity require dated matched roster and workload evidence
+original STELLA unchanged,PASS,944651426a7c4c3d7072adeb2d65aeaeb8a4959d21183fe199c109644261b383
+online collection executed,PASS,See online acquisition log; offline mode retains archived evidence

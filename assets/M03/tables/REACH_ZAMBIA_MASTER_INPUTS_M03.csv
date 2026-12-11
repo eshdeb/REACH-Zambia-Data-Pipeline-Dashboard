@@ -1,0 +1,29 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,3,SEN_funding_release_delay_months,2.0,Months,1.0,4.0,M03 master: funding_release_delay_months,provisional scenario,False
+Senanga,3,SEN_assessment_days,1.0,Days,1.0,7.0,M03 master: assessment_time,provisional scenario,False
+Senanga,3,SEN_emergency_need_reference,100000.0,ZMW,50000.0,200000.0,M03 master: baselineemergencyfundingneed,provisional scenario,False
+Senanga,3,SEN_mobilisation_pct,100.0,%,50.0,100.0,M03 master: fundingmobilisationcapacity,provisional scenario,False
+Senanga,3,SEN_funding_loss_pct,5.0,%,0.0,10.0,M03 master: funding_loss_rate_fraction,provisional scenario,False
+Senanga,3,SEN_repairs_share_pct,20.0,%,10.0,30.0,M03 master: repairs_spending_fraction,provisional scenario,False
+Senanga,3,SEN_commodity_share_pct,25.0,%,15.0,30.0,M03 master: commodities_spending_fraction,provisional scenario,False
+Senanga,3,SEN_outreach_share_pct,20.0,%,10.0,30.0,M03 master: outreach_spending_fraction,provisional scenario,False
+Senanga,3,SEN_cd_share_pct,20.0,%,10.0,30.0,M03 master: cd_funding_share,provisional scenario,False
+Senanga,3,SEN_ngo_share_pct,30.0,%,15.0,40.0,M03 master: ngo_funding_share,provisional scenario,False
+Senanga,3,SEN_council_budget_reference_2024,2577995.0,ZMW,2577995.0,2577995.0,M03 master: routine_annual_health_budget,documented council allocation proxy,False
+Senanga,3,SEN_routine_release_pct,100.0,%,50.0,100.0,M03 master: routine_budget_release_fraction,provisional scenario,False
+Senanga,3,SEN_days_per_month,30.4375,Days/Months,,,M03 average calendar conversion,definition,False
+Senanga,3,SEN_assessment_reference_days,30.4375,Days,,,M03 one-month need accumulation window,provisional scenario,False
+Sinazongwe,3,SIN_funding_release_delay_months,2.0,Months,1.0,4.0,M03 master: funding_release_delay_months,provisional scenario,False
+Sinazongwe,3,SIN_assessment_days,1.0,Days,1.0,7.0,M03 master: assessment_time,provisional scenario,False
+Sinazongwe,3,SIN_emergency_need_reference,100000.0,ZMW,50000.0,200000.0,M03 master: baselineemergencyfundingneed,provisional scenario,False
+Sinazongwe,3,SIN_mobilisation_pct,100.0,%,50.0,100.0,M03 master: fundingmobilisationcapacity,provisional scenario,False
+Sinazongwe,3,SIN_funding_loss_pct,5.0,%,0.0,10.0,M03 master: funding_loss_rate_fraction,provisional scenario,False
+Sinazongwe,3,SIN_repairs_share_pct,20.0,%,10.0,30.0,M03 master: repairs_spending_fraction,provisional scenario,False
+Sinazongwe,3,SIN_commodity_share_pct,25.0,%,15.0,30.0,M03 master: commodities_spending_fraction,provisional scenario,False
+Sinazongwe,3,SIN_outreach_share_pct,20.0,%,10.0,30.0,M03 master: outreach_spending_fraction,provisional scenario,False
+Sinazongwe,3,SIN_cd_share_pct,20.0,%,10.0,30.0,M03 master: cd_funding_share,provisional scenario,False
+Sinazongwe,3,SIN_ngo_share_pct,30.0,%,15.0,40.0,M03 master: ngo_funding_share,provisional scenario,False
+Sinazongwe,3,SIN_council_budget_reference_2024,2882024.0,ZMW,2882024.0,2882024.0,M03 master: routine_annual_health_budget,documented council allocation proxy,False
+Sinazongwe,3,SIN_routine_release_pct,100.0,%,50.0,100.0,M03 master: routine_budget_release_fraction,provisional scenario,False
+Sinazongwe,3,SIN_days_per_month,30.4375,Days/Months,,,M03 average calendar conversion,definition,False
+Sinazongwe,3,SIN_assessment_reference_days,30.4375,Days,,,M03 one-month need accumulation window,provisional scenario,False

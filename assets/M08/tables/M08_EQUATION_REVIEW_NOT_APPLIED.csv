@@ -1,0 +1,72 @@
+variable,base,type,equation,units,recommendation,approved_for_import
+floodingstressindex,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dmnl,"upstream coupling, not independently estimated",False
+compoundhazardstressindex,compoundhazardstressindex,aux," MIN(1, MAX(0, compound_stress_output))",dmnl,"upstream coupling, not independently estimated",False
+heatwavestressindex,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,"upstream coupling, not independently estimated",False
+commodityavailabilityindex,commodityavailabilityindex,aux,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",dmnl,"upstream coupling, not independently estimated",False
+healthworkerproductivity,healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,"upstream coupling, not independently estimated",False
+earlywarningon,earlywarningon,aux,1,dmnl,retain shared district structure; review calibration,False
+heatwarningthreshold,heatwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+floodwarningthreshold,floodwarningthreshold,aux,0.5,,harmonise with forecast probability/severity action rule; policy setting,False
+compoundwarningthreshold,compoundwarningthreshold,aux,0.4,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+generalwarningthreshold,generalwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+heatwarningtrigger,heatwarningtrigger,aux,IF earlywarningon = 1 THEN IF heatwavestressindex >= heatwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+floodwarningtrigger,floodwarningtrigger,aux,IF earlywarningon = 1 THEN IF floodingstressindex >= floodwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+compoundwarningtrigger,compoundwarningtrigger,aux,IF earlywarningon = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+earlywarningtrigger,earlywarningtrigger,aux,IF earlywarningon = 1 THEN IF earlywarningclass >= 3 THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+EarlyWarningPreparednessLevel,EarlyWarningPreparednessLevel,stock,0,dmnl,retain shared district structure; review calibration,False
+preparednessbuild,preparednessbuild,flow,earlywarningtrigger * (1 - EarlyWarningPreparednessLevel) / warningbuildtime,Per Month,daily time consistency; assess delay and smoothing,False
+warningbuildtime,warningbuildtime,aux,7,Days,daily time consistency; assess delay and smoothing,False
+preparednessdecay,preparednessdecay,flow,(1-earlywarningtrigger)*EarlyWarningPreparednessLevel/warningdecaytime,Per Month,daily time consistency; assess delay and smoothing,False
+warningdecaytime,warningdecaytime,aux,30,Days,daily time consistency; assess delay and smoothing,False
+earlywarningeffectiveness,earlywarningeffectiveness,aux,0.4,dmnl,retain shared district structure; review calibration,False
+earlywarninginfrastructureprotection,earlywarninginfrastructureprotection,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+earlywarningresponsesupport,earlywarningresponsesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",,separate action pathway; no additive double counting; effect unknown,False
+earlywarningcommoditysupport,earlywarningcommoditysupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+earlywarningstaffreadinesssupport,earlywarningstaffreadinesssupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+earlywarningservicesupport,earlywarningservicesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+effectivecommodityavailabilityindex,effectivecommodityavailabilityindex,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",dmnl,separate action pathway; no additive double counting; effect unknown,False
+effectivehealthworkerproductivity,effectivehealthworkerproductivity,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",dmnl,separate action pathway; no additive double counting; effect unknown,False
+smoothedwarningindex,smoothedwarningindex,aux,"SMTH1(climatewarningindex, warningmemorytime)",dmnl,daily time consistency; assess delay and smoothing,False
+climatewarningindex,climatewarningindex,aux,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",dmnl,retain shared district structure; review calibration,False
+earlywarningclass,earlywarningclass,aux,IF smoothedwarningindex < 0.25 THEN 1 ELSE IF smoothedwarningindex < 0.5 THEN 2 ELSE IF smoothedwarningindex < 0.75 THEN 3 ELSE 4,dmnl,retain shared district structure; review calibration,False
+warningclassresponsemultiplier,warningclassresponsemultiplier,aux,IF earlywarningclass = 1 THEN 0 ELSE IF earlywarningclass = 2 THEN 0.25 ELSE IF earlywarningclass = 3 THEN 0.75 ELSE 1,dmnl,retain shared district structure; review calibration,False
+warningmemorytime,warningmemorytime,aux,14,Days,daily time consistency; assess delay and smoothing,False
+heatwavewarningsignal,heatwavewarningsignal,aux, heatwavestressindex,dmnl,separate issued forecast from realised hazard; no-data state,False
+floodwarningsignal,floodwarningsignal,aux, floodingstressindex,dmnl,separate issued forecast from realised hazard; no-data state,False
+compoundwarningsignal,compoundwarningsignal,aux, compoundhazardstressindex,dmnl,separate issued forecast from realised hazard; no-data state,False
+watchminorlevel,watchminorlevel,aux,0.25,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+warningmajorlevel,warningmajorlevel,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+severeextremelevel,severeextremelevel,aux,0.75,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+earlywarningon 1,earlywarningon,aux,1,dmnl,retain shared district structure; review calibration,False
+heatwarningthreshold 1,heatwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+floodwarningthreshold 1,floodwarningthreshold,aux,0.5,,harmonise with forecast probability/severity action rule; policy setting,False
+compoundwarningthreshold 1,compoundwarningthreshold,aux,0.4,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+generalwarningthreshold 1,generalwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+heatwarningtrigger 1,heatwarningtrigger,aux,IF earlywarningon_1 = 1 THEN IF heatwavestressindex >= heatwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+floodwarningtrigger 1,floodwarningtrigger,aux,IF earlywarningon_1 = 1 THEN IF floodingstressindex >= floodwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+compoundwarningtrigger 1,compoundwarningtrigger,aux,IF earlywarningon_1 = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+earlywarningtrigger 1,earlywarningtrigger,aux,IF earlywarningon_1 = 1 THEN IF earlywarningclass_1 >= 3 THEN 1 ELSE 0 ELSE 0,dmnl,separate issued forecast from realised hazard; no-data state,False
+EarlyWarningPreparednessLevel 1,EarlyWarningPreparednessLevel,stock,0,dmnl,retain shared district structure; review calibration,False
+preparednessbuild 1,preparednessbuild,flow,earlywarningtrigger_1 * (1 - EarlyWarningPreparednessLevel_1) / warningbuildtime_1,Per Month,daily time consistency; assess delay and smoothing,False
+warningbuildtime 1,warningbuildtime,aux,7,Days,daily time consistency; assess delay and smoothing,False
+preparednessdecay 1,preparednessdecay,flow,(1-earlywarningtrigger_1)*EarlyWarningPreparednessLevel_1/warningdecaytime_1,Per Month,daily time consistency; assess delay and smoothing,False
+warningdecaytime 1,warningdecaytime,aux,30,Days,daily time consistency; assess delay and smoothing,False
+earlywarningeffectiveness 1,earlywarningeffectiveness,aux,0.4,dmnl,retain shared district structure; review calibration,False
+earlywarninginfrastructureprotection 1,earlywarninginfrastructureprotection,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+earlywarningresponsesupport 1,earlywarningresponsesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",,separate action pathway; no additive double counting; effect unknown,False
+earlywarningcommoditysupport 1,earlywarningcommoditysupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+earlywarningstaffreadinesssupport 1,earlywarningstaffreadinesssupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+earlywarningservicesupport 1,earlywarningservicesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1*warningclassresponsemultiplier_1)",dmnl,separate action pathway; no additive double counting; effect unknown,False
+effectivecommodityavailabilityindex 1,effectivecommodityavailabilityindex,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport_1))",dmnl,separate action pathway; no additive double counting; effect unknown,False
+effectivehealthworkerproductivity 1,effectivehealthworkerproductivity,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport_1))",dmnl,separate action pathway; no additive double counting; effect unknown,False
+smoothedwarningindex 1,smoothedwarningindex,aux,"SMTH1(climatewarningindex_1, warningmemorytime_1)",dmnl,daily time consistency; assess delay and smoothing,False
+climatewarningindex 1,climatewarningindex,aux,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",dmnl,retain shared district structure; review calibration,False
+earlywarningclass 1,earlywarningclass,aux,IF smoothedwarningindex_1 < 0.25 THEN 1 ELSE IF smoothedwarningindex_1 < 0.5 THEN 2 ELSE IF smoothedwarningindex_1 < 0.75 THEN 3 ELSE 4,dmnl,retain shared district structure; review calibration,False
+warningclassresponsemultiplier 1,warningclassresponsemultiplier,aux,IF earlywarningclass_1 = 1 THEN 0 ELSE IF earlywarningclass_1 = 2 THEN 0.25 ELSE IF earlywarningclass_1 = 3 THEN 0.75 ELSE 1,dmnl,retain shared district structure; review calibration,False
+warningmemorytime 1,warningmemorytime,aux,14,Days,daily time consistency; assess delay and smoothing,False
+heatwavewarningsignal 1,heatwavewarningsignal,aux, heatwavestressindex,dmnl,separate issued forecast from realised hazard; no-data state,False
+floodwarningsignal 1,floodwarningsignal,aux, floodingstressindex,dmnl,separate issued forecast from realised hazard; no-data state,False
+compoundwarningsignal 1,compoundwarningsignal,aux, compoundhazardstressindex,dmnl,separate issued forecast from realised hazard; no-data state,False
+watchminorlevel 1,watchminorlevel,aux,0.25,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+warningmajorlevel 1,warningmajorlevel,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+severeextremelevel 1,severeextremelevel,aux,0.75,dmnl,harmonise with forecast probability/severity action rule; policy setting,False

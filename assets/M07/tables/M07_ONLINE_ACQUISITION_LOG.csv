@@ -1,0 +1,5 @@
+url,status,detail
+https://api.worldbank.org/v2/country/ZMB/indicator/SH.STA.BRTC.ZS?format=json&date=1990:2026&per_page=1000,success,9 nonmissing national observations
+https://api.worldbank.org/v2/country/ZMB/indicator/SH.IMM.IDPT?format=json&date=1990:2026&per_page=1000,success,35 nonmissing national observations
+https://api.worldbank.org/v2/country/ZMB/indicator/SH.IMM.MEAS?format=json&date=1990:2026&per_page=1000,success,35 nonmissing national observations
+https://api.worldbank.org/v2/country/ZMB/indicator/SH.STA.ANVC.ZS?format=json&date=1990:2026&per_page=1000,success,9 nonmissing national observations

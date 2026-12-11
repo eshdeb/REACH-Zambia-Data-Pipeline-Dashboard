@@ -1,0 +1,72 @@
+module,latest_variable,type,latest_equation,latest_units,old_matching_variable,old_equation,comparison,equation_text_identical
+8,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dmnl,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,True
+8,compoundhazardstressindex,aux," MIN(1, MAX(0, compound_stress_output))",dmnl,compoundhazardstressindex," MIN(1, MAX(0, compound_stress_output))",exact normalised name; equation comparison,True
+8,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+8,commodityavailabilityindex,aux,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",dmnl,commodityavailabilityindex,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",exact normalised name; equation comparison,True
+8,healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,healthworkerproductivity,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",exact normalised name; equation comparison,True
+8,earlywarningon,aux,1,dmnl,earlywarningon,1,exact normalised name; equation comparison,True
+8,heatwarningthreshold,aux,0.5,dmnl,heatwarningthreshold,0.5,exact normalised name; equation comparison,True
+8,floodwarningthreshold,aux,0.5,,floodwarningthreshold,0.5,exact normalised name; equation comparison,True
+8,compoundwarningthreshold,aux,0.4,dmnl,compoundwarningthreshold,0.4,exact normalised name; equation comparison,True
+8,generalwarningthreshold,aux,0.5,dmnl,generalwarningthreshold,0.5,exact normalised name; equation comparison,True
+8,heatwarningtrigger,aux,IF earlywarningon = 1 THEN IF heatwavestressindex >= heatwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,heatwarningtrigger,IF earlywarningon = 1 THEN IF heatwavestressindex >= heatwarningthreshold THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,floodwarningtrigger,aux,IF earlywarningon = 1 THEN IF floodingstressindex >= floodwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,floodwarningtrigger,IF earlywarningon = 1 THEN IF floodingstressindex >= floodwarningthreshold THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,compoundwarningtrigger,aux,IF earlywarningon = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,compoundwarningtrigger,IF earlywarningon = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,earlywarningtrigger,aux,IF earlywarningon = 1 THEN IF earlywarningclass >= 3 THEN 1 ELSE 0 ELSE 0,dmnl,earlywarningtrigger,IF earlywarningon = 1 THEN IF earlywarningclass >= 3 THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,EarlyWarningPreparednessLevel,stock,0,dmnl,EarlyWarningPreparednessLevel,0,exact normalised name; equation comparison,True
+8,preparednessbuild,flow,earlywarningtrigger * (1 - EarlyWarningPreparednessLevel) / warningbuildtime,Per Month,preparednessbuild,earlywarningtrigger * (1 - EarlyWarningPreparednessLevel) / warningbuildtime,exact normalised name; equation comparison,True
+8,warningbuildtime,aux,7,Days,warningbuildtime,7,exact normalised name; equation comparison,True
+8,preparednessdecay,flow,(1-earlywarningtrigger)*EarlyWarningPreparednessLevel/warningdecaytime,Per Month,preparednessdecay,(1-earlywarningtrigger)*EarlyWarningPreparednessLevel/warningdecaytime,exact normalised name; equation comparison,True
+8,warningdecaytime,aux,30,Days,warningdecaytime,30,exact normalised name; equation comparison,True
+8,earlywarningeffectiveness,aux,0.4,dmnl,earlywarningeffectiveness,0.4,exact normalised name; equation comparison,True
+8,earlywarninginfrastructureprotection,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,earlywarninginfrastructureprotection,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningresponsesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",,earlywarningresponsesupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningcommoditysupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,earlywarningcommoditysupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningstaffreadinesssupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,earlywarningstaffreadinesssupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningservicesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",dmnl,earlywarningservicesupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",exact normalised name; equation comparison,True
+8,effectivecommodityavailabilityindex,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",dmnl,effectivecommodityavailabilityindex,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",exact normalised name; equation comparison,True
+8,effectivehealthworkerproductivity,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",dmnl,effectivehealthworkerproductivity,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",exact normalised name; equation comparison,True
+8,smoothedwarningindex,aux,"SMTH1(climatewarningindex, warningmemorytime)",dmnl,smoothedwarningindex,"SMTH1(climatewarningindex, warningmemorytime)",exact normalised name; equation comparison,True
+8,climatewarningindex,aux,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",dmnl,climatewarningindex,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",exact normalised name; equation comparison,True
+8,earlywarningclass,aux,IF smoothedwarningindex < 0.25 THEN 1 ELSE IF smoothedwarningindex < 0.5 THEN 2 ELSE IF smoothedwarningindex < 0.75 THEN 3 ELSE 4,dmnl,earlywarningclass,IF smoothedwarningindex < 0.25 THEN 1 ELSE IF smoothedwarningindex < 0.5 THEN 2 ELSE IF smoothedwarningindex < 0.75 THEN 3 ELSE 4,exact normalised name; equation comparison,True
+8,warningclassresponsemultiplier,aux,IF earlywarningclass = 1 THEN 0 ELSE IF earlywarningclass = 2 THEN 0.25 ELSE IF earlywarningclass = 3 THEN 0.75 ELSE 1,dmnl,warningclassresponsemultiplier,IF earlywarningclass = 1 THEN 0 ELSE IF earlywarningclass = 2 THEN 0.25 ELSE IF earlywarningclass = 3 THEN 0.75 ELSE 1,exact normalised name; equation comparison,True
+8,warningmemorytime,aux,14,Days,warningmemorytime,14,exact normalised name; equation comparison,True
+8,heatwavewarningsignal,aux, heatwavestressindex,dmnl,heatwavewarningsignal, heatwavestressindex,exact normalised name; equation comparison,True
+8,floodwarningsignal,aux, floodingstressindex,dmnl,floodwarningsignal, floodingstressindex,exact normalised name; equation comparison,True
+8,compoundwarningsignal,aux, compoundhazardstressindex,dmnl,compoundwarningsignal, compoundhazardstressindex,exact normalised name; equation comparison,True
+8,watchminorlevel,aux,0.25,dmnl,watchminorlevel,0.25,exact normalised name; equation comparison,True
+8,warningmajorlevel,aux,0.5,dmnl,warningmajorlevel,0.5,exact normalised name; equation comparison,True
+8,severeextremelevel,aux,0.75,dmnl,severeextremelevel,0.75,exact normalised name; equation comparison,True
+8,earlywarningon 1,aux,1,dmnl,,,not present by exact normalised name,False
+8,heatwarningthreshold 1,aux,0.5,dmnl,,,not present by exact normalised name,False
+8,floodwarningthreshold 1,aux,0.5,,,,not present by exact normalised name,False
+8,compoundwarningthreshold 1,aux,0.4,dmnl,,,not present by exact normalised name,False
+8,generalwarningthreshold 1,aux,0.5,dmnl,,,not present by exact normalised name,False
+8,heatwarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF heatwavestressindex >= heatwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,floodwarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF floodingstressindex >= floodwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,compoundwarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,earlywarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF earlywarningclass_1 >= 3 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,EarlyWarningPreparednessLevel 1,stock,0,dmnl,,,not present by exact normalised name,False
+8,preparednessbuild 1,flow,earlywarningtrigger_1 * (1 - EarlyWarningPreparednessLevel_1) / warningbuildtime_1,Per Month,,,not present by exact normalised name,False
+8,warningbuildtime 1,aux,7,Days,,,not present by exact normalised name,False
+8,preparednessdecay 1,flow,(1-earlywarningtrigger_1)*EarlyWarningPreparednessLevel_1/warningdecaytime_1,Per Month,,,not present by exact normalised name,False
+8,warningdecaytime 1,aux,30,Days,,,not present by exact normalised name,False
+8,earlywarningeffectiveness 1,aux,0.4,dmnl,,,not present by exact normalised name,False
+8,earlywarninginfrastructureprotection 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,,,not present by exact normalised name,False
+8,earlywarningresponsesupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",,,,not present by exact normalised name,False
+8,earlywarningcommoditysupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,,,not present by exact normalised name,False
+8,earlywarningstaffreadinesssupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,,,not present by exact normalised name,False
+8,earlywarningservicesupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1*warningclassresponsemultiplier_1)",dmnl,,,not present by exact normalised name,False
+8,effectivecommodityavailabilityindex 1,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport_1))",dmnl,,,not present by exact normalised name,False
+8,effectivehealthworkerproductivity 1,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport_1))",dmnl,,,not present by exact normalised name,False
+8,smoothedwarningindex 1,aux,"SMTH1(climatewarningindex_1, warningmemorytime_1)",dmnl,,,not present by exact normalised name,False
+8,climatewarningindex 1,aux,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",dmnl,,,not present by exact normalised name,False
+8,earlywarningclass 1,aux,IF smoothedwarningindex_1 < 0.25 THEN 1 ELSE IF smoothedwarningindex_1 < 0.5 THEN 2 ELSE IF smoothedwarningindex_1 < 0.75 THEN 3 ELSE 4,dmnl,,,not present by exact normalised name,False
+8,warningclassresponsemultiplier 1,aux,IF earlywarningclass_1 = 1 THEN 0 ELSE IF earlywarningclass_1 = 2 THEN 0.25 ELSE IF earlywarningclass_1 = 3 THEN 0.75 ELSE 1,dmnl,,,not present by exact normalised name,False
+8,warningmemorytime 1,aux,14,Days,,,not present by exact normalised name,False
+8,heatwavewarningsignal 1,aux, heatwavestressindex,dmnl,,,not present by exact normalised name,False
+8,floodwarningsignal 1,aux, floodingstressindex,dmnl,,,not present by exact normalised name,False
+8,compoundwarningsignal 1,aux, compoundhazardstressindex,dmnl,,,not present by exact normalised name,False
+8,watchminorlevel 1,aux,0.25,dmnl,,,not present by exact normalised name,False
+8,warningmajorlevel 1,aux,0.5,dmnl,,,not present by exact normalised name,False
+8,severeextremelevel 1,aux,0.75,dmnl,,,not present by exact normalised name,False

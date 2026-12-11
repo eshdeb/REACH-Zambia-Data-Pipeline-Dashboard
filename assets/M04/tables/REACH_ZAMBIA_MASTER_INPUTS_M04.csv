@@ -1,0 +1,15 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,4,SEN_delivery_delay,30.4375,Days,15.0,60.875,M04 central procurement lead time,provisional scenario,False
+Senanga,4,SEN_inventory_coverage,60.875,Days,30.0,90.0,M04 central target coverage,provisional scenario,False
+Senanga,4,SEN_procurement_pct,100.0,percent,50.0,100.0,M04 central procurement capacity,provisional scenario,False
+Senanga,4,SEN_cold_loss_multiplier,1.0,dmnl,0.0,2.0,"M04 cold loss sensitivity, uncalibrated",provisional scenario,False
+Senanga,4,SEN_drug_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Senanga,4,SEN_consumable_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Senanga,4,SEN_vaccine_gross_multiplier,1.4288052720245237,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Sinazongwe,4,SIN_delivery_delay,30.4375,Days,15.0,60.875,M04 central procurement lead time,provisional scenario,False
+Sinazongwe,4,SIN_inventory_coverage,60.875,Days,30.0,90.0,M04 central target coverage,provisional scenario,False
+Sinazongwe,4,SIN_procurement_pct,100.0,percent,50.0,100.0,M04 central procurement capacity,provisional scenario,False
+Sinazongwe,4,SIN_cold_loss_multiplier,1.0,dmnl,0.0,2.0,"M04 cold loss sensitivity, uncalibrated",provisional scenario,False
+Sinazongwe,4,SIN_drug_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Sinazongwe,4,SIN_consumable_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Sinazongwe,4,SIN_vaccine_gross_multiplier,1.411406991987327,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False

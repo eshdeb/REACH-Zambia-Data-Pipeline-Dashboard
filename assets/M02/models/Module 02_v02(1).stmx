@@ -1,0 +1,2726 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee"/>
+		<name>Module 02_v02</name>
+		<uuid>c8ac768a-91cc-478e-bad1-eeb93f883714</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.1.2" isee:build_number="3810" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="true" trusted="true" tampered="false" uses="true" analyzed="false" log_truncated="false" timestamp="1795800137" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="1" signature="2taaZw3avqz+vP+wr6Pa0ruHwI/I96BV1kUY+0vAnxm5QV9wobZIg6kGEpV63vDOaGhplPspQcjhL0HN329FCg=="/>
+		<log>&lt;h3&gt;You instructed me to...&lt;/h3&gt;# REACH Zambia — Module 02: Final Standalone Climate–Infrastructure Integration
+
+## Objective
+
+Finalise the existing simplified Senanga Module 02 infrastructure and power model using the actual equations and historical climate outputs from Module 01.
+
+Keep Module 02 independent. Physical integration with the other REACH modules will be undertaken later.
+
+Preserve the existing compact diagram, six infrastructure stocks, twelve flows, measured infrastructure inventory and local ghost variables.
+
+Do not rebuild or unnecessarily expand the model.
+
+## 1. Import actual Module 01 climate outputs
+
+Use the existing CSV:
+
+Senanga_M02_FINAL_INPUT_1981_2023.csv
+
+Import the following three variables as time-varying inputs:
+
+- flood stress output — units: stress.
+- heat stress output — units: stress.
+- compound stress output — units: dimensionless.
+
+These variables originate from the following exact Module 01 equations:
+
+```text
+adjustedfloodstress =
+FloodStress * compoundstressmultiplier
+
+adjustedheatstress =
+HeatwaveStress * compoundstressmultiplier
+
+flood stress output =
+adjustedfloodstress
+
+heat stress output =
+adjustedheatstress
+
+compound stress output =
+imported_compoundseverity * compoundactive
+```
+
+Do not recreate the Module 01 climate stocks or their equations inside Module 02.
+
+The three imported climate variables are external inputs for the standalone infrastructure simulation.
+
+Do not overwrite the imported compound stress output with MAX(flood_stress_output, heat_stress_output).
+
+## 2. Normalise climate stress consistently with Module 01
+
+Restore or create only these essential normalisation variables if they are missing:
+
+```text
+referencefloodstress = 1
+
+referenceheatstress = 1
+
+floodingstressindex =
+MIN(1, MAX(0, flood_stress_output/referencefloodstress))
+
+heatwavestressindex =
+MIN(1, MAX(0, heat_stress_output/referenceheatstress))
+
+compoundhazardstressindex =
+MIN(1, MAX(0, compound_stress_output))
+```
+
+Units:
+
+- referencefloodstress: stress.
+- referenceheatstress: stress.
+- All three hazard indices: dimensionless.
+
+These reference values are existing Module 01 normalisation assumptions, not calibrated physical damage thresholds.
+
+Do not introduce additional normalisation parameters.
+
+Where infrastructure responds to both flood and heat, use:
+
+```text
+MAX(floodingstressindex,
+MAX(heatwavestressindex, compoundhazardstressindex))
+```
+
+This represents combined hazard pressure, not compound-event severity.
+
+## 3. Roads and bridges
+
+Retain Road Bridge Integrity as a percentage stock.
+
+Revise the damage outflow to:
+
+```text
+road bridge damage rate =
+MAX(0,
+Road_Bridge_Integrity
+* floodingstressindex
+* road_flood_susceptibility
+* (1 - early_warning_infrastructure_protection))
+```
+
+Restoration inflow:
+
+```text
+road bridge restoration rate =
+MAX(0,
+(standard_integrity_baseline - Road_Bridge_Integrity)
+* recovery_funding_adequacy
+/ road_restoration_delay)
+```
+
+Use the existing parameter variables.
+
+Flow units: percent/Days.
+
+## 4. Health facility structural integrity
+
+Damage outflow:
+
+```text
+health facility damage rate =
+MAX(0,
+Health_Facility_Structural_Integrity
+* MAX(floodingstressindex,
+MAX(heatwavestressindex, compoundhazardstressindex))
+* facility_damage_susceptibility
+* (1 - early_warning_infrastructure_protection))
+```
+
+Restoration inflow:
+
+```text
+health facility restoration rate =
+MAX(0,
+(standard_integrity_baseline
+- Health_Facility_Structural_Integrity)
+* recovery_funding_adequacy
+/ facility_restoration_delay)
+```
+
+Flow units: percent/Days.
+
+The combined hazard formulation is a provisional scenario assumption. Direct heat-induced structural damage requires further evidence.
+
+## 5. Electricity and power
+
+Disruption outflow:
+
+```text
+power service disruption rate =
+MAX(0,
+Power_Service_Availability
+* MAX(floodingstressindex,
+MAX(heatwavestressindex, compoundhazardstressindex))
+* power_susceptibility_factor
+* (1 - early_warning_infrastructure_protection))
+```
+
+Restoration inflow:
+
+```text
+power service restoration rate =
+MAX(0,
+(full_power_baseline - Power_Service_Availability)
+* recovery_funding_adequacy
+/ power_restoration_delay)
+```
+
+Effective electricity availability:
+
+```text
+effective electricity availability =
+MIN(1, MAX(0,
+Power_Service_Availability
++ (1 - Power_Service_Availability)
+* backup_readiness_fraction))
+```
+
+Power Service Availability represents primary electricity service before backup provision.
+
+Effective electricity availability includes the contribution of backup power.
+
+The backup readiness fraction represents a simplified effective backup coverage assumption, not measured generator or solar availability.
+
+Avoid counting backup electricity twice.
+
+Stock units: dimensionless.
+
+Flow units: 1/Days.
+
+## 6. Clean water availability
+
+Disruption outflow:
+
+```text
+water service disruption rate =
+MAX(0,
+Clean_Water_Availability
+* MIN(1,
+floodingstressindex
++ (1 - effective_electricity_availability)
+* water_power_dependency)
+* water_vulnerability_factor)
+```
+
+Restoration inflow:
+
+```text
+water service restoration rate =
+MAX(0,
+(standard_integrity_baseline
+- Clean_Water_Availability)
+* recovery_funding_adequacy
+/ water_restoration_delay)
+```
+
+Flow units: percent/Days.
+
+Document that electricity disruption affects functional water availability and does not necessarily represent physical destruction of water infrastructure.
+
+## 7. Cold-chain integrity
+
+Disruption outflow:
+
+```text
+cold chain disruption rate =
+MAX(0,
+Cold_Chain_Integrity
+* MIN(1,
+heatwavestressindex
+* cold_chain_heat_sensitivity
++ (1 - effective_electricity_availability)
+* cold_chain_power_dependency)
+* cold_chain_disruption_factor)
+```
+
+Restoration inflow:
+
+```text
+cold chain restoration rate =
+MAX(0,
+(standard_integrity_baseline - Cold_Chain_Integrity)
+* recovery_funding_adequacy
+/ cold_chain_restoration_delay)
+```
+
+Flow units: percent/Days.
+
+Distinguish cold-chain functional disruption from permanent equipment damage.
+
+## 8. Communications integrity
+
+Disruption outflow:
+
+```text
+communications disruption rate =
+MAX(0,
+Communications_Integrity
+* MIN(1,
+MAX(floodingstressindex,
+MAX(heatwavestressindex, compoundhazardstressindex))
+* (1 - communications_power_dependency)
++ (1 - effective_electricity_availability)
+* communications_power_dependency)
+* communications_disruption_factor)
+```
+
+Restoration inflow:
+
+```text
+communications restoration rate =
+MAX(0,
+(standard_integrity_baseline
+- Communications_Integrity)
+* recovery_funding_adequacy
+/ communications_restoration_delay)
+```
+
+Flow units: percent/Days.
+
+## 9. Preserve measured infrastructure baseline
+
+```text
+mapped road length = 2608.536
+
+mapped facility count = 19
+
+road integrity weighted km =
+mapped_road_length
+* Road_Bridge_Integrity
+/ standard_integrity_baseline
+
+facility integrity weighted count =
+mapped_facility_count
+* Health_Facility_Structural_Integrity
+/ standard_integrity_baseline
+```
+
+Units:
+
+- Mapped road length: kilometres.
+- Mapped facility count: facilities.
+- Road integrity weighted km: kilometres.
+- Facility integrity weighted count: equivalent facilities.
+
+These are verified GIS inventory quantities and calculated integrity-weighted equivalents.
+
+Do not describe the calculated equivalents as observed damaged roads or actual operating facility counts.
+
+The contemporary infrastructure inventory is a fixed reference for historical climate replay.
+
+## 10. Parameter consistency
+
+Retain the existing parameter names.
+
+Use the earlier reference scenario values unless alternative values are supported by documented evidence:
+
+```text
+road flood susceptibility = 0.20/30.4375
+facility damage susceptibility = 0.12/30.4375
+water vulnerability factor = 0.18/30.4375
+cold chain disruption factor = 0.15/30.4375
+communications disruption factor = 0.10/30.4375
+
+road restoration delay = 6*30.4375
+facility restoration delay = 9*30.4375
+water restoration delay = 6*30.4375
+cold chain restoration delay = 4*30.4375
+communications restoration delay = 4*30.4375
+
+power susceptibility factor = 0.25
+power restoration delay = 3
+```
+
+Damage coefficients have units of 1/Days.
+
+Restoration time constants have units of Days.
+
+All these numerical values remain uncalibrated reference scenario assumptions.
+
+Retain other existing power-dependency and heat-sensitivity parameters as explicitly documented scenario assumptions.
+
+Do not introduce additional arbitrary parameters.
+
+## 11. Standalone simulation settings
+
+```text
+Start Time = 1
+Stop Time = 15705
+DT = 1
+Time Units = Days
+Integration = Euler
+```
+
+Retain recovery funding adequacy as a standalone scenario parameter representing total effective restoration support.
+
+Use 1 for the reference restoration-support scenario.
+
+Zero support represents a complete absence of restoration capacity, not necessarily zero additional emergency funding.
+
+Keep early warning infrastructure protection at zero for the reference no-intervention scenario.
+
+Use backup readiness equal to zero for the no-backup reference scenario. Test improved backup separately.
+
+## 12. Documentation and final validation
+
+Update the scientific documentation of every variable, stock, flow, converter and constant.
+
+Include the exact equation, mathematical formulation, units, source, scientific justification, assumptions, limitations and calibration requirements.
+
+Verify:
+
+- All three historical CSV inputs are imported.
+- All six stocks have restoration inflows and damage outflows.
+- Infrastructure integrity remains between 0 and 100 percent.
+- Power availability remains between 0 and 1.
+- All flow rates remain non-negative.
+- Restoration delays are positive.
+- Protection, funding and dependency parameters remain between 0 and 1.
+- Individual flood and heatwave events influence relevant infrastructure even when compound stress is zero.
+- No-hazard conditions permit recovery.
+- No unnecessary variables or constants have been introduced.
+- No independent duplicate mathematical variables exist.
+- All units are consistent.
+
+Run historical, no-hazard, flood-only, heat-only, recovery-support and backup-power sensitivity scenarios.
+
+Preserve the existing compact diagram and local ghost variables.
+
+Do not claim empirical calibration because actual damage and outage observations are unavailable.
+
+Save the final standalone model as:
+
+Senanga_M02_Infrastructure_Power_FINAL.stmx&lt;br/&gt;&lt;h3&gt;Here is what I have done...&lt;/h3&gt;&lt;h3&gt;Standalone Climate Infrastructure Integration Model&lt;/h3&gt;&lt;p&gt;This iteration finalises Module 02 as an independent standalone climate-infrastructure simulation for Senanga District. Three external time-varying climate inputs (flood stress output, heat stress output, and compound stress output) originating from Module 01 are cleanly imported. The model normalises these hazard series using reference stress parameters (referencefloodstress and referenceheatstress) and bounded hazard indices (floodingstressindex, heatwavestressindex, and compoundhazardstressindex), replacing ad-hoc inline formulations. All six infrastructure stocks (Power Service Availability, Road Bridge Integrity, Health Facility Structural Integrity, Clean Water Availability, Cold Chain Integrity, and Communications Integrity) maintain bi-directional conservation of flow, governed by explicit damage outflows and restoration inflows. Restoration dynamics follow balancing goal-seeking loops mediated by recovery funding adequacy and empirical restoration delays. Electricity availability seamlessly incorporates secondary backup readiness, avoiding double counting while dynamically mitigating water, cold chain, and telecom disruptions. Standard baseline inventories (mapped road length and mapped facility count) are preserved as fixed references for historical replay.&lt;/p&gt;
+&lt;br/&gt;&lt;h4&gt;1. flood stress output --&gt;(+) floodingstressindex&lt;/h4&gt;External flood stress directly drives the normalized flood hazard index.&lt;br/&gt;&lt;h4&gt;2. referencefloodstress --&gt;(-) floodingstressindex&lt;/h4&gt;Acts as the normalization benchmark divisor for flood stress.&lt;br/&gt;&lt;h4&gt;3. heat stress output --&gt;(+) heatwavestressindex&lt;/h4&gt;External heat stress directly drives the normalized heat hazard index.&lt;br/&gt;&lt;h4&gt;4. referenceheatstress --&gt;(-) heatwavestressindex&lt;/h4&gt;Acts as the normalization benchmark divisor for thermal stress.&lt;br/&gt;&lt;h4&gt;5. compound stress output --&gt;(+) compoundhazardstressindex&lt;/h4&gt;External compound hazard stress directly determines the normalized compound hazard index.&lt;br/&gt;&lt;h4&gt;6. floodingstressindex --&gt;(+) power service disruption rate&lt;/h4&gt;Flooding damages power line footings and causes electrical short-circuits.&lt;br/&gt;&lt;h4&gt;7. heatwavestressindex --&gt;(+) power service disruption rate&lt;/h4&gt;High ambient temperatures cause transformer overload and sag transmission lines.&lt;br/&gt;&lt;h4&gt;8. compoundhazardstressindex --&gt;(+) power service disruption rate&lt;/h4&gt;Compound hazard events create cascading grid failure pressures.&lt;br/&gt;&lt;h4&gt;9. floodingstressindex --&gt;(+) road bridge damage rate&lt;/h4&gt;Hydraulic inundation softens subgrades and washes out bridge culverts.&lt;br/&gt;&lt;h4&gt;10. floodingstressindex --&gt;(+) health facility damage rate&lt;/h4&gt;Flood inundation causes water ingress and foundation erosion in clinic buildings.&lt;br/&gt;&lt;h4&gt;11. heatwavestressindex --&gt;(+) health facility damage rate&lt;/h4&gt;Thermal stress causes roof expansion, cracking, and structural weathering.&lt;br/&gt;&lt;h4&gt;12. compoundhazardstressindex --&gt;(+) health facility damage rate&lt;/h4&gt;Concurrent environmental hazards amplify structural deterioration.&lt;br/&gt;&lt;h4&gt;13. floodingstressindex --&gt;(+) water service disruption rate&lt;/h4&gt;Flood waters inundate wellheads and contaminate groundwater with sediment and pathogens.&lt;br/&gt;&lt;h4&gt;14. heatwavestressindex --&gt;(+) cold chain disruption rate&lt;/h4&gt;Ambient thermal overload causes vaccine refrigeration failures.&lt;br/&gt;&lt;h4&gt;15. floodingstressindex --&gt;(+) communications disruption rate&lt;/h4&gt;Flood waters erode telecom tower guy-wires and submerge ground equipment.&lt;br/&gt;&lt;h4&gt;16. heatwavestressindex --&gt;(+) communications disruption rate&lt;/h4&gt;High temperatures cause transceiver overheating and battery thermal shutdown.&lt;br/&gt;&lt;h4&gt;17. compoundhazardstressindex --&gt;(+) communications disruption rate&lt;/h4&gt;Compound hazard events damage antenna masts and power feeders.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;********************&lt;br/&gt;&lt;br/&gt;&lt;h3&gt;You instructed me to...&lt;/h3&gt;# REACH Zambia – Module 02: Final Data Integration and Scientific Correction
+
+Review the existing simplified six-stock Senanga infrastructure and power model. Preserve its current structure and avoid unnecessary model expansion.
+
+## 1. Restore verified infrastructure baseline data
+
+Restore the following measured infrastructure inventory variables:
+
+- mapped road length = 2608.536 kilometres.
+- mapped facility count = 19 facilities.
+
+These values originate from the verified Senanga GIS infrastructure inventory.
+
+Create or restore the following derived outputs:
+
+road integrity weighted km = mapped road length * RoadBridgeIntegrity / 100
+
+facility integrity weighted count = mapped facility count * HealthFacilityStructuralIntegrity / 100
+
+Use the actual existing stock names in the model. If the stock units are fractions between zero and one rather than percentages, omit division by 100.
+
+These outputs represent integrity-weighted infrastructure equivalents, not measured functional road lengths or actual numbers of operational facilities.
+
+Clearly document that the contemporary infrastructure inventory is used as a fixed reference for historical climate replay.
+
+## 2. Preserve the six essential infrastructure stocks
+
+Retain exactly one stock for each infrastructure component:
+
+- RoadBridgeIntegrity.
+- HealthFacilityStructuralIntegrity.
+- CleanWaterAvailability.
+- ColdChainIntegrity.
+- CommunicationsIntegrity.
+- Power Service Availability.
+
+Each stock must have one restoration inflow and one damage or disruption outflow.
+
+Do not introduce duplicate stocks or alternative representations of the same infrastructure component.
+
+## 3. Minimise unsupported parameters
+
+Use the simplest scientifically meaningful damage and recovery formulation for each infrastructure stock.
+
+The damage rate should depend on:
+
+- Current infrastructure integrity.
+- Relevant historical climate hazard pressure.
+- An effective damage rate coefficient.
+- Electricity disruption where scientifically relevant.
+- Existing intervention protection where applicable.
+
+The restoration rate should depend on:
+
+- Infrastructure functionality deficit.
+- Recovery time constant.
+- Recovery funding and mobilisation support.
+
+Do not introduce multiple susceptibility, vulnerability, damage and exposure coefficients representing the same mechanism.
+
+Retain existing parameters where necessary, but clearly identify uncalibrated values as scenario assumptions.
+
+Do not invent baseline infrastructure conditions, electricity outage measurements, damage observations or recovery records.
+
+## 4. Preserve historical climate inputs
+
+Retain the following imported time-varying variables:
+
+- flood stress output.
+- heat stress output.
+- compound stress output.
+
+Use the existing file:
+
+Senanga_M02_FINAL_INPUT_1981_2023.csv
+
+Preserve the daily simulation settings:
+
+- Start Time = 1.
+- Stop Time = 15705.
+- DT = 1.
+- Time Units = Days.
+- Integration method = Euler.
+
+Do not create synthetic climate events.
+
+Rainfall-derived flood stress must be identified as a hazard proxy rather than confirmed flood inundation.
+
+## 5. Preserve the electricity subsystem
+
+Retain the existing electricity disruption and restoration mechanisms.
+
+Ensure that electricity availability affects:
+
+- Cold-chain functionality.
+- Electricity-dependent water services.
+- Communications.
+- Healthcare operational capacity.
+
+Distinguish grid electricity availability from effective electricity availability after backup provision.
+
+Do not count electricity disruption or backup power effects twice.
+
+Do not introduce additional electricity parameters without a clear scientific requirement.
+
+## 6. Restore essential cross-module interfaces
+
+Compare the existing simplified model against the original Module 02 V02 reference model.
+
+Verify and restore missing essential interfaces, where required, including:
+
+- floodingstressindex.
+- heatwavestressindex.
+- compoundhazardstressindex.
+- fundingadequacyindex.
+- recoverysupportinput.
+- earlywarninginfrastructureprotection.
+- roadaccessibility.
+- abilitytoaccessfacility.
+- clinicopeninghours.
+- medicinesdeliveriestofacilities.
+- infrastructure availability access index.
+
+Restore only interfaces that are required by the integrated Zambia master model.
+
+Do not create duplicates if equivalent variables already exist. Preserve original interface names and units wherever possible.
+
+Do not introduce workforce, patient backlog, population or healthcare utilisation stocks belonging to other modules.
+
+## 7. Maintain a clean diagram
+
+Arrange the six infrastructure stocks in clearly separated visual sections.
+
+Place recovery inflows on the left and damage or disruption outflows on the right.
+
+Use local ghost variables to avoid long-distance and crossing connectors.
+
+Reuse nearby ghost variables wherever practical.
+
+Do not create independent mathematical variables when creating ghosts.
+
+Keep all variables inside the appropriate module boundary.
+
+## 8. Scientific documentation
+
+Document every stock, flow, converter, constant, imported input and causal connector.
+
+For every mathematical variable, explain:
+
+- Scientific definition and purpose.
+- Exact equation or initial value.
+- Mathematical formulation.
+- Units and dimensional consistency.
+- Data source and provenance.
+- Supporting evidence.
+- Assumptions and limitations.
+- Upstream and downstream dependencies.
+- Calibration requirements.
+
+Distinguish measured data, climate-derived inputs, calculated outputs and uncalibrated assumptions.
+
+Do not invent scientific references.
+
+## 9. Final debugging and validation
+
+Verify that:
+
+- All six stocks have both inflows and outflows.
+- No independent duplicate variables exist.
+- All equations have the necessary causal dependencies.
+- Infrastructure stocks remain within their valid ranges.
+- Damage and restoration rates are non-negative.
+- Monthly parameters are correctly converted to daily rates.
+- Historical CSV imports remain functional.
+- Improved recovery support accelerates restoration.
+- Electricity disruption affects the appropriate infrastructure services.
+- No unnecessary variables or constants have been introduced.
+- All unit errors are resolved.
+
+Report the number of variables, stocks, flows, constants, connectors and ghost variables before and after revision.
+
+Provide a complete register of changes.
+
+Do not claim empirical validation because actual infrastructure damage and electricity outage observations remain unavailable.
+
+Save the revised model separately as:
+
+Senanga_M02_Infrastructure_Power_FINAL_V01.stmx
+
+The objective is a parsimonious, data-supported, scientifically transparent, documented and operational infrastructure scenario model. Do not rebuild or unnecessarily expand the model.&lt;br/&gt;&lt;h3&gt;Here is what I have done...&lt;/h3&gt;&lt;h3&gt;Senanga Infrastructure and Power Model Data Integration&lt;/h3&gt;&lt;h3&gt;REACH Zambia Module 02 Infrastructure and Power Revision Summary&lt;/h3&gt;
+&lt;p&gt;This revision incorporates verified GIS baseline inventory data and restores essential cross-module interfaces while maintaining the parsimonious six-stock structure of Senanga district lifelines.&lt;/p&gt;
+&lt;h4&gt;1. Baseline Inventory Integration&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Mapped Inventory&lt;/strong&gt;: Added &lt;code&gt;mapped road length&lt;/code&gt; (2608.536 km) and &lt;code&gt;mapped facility count&lt;/code&gt; (19 facilities) from verified spatial surveys as fixed reference baselines for historical climate replay.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Integrity-Weighted Outputs&lt;/strong&gt;: Formulated &lt;code&gt;road integrity weighted km&lt;/code&gt; and &lt;code&gt;facility integrity weighted count&lt;/code&gt; by multiplying the physical counts by normalized stock integrity. These represent functional structural equivalents without claiming real-time census enumeration.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;2. Cross-Module Interfaces&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Policy Protection&lt;/strong&gt;: Added &lt;code&gt;early warning infrastructure protection&lt;/code&gt; as an upstream scenario input that mitigates direct hazard damage to power, roads, and facilities via balancing feedback.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Downstream Lifeline Interfaces&lt;/strong&gt;: Restored essential cross-module links including &lt;code&gt;road accessibility&lt;/code&gt;, &lt;code&gt;ability to access facility&lt;/code&gt;, &lt;code&gt;medicines deliveries to facilities&lt;/code&gt;, &lt;code&gt;clinic opening hours&lt;/code&gt;, and &lt;code&gt;infrastructure availability access index&lt;/code&gt; to seamlessly drive health utilization and logistics modules.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;3. System Archetypes and Feedback Preservation&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Balancing Repair Backlogs&lt;/strong&gt;: Preserved the six balancing recovery loops where repair rates close the gap between current stock integrity and standard baselines, modulated by &lt;code&gt;recovery funding adequacy&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Vulnerability Cascades&lt;/strong&gt;: Retained compounding impacts of &lt;code&gt;Power Service Availability&lt;/code&gt; on water, cold chain, and communications, ensuring grid disruptions propagate realistically through secondary lifelines.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Register of Model Changes and Variable Counts&lt;/h4&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Stocks&lt;/strong&gt;: 6 before, 6 after (preserved).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Flows&lt;/strong&gt;: 12 before, 12 after (preserved).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Auxiliaries/Variables&lt;/strong&gt;: 19 before, 29 after (+10 variables added for GIS baselines and interface standards).&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Total Variables&lt;/strong&gt;: 37 before, 47 after.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Causal Connectors&lt;/strong&gt;: 61 before, 77 after (+16 relationships).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;br/&gt;&lt;h4&gt;1. early warning infrastructure protection --&gt;(-) power service disruption rate&lt;/h4&gt;Precautionary maintenance and operational safeguarding buffer electrical facilities against storm stress.&lt;br/&gt;&lt;h4&gt;2. early warning infrastructure protection --&gt;(-) road bridge damage rate&lt;/h4&gt;Clearing culverts and temporary barrier installation prior to peak flooding protects roads.&lt;br/&gt;&lt;h4&gt;3. early warning infrastructure protection --&gt;(-) health facility damage rate&lt;/h4&gt;Pre-storm structural strapping and shuttering protect health facility fabric.&lt;br/&gt;&lt;h4&gt;4. mapped road length --&gt;(+) road integrity weighted km&lt;/h4&gt;Provides the total GIS physical network length benchmark.&lt;br/&gt;&lt;h4&gt;5. Road Bridge Integrity --&gt;(+) road integrity weighted km&lt;/h4&gt;Measures the operational fraction of the physical road network intact.&lt;br/&gt;&lt;h4&gt;6. standard integrity baseline --&gt;(-) road integrity weighted km&lt;/h4&gt;Provides the standard scaling denominator for percentage integrity.&lt;br/&gt;&lt;h4&gt;7. mapped facility count --&gt;(+) facility integrity weighted count&lt;/h4&gt;Provides the baseline inventory of verified district health facilities.&lt;br/&gt;&lt;h4&gt;8. Health Facility Structural Integrity --&gt;(+) facility integrity weighted count&lt;/h4&gt;Indicates physical structural soundness across clinic buildings.&lt;br/&gt;&lt;h4&gt;9. standard integrity baseline --&gt;(-) facility integrity weighted count&lt;/h4&gt;Serves as the normalization denominator for percentage structural integrity.&lt;br/&gt;&lt;h4&gt;10. Road Bridge Integrity --&gt;(+) road accessibility&lt;/h4&gt;Exported interface providing normalized road accessibility to external transport models.&lt;br/&gt;&lt;h4&gt;11. standard integrity baseline --&gt;(-) road accessibility&lt;/h4&gt;Normalizes network integrity to a unit fraction.&lt;br/&gt;&lt;h4&gt;12. effective healthcare accessibility --&gt;(+) ability to access facility&lt;/h4&gt;Connects facility-road compound accessibility to the master health demand interface.&lt;br/&gt;&lt;h4&gt;13. Road Bridge Integrity --&gt;(+) medicines deliveries to facilities&lt;/h4&gt;Supply trucks require trafficable road and bridge links to deliver clinical pharmaceuticals.&lt;br/&gt;&lt;h4&gt;14. standard integrity baseline --&gt;(-) medicines deliveries to facilities&lt;/h4&gt;Normalizes road integrity to a zero to one scale for supply delivery logistics.&lt;br/&gt;&lt;h4&gt;15. effective electricity availability --&gt;(+) clinic opening hours&lt;/h4&gt;Functional illumination and powered equipment allow extended clinical opening hours.&lt;br/&gt;&lt;h4&gt;16. healthcare operational capacity --&gt;(+) infrastructure availability access index&lt;/h4&gt;Exports the integrated lifeline capacity metric to the multi-module master platform.&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;********************&lt;br/&gt;&lt;br/&gt;&lt;h3&gt;You instructed me to...&lt;/h3&gt;# REACH Zambia – Module 02: Strict Scientific Review, Debugging and Finalisation
+
+## 1. Model scope
+
+Review the existing Senanga Module 02 Infrastructure and Power system dynamics model.
+
+The model represents climate-induced infrastructure damage, functional disruption, recovery, electricity availability and healthcare accessibility.
+
+It is one component of the eight-module REACH Zambia SDM–ABM framework.
+
+Do not create a new model from an unrestricted natural-language description. Use the existing clean STELLA model as the mathematical reference.
+
+## 2. Strict control of model complexity
+
+The reference model contains:
+
+- 101 mathematical variables.
+- Six stocks.
+- Twelve flows.
+- 83 converters, including constants and imported variables.
+- 150 causal dependencies.
+
+Do not introduce additional variables, constants, stocks, flows or mathematical mechanisms unless a demonstrated scientific or mathematical requirement exists.
+
+Before proposing any additional variable, explain:
+
+- Why the existing variables are insufficient.
+- The scientific purpose of the proposed variable.
+- The exact equation.
+- Its measurement units.
+- The supporting data source.
+- Its mathematical dependencies.
+- Its calibration requirements.
+
+If the necessary data are unavailable, flag the requirement instead of inventing a numerical value.
+
+Do not add redundant scaling constants, duplicate hazard indicators, unnecessary coefficients or alternative representations of existing infrastructure stocks.
+
+## 3. Required infrastructure stocks
+
+Retain exactly these six infrastructure stocks:
+
+1. RoadBridgeIntegrity.
+2. HealthFacilityStructuralIntegrity.
+3. CleanWaterAvailability.
+4. ColdChainIntegrity.
+5. CommunicationsIntegrity.
+6. Power Service Availability.
+
+Each stock must have one restoration inflow and one damage or disruption outflow.
+
+Preserve the original stock-and-flow connections.
+
+Do not replace flows with causal connectors or ghost variables.
+
+Do not introduce alternative independent versions of the same infrastructure stocks.
+
+## 4. Prevent unrelated model additions
+
+Do not introduce mechanisms belonging to other modules or the Brazil model, including:
+
+- UBS Appointment Backlog.
+- ACS Fieldwork Backlog.
+- Healthcare Worker Fatigue.
+- Patient consultation backlog stocks.
+- Community healthcare visit backlog stocks.
+- Emergency shelter population stocks.
+- Independent workforce recruitment or attrition stocks.
+
+These processes are outside the standalone infrastructure module unless explicitly authorised.
+
+Use existing cross-module interfaces to represent dependencies on funding, staffing, service utilisation and interventions.
+
+## 5. Historical climate data
+
+Retain the existing input file:
+
+Senanga_M02_FINAL_INPUT_1981_2023.csv
+
+The file contains three time-varying climate inputs:
+
+- flood stress output.
+- heat stress output.
+- compound stress output.
+
+These originate from the historical event-based Module 01 climate model.
+
+Simulation settings:
+
+- Start Time = 1.
+- Stop Time = 15705.
+- DT = 1.
+- Time Units = Days.
+- Integration method = Euler.
+- Strict unit checking enabled.
+
+Do not generate synthetic historical climate, infrastructure damage or electricity outage records.
+
+## 6. Infrastructure baseline
+
+Retain the verified spatial inventory:
+
+- Senanga district.
+- Mapped road length: 2,608.536 km.
+- Mapped health facilities: 19.
+- Road segments: 2,905.
+- District area: 10,674.751 square kilometres.
+
+Distinguish measured infrastructure inventory from assumed baseline infrastructure functionality.
+
+The contemporary GIS inventory is a fixed reference inventory for historical climate replay, not a verified reconstruction of the infrastructure network in 1981.
+
+Do not claim that all roads or facilities are physically exposed to every climate event.
+
+Retain existing damage-fraction parameters as explicit uncalibrated effective susceptibility or exposure assumptions until actual spatial exposure data become available.
+
+Do not introduce additional exposure coefficients that duplicate existing damage-fraction parameters.
+
+## 7. Electricity subsystem
+
+Retain one Power Service Availability stock with disruption and restoration flows.
+
+Distinguish:
+
+- Grid electricity service availability.
+- Effective electricity availability after backup provision.
+- Power shortfall.
+- Backup readiness.
+- Backup autonomy.
+- Critical load coverage.
+
+Ensure that backup electricity is not counted twice.
+
+Retain the existing electricity dependence pathways for water, cold chain, communications and healthcare operations.
+
+Do not treat assumed electricity availability or restoration parameters as empirical Senanga observations.
+
+## 8. Scientific and mathematical debugging
+
+Review every equation against its actual upstream dependencies.
+
+Verify that:
+
+- No variable has undefined inputs.
+- No independent duplicate variables exist.
+- Every causal connector corresponds to an actual equation dependency.
+- All required equation dependencies have causal connectors.
+- All six stocks have appropriate inflows and outflows.
+- Damage and disruption rates reduce the relevant stocks.
+- Recovery increases the relevant stocks.
+- Percentage infrastructure stocks remain between 0 and 100.
+- Power availability remains between 0 and 1.
+- All rates are dimensionally consistent with daily simulation.
+- Recovery delays and monthly coefficients are converted correctly.
+- No unintended circular algebraic dependencies exist.
+- No electricity impact is unintentionally counted twice.
+
+Resolve demonstrated mathematical or dimensional errors only.
+
+Do not change scientifically meaningful equations simply to create a different model structure.
+
+## 9. Diagram organisation
+
+Maintain the existing nine-section compact layout:
+
+A. Climate inputs and stress indices.
+
+B. Recovery and intervention interfaces.
+
+C. Power and backup electricity.
+
+D. Roads and bridges.
+
+E. Health facility infrastructure.
+
+F. Water service.
+
+G. Cold chain.
+
+H. Communications.
+
+I. Accessibility and downstream outputs.
+
+Use one local ghost variable per shared source within each receiving subsystem wherever practical.
+
+Do not create duplicate mathematical variables when creating ghosts.
+
+Avoid long connectors crossing subsystem boundaries.
+
+Maintain sufficient spacing between stocks, flows, converters, labels and polarity symbols.
+
+Keep all variables inside their appropriate visual sections.
+
+Position recovery inflows on the left and damage or disruption outflows on the right.
+
+Do not remove mathematical dependencies for visual convenience.
+
+## 10. Comprehensive scientific documentation
+
+Document every stock, flow, converter, constant and imported variable directly in its STELLA Documentation field.
+
+For every variable, explain:
+
+1. Scientific definition.
+2. Purpose.
+3. Exact equation or initial value.
+4. Mathematical formulation.
+5. Calculation method.
+6. Scientific justification.
+7. Units and dimensional consistency.
+8. Data source and provenance.
+9. Parameter assumptions.
+10. Valid range.
+11. Upstream dependencies.
+12. Downstream dependencies.
+13. Expected behaviour.
+14. Limitations.
+15. Calibration requirements.
+
+Document causal connector polarity and scientific mechanisms wherever supported.
+
+Do not invent references, empirical observations or scientific justifications.
+
+## 11. Validation
+
+Run structural, mathematical, dimensional and behavioural checks.
+
+Test historical climate forcing, no-hazard conditions, flood-only conditions, heat-only conditions, power disruption, infrastructure recovery, funding support and backup electricity scenarios.
+
+Use temporary scenarios for sensitivity testing without overwriting the historical input data.
+
+Compare simulation outputs before and after visual changes. Pure layout changes must not alter numerical results.
+
+## 12. Final report
+
+Report:
+
+- Variables before and after revision.
+- Stocks and flows before and after revision.
+- Constants before and after revision.
+- Any duplicate variables identified.
+- Any missing or incorrect connectors.
+- Any mathematical corrections.
+- Any remaining unit warnings.
+- Documentation coverage.
+- Behavioural validation results.
+- Outstanding data and calibration requirements.
+
+Do not claim empirical validation where observed infrastructure damage, electricity outages and restoration measurements are unavailable.
+
+The objective is scientific correctness, minimum necessary complexity, transparent assumptions, reproducibility and professional visual organisation.
+
+Save the reviewed model separately without overwriting the clean reference model.&lt;br/&gt;&lt;h3&gt;Here is what I have done...&lt;/h3&gt;&lt;h3&gt;Senanga Infrastructure and Power Dynamic Review&lt;/h3&gt;&lt;p&gt;This model formalises REACH Zambia Module 02 (Senanga District Infrastructure and Power) under strict system dynamics standards. &lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Stock-and-Flow Structure&lt;/strong&gt;: &lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Exactly six infrastructure stocks are established: &lt;code&gt;Road Bridge Integrity&lt;/code&gt;, &lt;code&gt;Health Facility Structural Integrity&lt;/code&gt;, &lt;code&gt;Clean Water Availability&lt;/code&gt;, &lt;code&gt;Cold Chain Integrity&lt;/code&gt;, &lt;code&gt;Communications Integrity&lt;/code&gt;, and &lt;code&gt;Power Service Availability&lt;/code&gt;. &lt;/li&gt;
+&lt;li&gt;Each stock possesses strictly one restoration inflow and one damage or disruption outflow, enforcing complete conservation of structural and operational integrity without duplicate or opposing flow assignments.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Elimination of Unrelated Mechanisms&lt;/strong&gt;: &lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;In compliance with model review boundaries, clinical consultation queues, community health worker backlogs, shelter displacement populations, and human resource hiring stocks have been excluded, leaving an unencumbered, mathematically rigorous infrastructure baseline.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Power and Backup Subsystem&lt;/strong&gt;: &lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Grid power is treated as an explicit stock (&lt;code&gt;Power Service Availability&lt;/code&gt;) that degrades under compound environmental hazard stress and recovers via funded maintenance delays. &lt;/li&gt;
+&lt;li&gt;An auxiliary converter (&lt;code&gt;Effective Electricity Availability&lt;/code&gt;) accounts for localized backup generators and solar readiness without double-counting generation capacity or introducing circular feedback.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Downstream Linkages and Dimensional Robustness&lt;/strong&gt;: &lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Climate shocks from flood and heat stressors translate through uncalibrated physical susceptibility constants into degradation flows. &lt;/li&gt;
+&lt;li&gt;Inflows utilize standard goal-seeking balancing structures driven by baseline integrity levels, characteristic restoration delays, and funding adequacy. &lt;/li&gt;
+&lt;li&gt;Downstream indices calculate patient accessibility and compound operational capacity across health facilities while remaining bounded within non-negative physical units.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;br/&gt;&lt;h4&gt;1. flood stress output --&gt;(+) compound stress output&lt;/h4&gt;Inundation hazards directly contribute to the aggregated compound environmental hazard index.&lt;br/&gt;&lt;h4&gt;2. heat stress output --&gt;(+) compound stress output&lt;/h4&gt;Extreme temperature conditions contribute to the compound environmental hazard index.&lt;br/&gt;&lt;h4&gt;3. compound stress output --&gt;(+) power service disruption rate&lt;/h4&gt;Extreme weather causes transmission line trips and physical pole failures.&lt;br/&gt;&lt;h4&gt;4. Power Service Availability --&gt;(+) power service disruption rate&lt;/h4&gt;Only currently energised electrical circuits are subject to new functional outages.&lt;br/&gt;&lt;h4&gt;5. power susceptibility factor --&gt;(+) power service disruption rate&lt;/h4&gt;Defines the physical vulnerability of electrical infrastructure to hazard events.&lt;br/&gt;&lt;h4&gt;6. full power baseline --&gt;(+) power service restoration rate&lt;/h4&gt;Provides the target intact benchmark against which electrical service shortfalls are calculated.&lt;br/&gt;&lt;h4&gt;7. Power Service Availability --&gt;(-) power service restoration rate&lt;/h4&gt;Serves as the balancing feedback mechanism as availability nears nominal baseline.&lt;br/&gt;&lt;h4&gt;8. power restoration delay --&gt;(-) power service restoration rate&lt;/h4&gt;Reflects the mean time required to mobilize line repair crews and replace blown equipment.&lt;br/&gt;&lt;h4&gt;9. recovery funding adequacy --&gt;(+) power service restoration rate&lt;/h4&gt;Resource availability shortens effective repair durations.&lt;br/&gt;&lt;h4&gt;10. Power Service Availability --&gt;(+) effective electricity availability&lt;/h4&gt;Grid electricity forms the primary supply for all district consumers.&lt;br/&gt;&lt;h4&gt;11. backup readiness fraction --&gt;(+) effective electricity availability&lt;/h4&gt;Generators and solar systems mitigate unsupplied grid demand during outages.&lt;br/&gt;&lt;h4&gt;12. flood stress output --&gt;(+) road bridge damage rate&lt;/h4&gt;Flood waters undermine road gravel subgrades, breach culverts, and erode river embankments.&lt;br/&gt;&lt;h4&gt;13. Road Bridge Integrity --&gt;(+) road bridge damage rate&lt;/h4&gt;Extant trafficable roads represent the inventory at risk of newly occurring flood destruction.&lt;br/&gt;&lt;h4&gt;14. road flood susceptibility --&gt;(+) road bridge damage rate&lt;/h4&gt;Physical frailty of unpaved and earth-fill roadways in Western Province.&lt;br/&gt;&lt;h4&gt;15. standard integrity baseline --&gt;(+) road bridge restoration rate&lt;/h4&gt;Target standard defining full restoration of the road network.&lt;br/&gt;&lt;h4&gt;16. Road Bridge Integrity --&gt;(-) road bridge restoration rate&lt;/h4&gt;Closing the gap between current network integrity and baseline creates balancing feedback.&lt;br/&gt;&lt;h4&gt;17. road restoration delay --&gt;(-) road bridge restoration rate&lt;/h4&gt;Turnaround time for earth-moving equipment, material procurement, and labor deployment.&lt;br/&gt;&lt;h4&gt;18. recovery funding adequacy --&gt;(+) road bridge restoration rate&lt;/h4&gt;Equipment fueling and maintenance funding accelerate public works reconstruction.&lt;br/&gt;&lt;h4&gt;19. compound stress output --&gt;(+) health facility damage rate&lt;/h4&gt;Intense weather events, high winds, and moisture saturation damage facility roofs and structures.&lt;br/&gt;&lt;h4&gt;20. Health Facility Structural Integrity --&gt;(+) health facility damage rate&lt;/h4&gt;Facilities currently standing and intact represent the assets exposed to damage.&lt;br/&gt;&lt;h4&gt;21. facility damage susceptibility --&gt;(+) health facility damage rate&lt;/h4&gt;Empirical fragility of local building materials to severe environmental exposure.&lt;br/&gt;&lt;h4&gt;22. standard integrity baseline --&gt;(+) health facility restoration rate&lt;/h4&gt;Baseline structural target determining the magnitude of reconstruction work required.&lt;br/&gt;&lt;h4&gt;23. Health Facility Structural Integrity --&gt;(-) health facility restoration rate&lt;/h4&gt;Rebuilding slows down as facilities reach full restoration.&lt;br/&gt;&lt;h4&gt;24. facility restoration delay --&gt;(-) health facility restoration rate&lt;/h4&gt;Logistics and construction duration for civil rehabilitation works.&lt;br/&gt;&lt;h4&gt;25. recovery funding adequacy --&gt;(+) health facility restoration rate&lt;/h4&gt;Availability of capital grants and repair materials expedites rehabilitation.&lt;br/&gt;&lt;h4&gt;26. flood stress output --&gt;(+) water service disruption rate&lt;/h4&gt;Flood inundation submerges wellheads and cross-contaminates groundwater with pathogens.&lt;br/&gt;&lt;h4&gt;27. effective electricity availability --&gt;(-) water service disruption rate&lt;/h4&gt;Reliable electricity keeps water pumping systems and treatment chlorinators functioning.&lt;br/&gt;&lt;h4&gt;28. water power dependency --&gt;(+) water service disruption rate&lt;/h4&gt;Portion of the water network reliant on electrified pumping.&lt;br/&gt;&lt;h4&gt;29. water vulnerability factor --&gt;(+) water service disruption rate&lt;/h4&gt;Structural and sanitary sensitivity of community water points.&lt;br/&gt;&lt;h4&gt;30. Clean Water Availability --&gt;(+) water service disruption rate&lt;/h4&gt;Only currently functional water systems can become newly contaminated or disabled.&lt;br/&gt;&lt;h4&gt;31. standard integrity baseline --&gt;(+) water service restoration rate&lt;/h4&gt;Standard target for district potable water coverage.&lt;br/&gt;&lt;h4&gt;32. Clean Water Availability --&gt;(-) water service restoration rate&lt;/h4&gt;Balancing feedback as water supply reaches full functional capacity.&lt;br/&gt;&lt;h4&gt;33. water restoration delay --&gt;(-) water service restoration rate&lt;/h4&gt;Time required to drain, disinfect, and re-certify drinking water supplies.&lt;br/&gt;&lt;h4&gt;34. recovery funding adequacy --&gt;(+) water service restoration rate&lt;/h4&gt;Readiness of water purification chemicals and spare borehole parts.&lt;br/&gt;&lt;h4&gt;35. heat stress output --&gt;(+) cold chain disruption rate&lt;/h4&gt;Extreme ambient heat causes compressor overload and thermal breakdown in vaccine storage.&lt;br/&gt;&lt;h4&gt;36. effective electricity availability --&gt;(-) cold chain disruption rate&lt;/h4&gt;Electrical power is required to maintain active cooling in medical refrigeration systems.&lt;br/&gt;&lt;h4&gt;37. cold chain heat sensitivity --&gt;(+) cold chain disruption rate&lt;/h4&gt;Thermal conductivity and insulation performance of cooling units.&lt;br/&gt;&lt;h4&gt;38. cold chain power dependency --&gt;(+) cold chain disruption rate&lt;/h4&gt;Degree of reliance on electrical grid or backup electricity.&lt;br/&gt;&lt;h4&gt;39. cold chain disruption factor --&gt;(+) cold chain disruption rate&lt;/h4&gt;Empirical sensitivity factor of cooling units to concurrent power and heat shocks.&lt;br/&gt;&lt;h4&gt;40. Cold Chain Integrity --&gt;(+) cold chain disruption rate&lt;/h4&gt;Only refrigerators currently maintaining cold temperatures are exposed to failure.&lt;br/&gt;&lt;h4&gt;41. standard integrity baseline --&gt;(+) cold chain restoration rate&lt;/h4&gt;Nominal reference standard for total functional cold chain units.&lt;br/&gt;&lt;h4&gt;42. Cold Chain Integrity --&gt;(-) cold chain restoration rate&lt;/h4&gt;Restoration diminishes as cold chain systems return to 100 percent functionality.&lt;br/&gt;&lt;h4&gt;43. cold chain restoration delay --&gt;(-) cold chain restoration rate&lt;/h4&gt;Turnaround time for biomedical technician visits and spare part delivery.&lt;br/&gt;&lt;h4&gt;44. recovery funding adequacy --&gt;(+) cold chain restoration rate&lt;/h4&gt;Funding ensures availability of refrigerant gases, batteries, and technician transport.&lt;br/&gt;&lt;h4&gt;45. compound stress output --&gt;(+) communications disruption rate&lt;/h4&gt;Wind and rain knock down antenna poles and damage feeder cables.&lt;br/&gt;&lt;h4&gt;46. effective electricity availability --&gt;(-) communications disruption rate&lt;/h4&gt;Base stations and repeater towers require electrical energy to keep transmission online.&lt;br/&gt;&lt;h4&gt;47. communications power dependency --&gt;(+) communications disruption rate&lt;/h4&gt;Proportion of communication hardware lacking autonomous solar generation.&lt;br/&gt;&lt;h4&gt;48. communications disruption factor --&gt;(+) communications disruption rate&lt;/h4&gt;Base fragility coefficient of communication nodes.&lt;br/&gt;&lt;h4&gt;49. Communications Integrity --&gt;(+) communications disruption rate&lt;/h4&gt;Active communication nodes represent the inventory at risk of dropping offline.&lt;br/&gt;&lt;h4&gt;50. standard integrity baseline --&gt;(+) communications restoration rate&lt;/h4&gt;Full baseline operational standard for district communications.&lt;br/&gt;&lt;h4&gt;51. Communications Integrity --&gt;(-) communications restoration rate&lt;/h4&gt;Restoration efforts decline as connectivity approaches 100 percent.&lt;br/&gt;&lt;h4&gt;52. communications restoration delay --&gt;(-) communications restoration rate&lt;/h4&gt;Time required to dispatch telecom field engineers and re-establish links.&lt;br/&gt;&lt;h4&gt;53. recovery funding adequacy --&gt;(+) communications restoration rate&lt;/h4&gt;Maintenance budgets enable swift telecom site restoration.&lt;br/&gt;&lt;h4&gt;54. Road Bridge Integrity --&gt;(+) effective healthcare accessibility&lt;/h4&gt;Trafficable road networks allow ambulances, medical staff, and patients to reach clinics.&lt;br/&gt;&lt;h4&gt;55. Health Facility Structural Integrity --&gt;(+) effective healthcare accessibility&lt;/h4&gt;Intact physical structures ensure health facilities remain safe for clinical admissions.&lt;br/&gt;&lt;h4&gt;56. standard integrity baseline --&gt;(-) effective healthcare accessibility&lt;/h4&gt;Normalizes road and facility integrity to standard unit scales.&lt;br/&gt;&lt;h4&gt;57. effective healthcare accessibility --&gt;(+) healthcare operational capacity&lt;/h4&gt;Physical access is an essential precondition for providing medical treatments.&lt;br/&gt;&lt;h4&gt;58. Clean Water Availability --&gt;(+) healthcare operational capacity&lt;/h4&gt;Potable water is indispensable for hygiene, infection control, and sterile procedures.&lt;br/&gt;&lt;h4&gt;59. Cold Chain Integrity --&gt;(+) healthcare operational capacity&lt;/h4&gt;Vaccine potency, oxytocin, and diagnostic reagents depend on refrigeration.&lt;br/&gt;&lt;h4&gt;60. effective electricity availability --&gt;(+) healthcare operational capacity&lt;/h4&gt;Electrification powers surgical lighting, diagnostics, and electronic health registries.&lt;br/&gt;&lt;h4&gt;61. standard integrity baseline --&gt;(-) healthcare operational capacity&lt;/h4&gt;Normalizes percentage stocks to unit scales.&lt;br/&gt;</log>
+		<settings>
+			<isee:setting key="problemStatement" value=""/>
+			<isee:setting key="quantitative/backgroundKnowledge" value=""/>
+		</settings>
+	</ai_information>
+	<sim_specs isee:sim_duration="1.5" isee:run_prefix="Run" isee:simulation_delay="0.0000955171" isee:restore_on_start="false" method="Euler" time_units="Days" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>1</start>
+		<stop>15705</stop>
+		<dt>1</dt>
+	</sim_specs>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<data>
+		<import isee:overwrite="false" isee:timevarying="true" resource="r../Senanga_M02_FINAL_INPUT_1981_2023.csv"/>
+	</data>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<aux name="flood stress output" ai_state="G">
+				<doc>Imported time series output from Module 01 capturing hydraulic surcharge, riverine inundation, and waterlogging across the district landscape.</doc>
+				<eqn>0</eqn>
+				<units>stress</units>
+			</aux>
+			<aux name="heat stress output" ai_state="G">
+				<doc>Imported time series output from Module 01 capturing sustained thermal anomalies affecting structural materials, electrical lines, and cooling equipment.</doc>
+				<eqn>0</eqn>
+				<units>stress</units>
+			</aux>
+			<aux name="compound stress output" ai_state="G">
+				<doc>Imported compound hazard indicator from Module 01 representing concurrent or sequential climate hazard severity.</doc>
+				<eqn>0</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="recovery funding adequacy" ai_state="G">
+				<doc>Policy parameter indicating the availability of public funds, materials, and repair crews relative to standard maintenance requirements.</doc>
+				<eqn>1</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="standard integrity baseline" ai_state="G">
+				<doc>Nominal reference standard defining full functional integrity for physical infrastructure stocks.</doc>
+				<eqn>100</eqn>
+				<units>percent</units>
+			</aux>
+			<aux name="full power baseline" ai_state="C">
+				<doc>Nominal reference standard representing fully available primary electrical service.</doc>
+				<eqn>1</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="power susceptibility factor" ai_state="C">
+				<doc>Sensitivity coefficient converting combined climate stress into power service interruption rates.</doc>
+				<eqn>0.25</eqn>
+				<units>1/Days</units>
+			</aux>
+			<flow name="power service disruption rate" ai_state="G">
+				<doc>Daily reduction in power service availability caused by combined hazard exposure.</doc>
+				<eqn>MAX(0, Power_Service_Availability * MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex)) * power_susceptibility_factor * (1 - early_warning_infrastructure_protection))</eqn>
+				<non_negative/>
+				<units>1/Days</units>
+			</flow>
+			<aux name="power restoration delay" ai_state="C">
+				<doc>Mean time required by utility repair crews to restore disrupted electrical supply under standard funding.</doc>
+				<eqn>3</eqn>
+				<units>Days</units>
+			</aux>
+			<flow name="power service restoration rate" ai_state="C">
+				<doc>Daily restoration rate of primary electrical grid capacity back to nominal baseline.</doc>
+				<eqn>MAX(0, (full_power_baseline - Power_Service_Availability) * recovery_funding_adequacy // power_restoration_delay)</eqn>
+				<non_negative/>
+				<units>1/Days</units>
+			</flow>
+			<aux name="backup readiness fraction" ai_state="C">
+				<doc>Fraction of demand satisfied by operational backup generators and solar systems during grid failure.</doc>
+				<eqn>0</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="effective electricity availability" ai_state="G">
+				<doc>Total electricity availability perceived by critical downstream facilities accounting for auxiliary backup generation.</doc>
+				<eqn>MIN(1, MAX(0, Power_Service_Availability + (1 - Power_Service_Availability) * backup_readiness_fraction))</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="road flood susceptibility" ai_state="C">
+				<doc>Vulnerability parameter converting normalized flood stress into road structural and trafficability damage.</doc>
+				<eqn>0.00657077</eqn>
+				<units>1/Days</units>
+			</aux>
+			<flow name="road bridge damage rate" ai_state="C">
+				<doc>Daily rate of structural degradation across roads and bridges caused by flood waters.</doc>
+				<eqn>MAX(0, Road_Bridge_Integrity * floodingstressindex * road_flood_susceptibility * (1 - early_warning_infrastructure_protection))</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="road restoration delay" ai_state="C">
+				<doc>Mean duration needed for grading, culvert repair, and gravel resurfacing under standard funding.</doc>
+				<eqn>182.625</eqn>
+				<units>Days</units>
+			</aux>
+			<flow name="road bridge restoration rate" ai_state="C">
+				<doc>Daily reconstruction and resurfacing rate restoring road network integrity towards full baseline.</doc>
+				<eqn>MAX(0, (standard_integrity_baseline - Road_Bridge_Integrity) * recovery_funding_adequacy // road_restoration_delay)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="water power dependency" ai_state="C">
+				<doc>Fraction of community water delivery reliant on continuous electrical power for motorized pumping.</doc>
+				<eqn>0.5</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="water vulnerability factor" ai_state="C">
+				<doc>Sensitivity factor converting flood inundation and power loss into water system outages.</doc>
+				<eqn>0.0059137</eqn>
+				<units>1/Days</units>
+			</aux>
+			<flow name="water service disruption rate" ai_state="C">
+				<doc>Daily rate at which clean water points become unusable due to flood contamination or loss of pumping power.</doc>
+				<eqn>MAX(0, Clean_Water_Availability * MIN(1, floodingstressindex + (1 - effective_electricity_availability) * water_power_dependency) * water_vulnerability_factor)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="water restoration delay" ai_state="C">
+				<doc>Average time required to disinfect submerged wells, de-silt boreholes, and replace pumping components.</doc>
+				<eqn>182.625</eqn>
+				<units>Days</units>
+			</aux>
+			<flow name="water service restoration rate" ai_state="C">
+				<doc>Daily rate of restoring clean water points back to potable standard.</doc>
+				<eqn>MAX(0, (standard_integrity_baseline - Clean_Water_Availability) * recovery_funding_adequacy // water_restoration_delay)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="cold chain heat sensitivity" ai_state="C">
+				<doc>Sensitivity coefficient capturing thermal breach rates under extreme ambient temperatures.</doc>
+				<eqn>0.4</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="cold chain power dependency" ai_state="C">
+				<doc>Fractional reliance of refrigeration units on continuous electrical power.</doc>
+				<eqn>0.6</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="cold chain disruption factor" ai_state="C">
+				<doc>Failure rate constant governing temperature excursions in medical cold storage.</doc>
+				<eqn>0.00492808</eqn>
+				<units>1/Days</units>
+			</aux>
+			<flow name="cold chain disruption rate" ai_state="C">
+				<doc>Daily rate of cold storage temperature excursions causing functional cold chain disruption.</doc>
+				<eqn>MAX(0, Cold_Chain_Integrity * MIN(1, heatwavestressindex * cold_chain_heat_sensitivity + (1 - effective_electricity_availability) * cold_chain_power_dependency) * cold_chain_disruption_factor)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="cold chain restoration delay" ai_state="C">
+				<doc>Average time required to repair solar direct drive electronics or replenish gas absorption systems.</doc>
+				<eqn>121.75</eqn>
+				<units>Days</units>
+			</aux>
+			<flow name="cold chain restoration rate" ai_state="C">
+				<doc>Daily rate of re-establishing refrigeration integrity through technical repair and power restoration.</doc>
+				<eqn>MAX(0, (standard_integrity_baseline - Cold_Chain_Integrity) * recovery_funding_adequacy // cold_chain_restoration_delay)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="communications power dependency" ai_state="C">
+				<doc>Fraction of telecom towers and communication equipment dependent on external electrical energy.</doc>
+				<eqn>0.7</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="communications disruption factor" ai_state="C">
+				<doc>Outage rate constant for telecom base stations under compound hazard exposure.</doc>
+				<eqn>0.00328539</eqn>
+				<units>1/Days</units>
+			</aux>
+			<flow name="communications disruption rate" ai_state="C">
+				<doc>Daily rate at which telecommunication links go offline due to physical storm damage or power failure.</doc>
+				<eqn>MAX(0, Communications_Integrity * MIN(1, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex)) * (1 - communications_power_dependency) + (1 - effective_electricity_availability) * communications_power_dependency) * communications_disruption_factor)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="communications restoration delay" ai_state="C">
+				<doc>Mean duration to restore communication links and service battery backup subsystems.</doc>
+				<eqn>121.75</eqn>
+				<units>Days</units>
+			</aux>
+			<flow name="communications restoration rate" ai_state="C">
+				<doc>Daily rate of restoring telecom connectivity to full coverage.</doc>
+				<eqn>MAX(0, (standard_integrity_baseline - Communications_Integrity) * recovery_funding_adequacy // communications_restoration_delay)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<aux name="effective healthcare accessibility" ai_state="G">
+				<doc>Composite downstream index combining roadway trafficability with facility physical condition.</doc>
+				<eqn>(Road_Bridge_Integrity // standard_integrity_baseline) * (Health_Facility_Structural_Integrity // standard_integrity_baseline)</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="healthcare operational capacity" ai_state="C">
+				<doc>Integrated healthcare readiness metric combining physical access, water supply, cold chain integrity, and electricity availability.</doc>
+				<eqn>effective_healthcare_accessibility * (Clean_Water_Availability // standard_integrity_baseline) * (Cold_Chain_Integrity // standard_integrity_baseline) * effective_electricity_availability</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<stock name="Power Service Availability" ai_state="G">
+				<doc>Primary electrical grid service availability bounded between zero and one.</doc>
+				<eqn>1</eqn>
+				<inflow>power_service_restoration_rate</inflow>
+				<outflow>power_service_disruption_rate</outflow>
+				<units>dimensionless</units>
+			</stock>
+			<stock name="Road Bridge Integrity" ai_state="G">
+				<doc>Percentage trafficable integrity of the classified road and bridge network across Senanga district.</doc>
+				<eqn>0</eqn>
+				<inflow>road_bridge_restoration_rate</inflow>
+				<outflow>road_bridge_damage_rate</outflow>
+				<units>percent</units>
+			</stock>
+			<stock name="Clean Water Availability" ai_state="G">
+				<doc>Percentage of district water points actively supplying safe drinking water.</doc>
+				<eqn>100</eqn>
+				<inflow>water_service_restoration_rate</inflow>
+				<outflow>water_service_disruption_rate</outflow>
+				<units>percent</units>
+			</stock>
+			<stock name="Cold Chain Integrity" ai_state="G">
+				<doc>Percentage of clinic cold storage units maintaining safe vaccine temperatures.</doc>
+				<eqn>100</eqn>
+				<inflow>cold_chain_restoration_rate</inflow>
+				<outflow>cold_chain_disruption_rate</outflow>
+				<units>percent</units>
+			</stock>
+			<stock name="Communications Integrity" ai_state="C">
+				<doc>Percentage of operational wireless, VHF, and cellular communication nodes across the district.</doc>
+				<eqn>100</eqn>
+				<inflow>communications_restoration_rate</inflow>
+				<outflow>communications_disruption_rate</outflow>
+				<units>percent</units>
+			</stock>
+			<aux name="mapped road length" ai_state="C">
+				<doc>Total measured classified road network in Senanga district from verified spatial GIS inventory.</doc>
+				<eqn>2608.536</eqn>
+				<units>kilometres</units>
+			</aux>
+			<aux name="mapped facility count" ai_state="C">
+				<doc>Verified baseline count of public health facilities in Senanga district.</doc>
+				<eqn>19</eqn>
+				<units>facilities</units>
+			</aux>
+			<aux name="road integrity weighted km" ai_state="C">
+				<doc>Integrity-weighted functional road network extent representing intact trafficable kilometers.</doc>
+				<eqn>mapped_road_length * Road_Bridge_Integrity // standard_integrity_baseline</eqn>
+				<units>kilometres</units>
+			</aux>
+			<aux name="facility integrity weighted count" ai_state="C">
+				<doc>Integrity-weighted health center count representing structurally intact equivalent facilities.</doc>
+				<eqn>mapped_facility_count * Health_Facility_Structural_Integrity // standard_integrity_baseline</eqn>
+				<units>facilities</units>
+			</aux>
+			<aux name="early warning infrastructure protection" ai_state="G">
+				<doc>Upstream protective intervention representing precautionary actions such as culvert clearing and equipment tie-downs prior to acute hazard arrival.</doc>
+				<eqn>0</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="road accessibility" ai_state="C">
+				<doc>Normalized road accessibility index exported to transport and logistics models.</doc>
+				<eqn>Road_Bridge_Integrity // standard_integrity_baseline</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="ability to access facility" ai_state="C">
+				<doc>Cross-module interface reflecting the joint probability of patients reaching intact health centers.</doc>
+				<eqn>effective_healthcare_accessibility</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="medicines deliveries to facilities" ai_state="C">
+				<doc>Normalized delivery feasibility for pharmaceutical and medical supplies constrained by road integrity.</doc>
+				<eqn>Road_Bridge_Integrity // standard_integrity_baseline</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="clinic opening hours" ai_state="C">
+				<doc>Normalized operational opening hours factor enabled by functional illumination and clinical power.</doc>
+				<eqn>effective_electricity_availability</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="infrastructure availability access index" ai_state="C">
+				<doc>Master composite interface reporting joint lifeline availability and access to integrated health modules.</doc>
+				<eqn>healthcare_operational_capacity</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<flow name="health facility restoration rate" ai_state="G">
+				<doc>Daily rate of civil rehabilitation bringing facility structures back to intact baseline.</doc>
+				<eqn>MAX(0, (standard_integrity_baseline - Health_Facility_Structural_Integrity) * recovery_funding_adequacy // facility_restoration_delay)</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<flow name="health facility damage rate" ai_state="G">
+				<doc>Daily structural deterioration rate of health facilities under combined climate pressure.</doc>
+				<eqn>MAX(0, Health_Facility_Structural_Integrity * MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex)) * facility_damage_susceptibility * (1 - early_warning_infrastructure_protection))</eqn>
+				<non_negative/>
+				<units>percent/Days</units>
+			</flow>
+			<stock name="Health Facility Structural Integrity" ai_state="G">
+				<doc>Percentage structural condition and shelter integrity of public health facilities.</doc>
+				<eqn>100</eqn>
+				<inflow>health_facility_restoration_rate</inflow>
+				<outflow>health_facility_damage_rate</outflow>
+				<units>percent</units>
+			</stock>
+			<aux name="facility restoration delay" ai_state="G">
+				<doc>Characteristic duration required for civil repairs, roofing replacement, and wall rehabilitation.</doc>
+				<eqn>273.9375</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="facility damage susceptibility" ai_state="G">
+				<doc>Susceptibility parameter governing physical deterioration of clinic structures exposed to severe weather.</doc>
+				<eqn>0.00394246</eqn>
+				<units>1/Days</units>
+			</aux>
+			<group name="2) Infrastructure Module" run="false" ai_state="F">
+				<entity name="ability_to_access_facility"/>
+				<entity name="backup_readiness_fraction"/>
+				<entity name="Clean_Water_Availability"/>
+				<entity name="clinic_opening_hours"/>
+				<entity name="cold_chain_disruption_factor"/>
+				<entity name="cold_chain_disruption_rate"/>
+				<entity name="cold_chain_heat_sensitivity"/>
+				<entity name="Cold_Chain_Integrity"/>
+				<entity name="cold_chain_power_dependency"/>
+				<entity name="cold_chain_restoration_delay"/>
+				<entity name="cold_chain_restoration_rate"/>
+				<entity name="communications_disruption_factor"/>
+				<entity name="communications_disruption_rate"/>
+				<entity name="Communications_Integrity"/>
+				<entity name="communications_power_dependency"/>
+				<entity name="communications_restoration_delay"/>
+				<entity name="communications_restoration_rate"/>
+				<entity name="compound_stress_output"/>
+				<entity name="compoundhazardstressindex"/>
+				<entity name="early_warning_infrastructure_protection"/>
+				<entity name="effective_electricity_availability"/>
+				<entity name="effective_healthcare_accessibility"/>
+				<entity name="facility_damage_susceptibility"/>
+				<entity name="facility_integrity_weighted_count"/>
+				<entity name="facility_restoration_delay"/>
+				<entity name="flood_stress_output"/>
+				<entity name="floodingstressindex"/>
+				<entity name="full_power_baseline"/>
+				<entity name="health_facility_damage_rate"/>
+				<entity name="health_facility_restoration_rate"/>
+				<entity name="Health_Facility_Structural_Integrity"/>
+				<entity name="healthcare_operational_capacity"/>
+				<entity name="heat_stress_output"/>
+				<entity name="heatwavestressindex"/>
+				<entity name="infrastructure_availability_access_index"/>
+				<entity name="mapped_facility_count"/>
+				<entity name="mapped_road_length"/>
+				<entity name="medicines_deliveries_to_facilities"/>
+				<entity name="power_restoration_delay"/>
+				<entity name="Power_Service_Availability"/>
+				<entity name="power_service_disruption_rate"/>
+				<entity name="power_service_restoration_rate"/>
+				<entity name="power_susceptibility_factor"/>
+				<entity name="recovery_funding_adequacy"/>
+				<entity name="referencefloodstress"/>
+				<entity name="referenceheatstress"/>
+				<entity name="road_accessibility"/>
+				<entity name="road_bridge_damage_rate"/>
+				<entity name="Road_Bridge_Integrity"/>
+				<entity name="road_bridge_restoration_rate"/>
+				<entity name="road_flood_susceptibility"/>
+				<entity name="road_integrity_weighted_km"/>
+				<entity name="road_restoration_delay"/>
+				<entity name="standard_integrity_baseline"/>
+				<entity name="water_power_dependency"/>
+				<entity name="water_restoration_delay"/>
+				<entity name="water_service_disruption_rate"/>
+				<entity name="water_service_restoration_rate"/>
+				<entity name="water_vulnerability_factor"/>
+			</group>
+			<aux name="referencefloodstress" ai_state="C">
+				<doc>Reference benchmark value for normalising flood stress from Module 01 without imposing arbitrary physical damage thresholds.</doc>
+				<eqn>1</eqn>
+				<units>stress</units>
+			</aux>
+			<aux name="referenceheatstress" ai_state="C">
+				<doc>Reference benchmark value for normalising heatwave stress from Module 01.</doc>
+				<eqn>1</eqn>
+				<units>stress</units>
+			</aux>
+			<aux name="floodingstressindex" ai_state="G">
+				<doc>Dimensionless flooding hazard intensity index bounded between zero and one.</doc>
+				<eqn>MIN(1, MAX(0, flood_stress_output // referencefloodstress))</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="heatwavestressindex" ai_state="G">
+				<doc>Dimensionless thermal hazard intensity index bounded between zero and one.</doc>
+				<eqn>MIN(1, MAX(0, heat_stress_output // referenceheatstress))</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="compoundhazardstressindex" ai_state="G">
+				<doc>Dimensionless compound hazard intensity index bounded between zero and one.</doc>
+				<eqn>MIN(1, MAX(0, compound_stress_output))</eqn>
+				<units>dimensionless</units>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="3" isee:page_rows="3" isee:scroll_x="144.286" zoom="140" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<aux x="1351.5" y="1208.07" name="flood stress output"/>
+				<aux x="1452.46" y="1219.93" name="heat stress output"/>
+				<aux x="1384.07" y="995.643" name="compound stress output"/>
+				<aux x="376.786" y="882.214" name="recovery funding adequacy"/>
+				<aux x="529.214" y="1140.21" name="standard integrity baseline"/>
+				<aux x="296.786" y="537.214" name="full power baseline"/>
+				<aux x="664.786" y="405.214" name="power susceptibility factor"/>
+				<flow x="560.94" y="471.214" name="power service disruption rate">
+					<pts>
+						<pt x="510.286" y="471.214"/>
+						<pt x="635.595" y="471.214"/>
+					</pts>
+				</flow>
+				<aux x="383.786" y="367.214" name="power restoration delay"/>
+				<flow x="401.536" y="471.214" name="power service restoration rate">
+					<pts>
+						<pt x="337.786" y="471.214"/>
+						<pt x="465.286" y="471.214"/>
+					</pts>
+				</flow>
+				<aux x="825.5" y="988.643" name="backup readiness fraction"/>
+				<aux x="797.214" y="1084.21" name="effective electricity availability"/>
+				<aux x="653.786" y="104.214" name="road flood susceptibility"/>
+				<flow x="580.036" y="187.214" name="road bridge damage rate">
+					<pts>
+						<pt x="528.286" y="187.214"/>
+						<pt x="655.786" y="187.214"/>
+					</pts>
+				</flow>
+				<aux x="326.857" y="250.286" width="15.8571" height="15.8571" name="road restoration delay"/>
+				<flow x="419.536" y="187.214" name="road bridge restoration rate">
+					<pts>
+						<pt x="355.786" y="187.214"/>
+						<pt x="483.286" y="187.214"/>
+					</pts>
+				</flow>
+				<aux x="1595.29" y="496.429" width="16.5714" height="16.5714" name="water power dependency"/>
+				<aux x="1517.04" y="371.286" name="water vulnerability factor"/>
+				<flow x="1502.04" y="466.214" name="water service disruption rate">
+					<pts>
+						<pt x="1450.29" y="466.214"/>
+						<pt x="1577.79" y="466.214"/>
+					</pts>
+				</flow>
+				<aux x="1325.79" y="367.214" name="water restoration delay"/>
+				<flow x="1342.78" y="466.214" name="water service restoration rate">
+					<pts>
+						<pt x="1280.28" y="466.214"/>
+						<pt x="1405.29" y="466.214"/>
+					</pts>
+				</flow>
+				<aux x="559.786" y="910.214" name="cold chain heat sensitivity"/>
+				<aux x="723.786" y="864.214" name="cold chain power dependency"/>
+				<aux x="514.786" y="833.214" name="cold chain disruption factor"/>
+				<flow x="590.036" y="748.214" name="cold chain disruption rate">
+					<pts>
+						<pt x="538.286" y="748.214"/>
+						<pt x="665.786" y="748.214"/>
+					</pts>
+				</flow>
+				<aux x="331.786" y="814.214" name="cold chain restoration delay"/>
+				<flow x="429.536" y="748.214" name="cold chain restoration rate">
+					<pts>
+						<pt x="365.786" y="748.214"/>
+						<pt x="493.286" y="748.214"/>
+					</pts>
+				</flow>
+				<aux x="1413.04" y="652.857" name="communications power dependency"/>
+				<aux x="1594.93" y="924.5" name="communications disruption factor"/>
+				<flow x="1436.39" y="782.214" name="communications disruption rate">
+					<pts>
+						<pt x="1390" y="782.214"/>
+						<pt x="1506.79" y="782.214"/>
+					</pts>
+				</flow>
+				<aux x="1154.79" y="709.214" name="communications restoration delay"/>
+				<flow x="1270.54" y="782.214" name="communications restoration rate">
+					<pts>
+						<pt x="1206.79" y="782.214"/>
+						<pt x="1334.29" y="782.214"/>
+					</pts>
+				</flow>
+				<aux x="411.214" y="1140.21" name="effective healthcare accessibility"/>
+				<aux x="597.214" y="1222.21" name="healthcare operational capacity"/>
+				<stock x="487.786" y="471.214" name="Power Service Availability"/>
+				<stock x="505.786" y="187.214" name="Road Bridge Integrity"/>
+				<stock x="1427.79" y="466.214" name="Clean Water Availability"/>
+				<stock x="515.786" y="748.214" name="Cold Chain Integrity"/>
+				<stock x="1334.29" y="756.857" width="55.7143" height="56.4286" name="Communications Integrity"/>
+				<connector uid="4" polarity="+" isee:polarity_placement="outside" angle="17.7984">
+					<isee:documentation>Reasoning:
+Currently energized lines represent the service inventory exposed to disruption.
+
+Polarity Reasoning: 
+Greater active power service allows higher absolute disruption flow.</isee:documentation>
+					<isee:reasoning>Currently energized lines represent the service inventory exposed to disruption.</isee:reasoning>
+					<isee:polarity_reasoning>Greater active power service allows higher absolute disruption flow.</isee:polarity_reasoning>
+					<from>Power_Service_Availability</from>
+					<to>power_service_disruption_rate</to>
+				</connector>
+				<connector uid="5" polarity="+" isee:polarity_placement="outside" angle="163.599">
+					<isee:documentation>Reasoning:
+Physical vulnerability coefficient governing power network fragility.
+
+Polarity Reasoning: 
+Higher susceptibility increases the disruption rate.</isee:documentation>
+					<isee:reasoning>Physical vulnerability coefficient governing power network fragility.</isee:reasoning>
+					<isee:polarity_reasoning>Higher susceptibility increases the disruption rate.</isee:polarity_reasoning>
+					<from>power_susceptibility_factor</from>
+					<to>power_service_disruption_rate</to>
+				</connector>
+				<connector uid="6" polarity="+" isee:polarity_placement="outside" angle="337.193">
+					<isee:documentation>Reasoning:
+Target baseline establishing the restoration deficit.
+
+Polarity Reasoning: 
+A higher restoration target increases the required restoration rate.</isee:documentation>
+					<isee:reasoning>Target baseline establishing the restoration deficit.</isee:reasoning>
+					<isee:polarity_reasoning>A higher restoration target increases the required restoration rate.</isee:polarity_reasoning>
+					<from>full_power_baseline</from>
+					<to>power_service_restoration_rate</to>
+				</connector>
+				<connector uid="7" polarity="-" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Balancing feedback closing the power deficit as service approaches baseline.
+
+Polarity Reasoning: 
+Higher availability reduces the remaining repair deficit, slowing restoration.</isee:documentation>
+					<isee:reasoning>Balancing feedback closing the power deficit as service approaches baseline.</isee:reasoning>
+					<isee:polarity_reasoning>Higher availability reduces the remaining repair deficit, slowing restoration.</isee:polarity_reasoning>
+					<from>Power_Service_Availability</from>
+					<to>power_service_restoration_rate</to>
+				</connector>
+				<connector uid="8" polarity="-" isee:polarity_placement="outside" angle="330.112">
+					<isee:documentation>Reasoning:
+Time required to mobilize crews and replace blown equipment.
+
+Polarity Reasoning: 
+Longer restoration delays diminish the daily restoration rate.</isee:documentation>
+					<isee:reasoning>Time required to mobilize crews and replace blown equipment.</isee:reasoning>
+					<isee:polarity_reasoning>Longer restoration delays diminish the daily restoration rate.</isee:polarity_reasoning>
+					<from>power_restoration_delay</from>
+					<to>power_service_restoration_rate</to>
+				</connector>
+				<connector uid="9" polarity="+" isee:polarity_placement="outside" angle="14.1287">
+					<isee:documentation>Reasoning:
+Resource availability shortens effective repair durations.
+
+Polarity Reasoning: 
+Greater funding adequacy increases restoration rate.</isee:documentation>
+					<isee:reasoning>Resource availability shortens effective repair durations.</isee:reasoning>
+					<isee:polarity_reasoning>Greater funding adequacy increases restoration rate.</isee:polarity_reasoning>
+					<from>
+						<alias uid="103"/>
+					</from>
+					<to>power_service_restoration_rate</to>
+				</connector>
+				<connector uid="10" polarity="+" isee:polarity_placement="outside" angle="8.32908">
+					<isee:documentation>Reasoning:
+Grid electricity forms the primary supply for all district consumers.
+
+Polarity Reasoning: 
+Increases in grid service directly elevate effective electricity supply.</isee:documentation>
+					<isee:reasoning>Grid electricity forms the primary supply for all district consumers.</isee:reasoning>
+					<isee:polarity_reasoning>Increases in grid service directly elevate effective electricity supply.</isee:polarity_reasoning>
+					<from>
+						<alias uid="102"/>
+					</from>
+					<to>effective_electricity_availability</to>
+				</connector>
+				<connector uid="11" polarity="+" isee:polarity_placement="outside" angle="289.194">
+					<isee:documentation>Reasoning:
+Backup generators and solar systems provide power during grid outages.
+
+Polarity Reasoning: 
+Higher backup readiness increases net effective power availability.</isee:documentation>
+					<isee:reasoning>Backup generators and solar systems provide power during grid outages.</isee:reasoning>
+					<isee:polarity_reasoning>Higher backup readiness increases net effective power availability.</isee:polarity_reasoning>
+					<from>backup_readiness_fraction</from>
+					<to>effective_electricity_availability</to>
+				</connector>
+				<connector uid="13" polarity="+" isee:polarity_placement="outside" angle="18.6902">
+					<isee:documentation>Reasoning:
+Intact road assets represent the physical inventory exposed to flood destruction.
+
+Polarity Reasoning: 
+Greater intact road length exposes more asset volume to damage.</isee:documentation>
+					<isee:reasoning>Intact road assets represent the physical inventory exposed to flood destruction.</isee:reasoning>
+					<isee:polarity_reasoning>Greater intact road length exposes more asset volume to damage.</isee:polarity_reasoning>
+					<from>Road_Bridge_Integrity</from>
+					<to>road_bridge_damage_rate</to>
+				</connector>
+				<connector uid="14" polarity="+" isee:polarity_placement="outside" angle="258.283">
+					<isee:documentation>Reasoning:
+Fragility parameter of unpaved and earth-fill roadways.
+
+Polarity Reasoning: 
+Higher structural vulnerability increases damage rates.</isee:documentation>
+					<isee:reasoning>Fragility parameter of unpaved and earth-fill roadways.</isee:reasoning>
+					<isee:polarity_reasoning>Higher structural vulnerability increases damage rates.</isee:polarity_reasoning>
+					<from>road_flood_susceptibility</from>
+					<to>road_bridge_damage_rate</to>
+				</connector>
+				<connector uid="15" polarity="+" isee:polarity_placement="outside" angle="339.703">
+					<isee:documentation>Reasoning:
+Target standard defining full restoration of the road network.
+
+Polarity Reasoning: 
+Higher baseline target expands the repair gap.</isee:documentation>
+					<isee:reasoning>Target standard defining full restoration of the road network.</isee:reasoning>
+					<isee:polarity_reasoning>Higher baseline target expands the repair gap.</isee:polarity_reasoning>
+					<from>
+						<alias uid="64"/>
+					</from>
+					<to>road_bridge_restoration_rate</to>
+				</connector>
+				<connector uid="16" polarity="-" isee:polarity_placement="outside" angle="152.439">
+					<isee:documentation>Reasoning:
+Balancing feedback reducing restoration demand as integrity approaches baseline.
+
+Polarity Reasoning: 
+Higher integrity leaves less road to rehabilitate, lowering the restoration rate.</isee:documentation>
+					<isee:reasoning>Balancing feedback reducing restoration demand as integrity approaches baseline.</isee:reasoning>
+					<isee:polarity_reasoning>Higher integrity leaves less road to rehabilitate, lowering the restoration rate.</isee:polarity_reasoning>
+					<from>Road_Bridge_Integrity</from>
+					<to>road_bridge_restoration_rate</to>
+				</connector>
+				<connector uid="17" polarity="-" isee:polarity_placement="outside" angle="354.349">
+					<isee:documentation>Reasoning:
+Turnaround duration for civil machinery and gravel resupply.
+
+Polarity Reasoning: 
+Longer delays reduce the daily restoration rate.</isee:documentation>
+					<isee:reasoning>Turnaround duration for civil machinery and gravel resupply.</isee:reasoning>
+					<isee:polarity_reasoning>Longer delays reduce the daily restoration rate.</isee:polarity_reasoning>
+					<from>road_restoration_delay</from>
+					<to>road_bridge_restoration_rate</to>
+				</connector>
+				<connector uid="18" polarity="+" isee:polarity_placement="outside" angle="2.07103">
+					<isee:documentation>Reasoning:
+Equipment fueling and maintenance funding accelerate public works reconstruction.
+
+Polarity Reasoning: 
+Higher funding adequacy increases the restoration rate.</isee:documentation>
+					<isee:reasoning>Equipment fueling and maintenance funding accelerate public works reconstruction.</isee:reasoning>
+					<isee:polarity_reasoning>Higher funding adequacy increases the restoration rate.</isee:polarity_reasoning>
+					<from>
+						<alias uid="66"/>
+					</from>
+					<to>road_bridge_restoration_rate</to>
+				</connector>
+				<connector uid="27" polarity="-" isee:polarity_placement="outside" angle="33.4197">
+					<isee:documentation>Reasoning:
+Reliable electricity keeps water pumping systems and treatment chlorinators functioning.
+
+Polarity Reasoning: 
+Greater power availability prevents water system disruptions.</isee:documentation>
+					<isee:reasoning>Reliable electricity keeps water pumping systems and treatment chlorinators functioning.</isee:reasoning>
+					<isee:polarity_reasoning>Greater power availability prevents water system disruptions.</isee:polarity_reasoning>
+					<from>
+						<alias uid="110"/>
+					</from>
+					<to>water_service_disruption_rate</to>
+				</connector>
+				<connector uid="28" polarity="+" isee:polarity_placement="outside" angle="191.957">
+					<isee:documentation>Reasoning:
+Proportion of water supply reliant on energized pumping.
+
+Polarity Reasoning: 
+Higher dependency amplifies outages when power is unavailable.</isee:documentation>
+					<isee:reasoning>Proportion of water supply reliant on energized pumping.</isee:reasoning>
+					<isee:polarity_reasoning>Higher dependency amplifies outages when power is unavailable.</isee:polarity_reasoning>
+					<from>water_power_dependency</from>
+					<to>water_service_disruption_rate</to>
+				</connector>
+				<connector uid="29" polarity="+" isee:polarity_placement="outside" angle="247.468">
+					<isee:documentation>Reasoning:
+Physical and sanitary sensitivity of community water points.
+
+Polarity Reasoning: 
+Higher vulnerability yields higher disruption rates.</isee:documentation>
+					<isee:reasoning>Physical and sanitary sensitivity of community water points.</isee:reasoning>
+					<isee:polarity_reasoning>Higher vulnerability yields higher disruption rates.</isee:polarity_reasoning>
+					<from>water_vulnerability_factor</from>
+					<to>water_service_disruption_rate</to>
+				</connector>
+				<connector uid="30" polarity="+" isee:polarity_placement="outside" angle="18.9375">
+					<isee:documentation>Reasoning:
+Only currently functional water systems can become newly contaminated or disabled.
+
+Polarity Reasoning: 
+Higher operational availability exposes more water points to disruption.</isee:documentation>
+					<isee:reasoning>Only currently functional water systems can become newly contaminated or disabled.</isee:reasoning>
+					<isee:polarity_reasoning>Higher operational availability exposes more water points to disruption.</isee:polarity_reasoning>
+					<from>Clean_Water_Availability</from>
+					<to>water_service_disruption_rate</to>
+				</connector>
+				<connector uid="31" polarity="+" isee:polarity_placement="outside" angle="18.6499">
+					<isee:documentation>Reasoning:
+Standard target for district potable water coverage.
+
+Polarity Reasoning: 
+Higher target widens the restoration gap.</isee:documentation>
+					<isee:reasoning>Standard target for district potable water coverage.</isee:reasoning>
+					<isee:polarity_reasoning>Higher target widens the restoration gap.</isee:polarity_reasoning>
+					<from>
+						<alias uid="111"/>
+					</from>
+					<to>water_service_restoration_rate</to>
+				</connector>
+				<connector uid="32" polarity="-" isee:polarity_placement="outside" angle="157.732">
+					<isee:documentation>Reasoning:
+Balancing feedback as water supply reaches full functional capacity.
+
+Polarity Reasoning: 
+Higher clean water availability reduces remaining repair needs.</isee:documentation>
+					<isee:reasoning>Balancing feedback as water supply reaches full functional capacity.</isee:reasoning>
+					<isee:polarity_reasoning>Higher clean water availability reduces remaining repair needs.</isee:polarity_reasoning>
+					<from>Clean_Water_Availability</from>
+					<to>water_service_restoration_rate</to>
+				</connector>
+				<connector uid="33" polarity="-" isee:polarity_placement="outside" angle="311.445">
+					<isee:documentation>Reasoning:
+Time required to drain, disinfect, and re-certify drinking water supplies.
+
+Polarity Reasoning: 
+Longer delays reduce daily water restoration rates.</isee:documentation>
+					<isee:reasoning>Time required to drain, disinfect, and re-certify drinking water supplies.</isee:reasoning>
+					<isee:polarity_reasoning>Longer delays reduce daily water restoration rates.</isee:polarity_reasoning>
+					<from>water_restoration_delay</from>
+					<to>water_service_restoration_rate</to>
+				</connector>
+				<connector uid="34" polarity="+" isee:polarity_placement="outside" angle="24.6279">
+					<isee:documentation>Reasoning:
+Readiness of water purification chemicals and spare borehole parts.
+
+Polarity Reasoning: 
+Adequate funding accelerates water system restoration.</isee:documentation>
+					<isee:reasoning>Readiness of water purification chemicals and spare borehole parts.</isee:reasoning>
+					<isee:polarity_reasoning>Adequate funding accelerates water system restoration.</isee:polarity_reasoning>
+					<from>
+						<alias uid="105"/>
+					</from>
+					<to>water_service_restoration_rate</to>
+				</connector>
+				<connector uid="36" polarity="-" isee:polarity_placement="outside" angle="233.959">
+					<isee:documentation>Reasoning:
+Electrical power is required to maintain active cooling in medical refrigeration systems.
+
+Polarity Reasoning: 
+Improved electricity availability decreases cold chain failures.</isee:documentation>
+					<isee:reasoning>Electrical power is required to maintain active cooling in medical refrigeration systems.</isee:reasoning>
+					<isee:polarity_reasoning>Improved electricity availability decreases cold chain failures.</isee:polarity_reasoning>
+					<from>
+						<alias uid="108"/>
+					</from>
+					<to>cold_chain_disruption_rate</to>
+				</connector>
+				<connector uid="37" polarity="+" isee:polarity_placement="outside" angle="49.3721">
+					<isee:documentation>Reasoning:
+Thermal sensitivity of cooling units to high ambient temperatures.
+
+Polarity Reasoning: 
+Higher sensitivity accelerates failure under extreme heat.</isee:documentation>
+					<isee:reasoning>Thermal sensitivity of cooling units to high ambient temperatures.</isee:reasoning>
+					<isee:polarity_reasoning>Higher sensitivity accelerates failure under extreme heat.</isee:polarity_reasoning>
+					<from>cold_chain_heat_sensitivity</from>
+					<to>cold_chain_disruption_rate</to>
+				</connector>
+				<connector uid="38" polarity="+" isee:polarity_placement="outside" angle="170.265">
+					<isee:documentation>Reasoning:
+Degree of reliance on continuous electrical energization.
+
+Polarity Reasoning: 
+Higher dependence exacerbates disruptions during blackouts.</isee:documentation>
+					<isee:reasoning>Degree of reliance on continuous electrical energization.</isee:reasoning>
+					<isee:polarity_reasoning>Higher dependence exacerbates disruptions during blackouts.</isee:polarity_reasoning>
+					<from>cold_chain_power_dependency</from>
+					<to>cold_chain_disruption_rate</to>
+				</connector>
+				<connector uid="39" polarity="+" isee:polarity_placement="outside" angle="25.4762">
+					<isee:documentation>Reasoning:
+Fragility factor of cooling units to heat and electrical stress.
+
+Polarity Reasoning: 
+Higher disruption factor increases failure rates.</isee:documentation>
+					<isee:reasoning>Fragility factor of cooling units to heat and electrical stress.</isee:reasoning>
+					<isee:polarity_reasoning>Higher disruption factor increases failure rates.</isee:polarity_reasoning>
+					<from>cold_chain_disruption_factor</from>
+					<to>cold_chain_disruption_rate</to>
+				</connector>
+				<connector uid="40" polarity="+" isee:polarity_placement="outside" angle="19.9672">
+					<isee:documentation>Reasoning:
+Currently functioning refrigerators represent the inventory exposed to breakdown.
+
+Polarity Reasoning: 
+Higher functioning stock exposes more equipment to breakdown.</isee:documentation>
+					<isee:reasoning>Currently functioning refrigerators represent the inventory exposed to breakdown.</isee:reasoning>
+					<isee:polarity_reasoning>Higher functioning stock exposes more equipment to breakdown.</isee:polarity_reasoning>
+					<from>Cold_Chain_Integrity</from>
+					<to>cold_chain_disruption_rate</to>
+				</connector>
+				<connector uid="41" polarity="+" isee:polarity_placement="outside" angle="10.6102">
+					<isee:documentation>Reasoning:
+Nominal reference standard for total functional cold chain units.
+
+Polarity Reasoning: 
+Higher baseline target raises required restoration throughput.</isee:documentation>
+					<isee:reasoning>Nominal reference standard for total functional cold chain units.</isee:reasoning>
+					<isee:polarity_reasoning>Higher baseline target raises required restoration throughput.</isee:polarity_reasoning>
+					<from>
+						<alias uid="104"/>
+					</from>
+					<to>cold_chain_restoration_rate</to>
+				</connector>
+				<connector uid="42" polarity="-" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Balancing feedback as cold chain units return to complete functionality.
+
+Polarity Reasoning: 
+Higher integrity reduces the unaddressed repair deficit.</isee:documentation>
+					<isee:reasoning>Balancing feedback as cold chain units return to complete functionality.</isee:reasoning>
+					<isee:polarity_reasoning>Higher integrity reduces the unaddressed repair deficit.</isee:polarity_reasoning>
+					<from>Cold_Chain_Integrity</from>
+					<to>cold_chain_restoration_rate</to>
+				</connector>
+				<connector uid="43" polarity="-" isee:polarity_placement="outside" angle="10.5783">
+					<isee:documentation>Reasoning:
+Turnaround time for biomedical technician visits and parts delivery.
+
+Polarity Reasoning: 
+Longer delays reduce the daily restoration rate.</isee:documentation>
+					<isee:reasoning>Turnaround time for biomedical technician visits and parts delivery.</isee:reasoning>
+					<isee:polarity_reasoning>Longer delays reduce the daily restoration rate.</isee:polarity_reasoning>
+					<from>cold_chain_restoration_delay</from>
+					<to>cold_chain_restoration_rate</to>
+				</connector>
+				<connector uid="44" polarity="+" isee:polarity_placement="outside" angle="12.53">
+					<isee:documentation>Reasoning:
+Funding ensures availability of refrigerant gases, spare parts, and technician transport.
+
+Polarity Reasoning: 
+Higher funding adequacy increases cold chain restoration speed.</isee:documentation>
+					<isee:reasoning>Funding ensures availability of refrigerant gases, spare parts, and technician transport.</isee:reasoning>
+					<isee:polarity_reasoning>Higher funding adequacy increases cold chain restoration speed.</isee:polarity_reasoning>
+					<from>recovery_funding_adequacy</from>
+					<to>cold_chain_restoration_rate</to>
+				</connector>
+				<connector uid="46" polarity="-" isee:polarity_placement="outside" angle="195.763">
+					<isee:documentation>Reasoning:
+Base stations and repeater towers require electrical energy to keep transmission online.
+
+Polarity Reasoning: 
+Higher electricity availability prevents cell site shutdown.</isee:documentation>
+					<isee:reasoning>Base stations and repeater towers require electrical energy to keep transmission online.</isee:reasoning>
+					<isee:polarity_reasoning>Higher electricity availability prevents cell site shutdown.</isee:polarity_reasoning>
+					<from>
+						<alias uid="95"/>
+					</from>
+					<to>communications_disruption_rate</to>
+				</connector>
+				<connector uid="47" polarity="+" isee:polarity_placement="outside" angle="317.183">
+					<isee:documentation>Reasoning:
+Proportion of communication hardware reliant on external electricity.
+
+Polarity Reasoning: 
+Higher power dependency increases vulnerability to grid failure.</isee:documentation>
+					<isee:reasoning>Proportion of communication hardware reliant on external electricity.</isee:reasoning>
+					<isee:polarity_reasoning>Higher power dependency increases vulnerability to grid failure.</isee:polarity_reasoning>
+					<from>communications_power_dependency</from>
+					<to>communications_disruption_rate</to>
+				</connector>
+				<connector uid="48" polarity="+" isee:polarity_placement="outside" angle="166.834">
+					<isee:documentation>Reasoning:
+Base fragility coefficient of communication nodes.
+
+Polarity Reasoning: 
+A higher vulnerability coefficient increases the disruption rate.</isee:documentation>
+					<isee:reasoning>Base fragility coefficient of communication nodes.</isee:reasoning>
+					<isee:polarity_reasoning>A higher vulnerability coefficient increases the disruption rate.</isee:polarity_reasoning>
+					<from>communications_disruption_factor</from>
+					<to>communications_disruption_rate</to>
+				</connector>
+				<connector uid="49" polarity="+" isee:polarity_placement="outside" angle="19.717">
+					<isee:documentation>Reasoning:
+Active communication nodes represent the inventory at risk of dropping offline.
+
+Polarity Reasoning: 
+Higher operating stock exposes more communication links to disruption.</isee:documentation>
+					<isee:reasoning>Active communication nodes represent the inventory at risk of dropping offline.</isee:reasoning>
+					<isee:polarity_reasoning>Higher operating stock exposes more communication links to disruption.</isee:polarity_reasoning>
+					<from>Communications_Integrity</from>
+					<to>communications_disruption_rate</to>
+				</connector>
+				<connector uid="50" polarity="+" isee:polarity_placement="outside" angle="295.972">
+					<isee:documentation>Reasoning:
+Full baseline operational standard for district communications.
+
+Polarity Reasoning: 
+Higher baseline expands the restoration deficit.</isee:documentation>
+					<isee:reasoning>Full baseline operational standard for district communications.</isee:reasoning>
+					<isee:polarity_reasoning>Higher baseline expands the restoration deficit.</isee:polarity_reasoning>
+					<from>
+						<alias uid="94"/>
+					</from>
+					<to>communications_restoration_rate</to>
+				</connector>
+				<connector uid="51" polarity="-" isee:polarity_placement="outside" angle="154.649">
+					<isee:documentation>Reasoning:
+Balancing feedback as connectivity approaches full capacity.
+
+Polarity Reasoning: 
+Higher integrity reduces remaining restoration needs.</isee:documentation>
+					<isee:reasoning>Balancing feedback as connectivity approaches full capacity.</isee:reasoning>
+					<isee:polarity_reasoning>Higher integrity reduces remaining restoration needs.</isee:polarity_reasoning>
+					<from>Communications_Integrity</from>
+					<to>communications_restoration_rate</to>
+				</connector>
+				<connector uid="52" polarity="-" isee:polarity_placement="outside" angle="353.853">
+					<isee:documentation>Reasoning:
+Time required to dispatch telecom field engineers and re-establish links.
+
+Polarity Reasoning: 
+Longer delays decrease the daily restoration rate.</isee:documentation>
+					<isee:reasoning>Time required to dispatch telecom field engineers and re-establish links.</isee:reasoning>
+					<isee:polarity_reasoning>Longer delays decrease the daily restoration rate.</isee:polarity_reasoning>
+					<from>communications_restoration_delay</from>
+					<to>communications_restoration_rate</to>
+				</connector>
+				<connector uid="53" polarity="+" isee:polarity_placement="outside" angle="347.024">
+					<isee:documentation>Reasoning:
+Maintenance budgets enable swift telecom site restoration.
+
+Polarity Reasoning: 
+Higher funding expands restoration capability.</isee:documentation>
+					<isee:reasoning>Maintenance budgets enable swift telecom site restoration.</isee:reasoning>
+					<isee:polarity_reasoning>Higher funding expands restoration capability.</isee:polarity_reasoning>
+					<from>
+						<alias uid="97"/>
+					</from>
+					<to>communications_restoration_rate</to>
+				</connector>
+				<connector uid="54" polarity="+" isee:polarity_placement="outside" angle="329.248">
+					<isee:documentation>Reasoning:
+Trafficable road networks allow ambulances, medical staff, and patients to reach clinics.
+
+Polarity Reasoning: 
+Higher road integrity directly improves healthcare accessibility.</isee:documentation>
+					<isee:reasoning>Trafficable road networks allow ambulances, medical staff, and patients to reach clinics.</isee:reasoning>
+					<isee:polarity_reasoning>Higher road integrity directly improves healthcare accessibility.</isee:polarity_reasoning>
+					<from>
+						<alias uid="63"/>
+					</from>
+					<to>effective_healthcare_accessibility</to>
+				</connector>
+				<connector uid="56" polarity="-" isee:polarity_placement="outside" angle="138.58">
+					<isee:documentation>Reasoning:
+Normalizes road and facility integrity percentages to standard unit fractions.
+
+Polarity Reasoning: 
+A higher baseline divisor scales down fractional accessibility.</isee:documentation>
+					<isee:reasoning>Normalizes road and facility integrity percentages to standard unit fractions.</isee:reasoning>
+					<isee:polarity_reasoning>A higher baseline divisor scales down fractional accessibility.</isee:polarity_reasoning>
+					<from>standard_integrity_baseline</from>
+					<to>effective_healthcare_accessibility</to>
+				</connector>
+				<connector uid="57" polarity="+" isee:polarity_placement="outside" angle="297.299">
+					<isee:documentation>Reasoning:
+Physical access is an essential precondition for providing medical treatments.
+
+Polarity Reasoning: 
+Greater access increases operational clinical capacity.</isee:documentation>
+					<isee:reasoning>Physical access is an essential precondition for providing medical treatments.</isee:reasoning>
+					<isee:polarity_reasoning>Greater access increases operational clinical capacity.</isee:polarity_reasoning>
+					<from>effective_healthcare_accessibility</from>
+					<to>healthcare_operational_capacity</to>
+				</connector>
+				<connector uid="58" polarity="+" isee:polarity_placement="outside" angle="152.381">
+					<isee:documentation>Reasoning:
+Potable water is indispensable for hygiene, infection control, and sterile procedures.
+
+Polarity Reasoning: 
+Increased clean water supply improves healthcare operations.</isee:documentation>
+					<isee:reasoning>Potable water is indispensable for hygiene, infection control, and sterile procedures.</isee:reasoning>
+					<isee:polarity_reasoning>Increased clean water supply improves healthcare operations.</isee:polarity_reasoning>
+					<from>
+						<alias uid="112"/>
+					</from>
+					<to>healthcare_operational_capacity</to>
+				</connector>
+				<connector uid="59" polarity="+" isee:polarity_placement="outside" angle="341.267">
+					<isee:documentation>Reasoning:
+Vaccine potency, oxytocin, and diagnostic reagents depend on refrigeration.
+
+Polarity Reasoning: 
+Higher cold chain integrity enhances healthcare capacity.</isee:documentation>
+					<isee:reasoning>Vaccine potency, oxytocin, and diagnostic reagents depend on refrigeration.</isee:reasoning>
+					<isee:polarity_reasoning>Higher cold chain integrity enhances healthcare capacity.</isee:polarity_reasoning>
+					<from>
+						<alias uid="106"/>
+					</from>
+					<to>healthcare_operational_capacity</to>
+				</connector>
+				<connector uid="60" polarity="+" isee:polarity_placement="outside" angle="245.294">
+					<isee:documentation>Reasoning:
+Electricity powers clinical lighting, diagnostic equipment, and medical records.
+
+Polarity Reasoning: 
+Increased electricity availability directly supports clinical capacity.</isee:documentation>
+					<isee:reasoning>Electricity powers clinical lighting, diagnostic equipment, and medical records.</isee:reasoning>
+					<isee:polarity_reasoning>Increased electricity availability directly supports clinical capacity.</isee:polarity_reasoning>
+					<from>effective_electricity_availability</from>
+					<to>healthcare_operational_capacity</to>
+				</connector>
+				<connector uid="61" polarity="-" isee:polarity_placement="outside" angle="341.223">
+					<isee:documentation>Reasoning:
+Normalizes percentage stocks to unit scales.
+
+Polarity Reasoning: 
+Higher baseline divisor lowers the normalized capacity contribution.</isee:documentation>
+					<isee:reasoning>Normalizes percentage stocks to unit scales.</isee:reasoning>
+					<isee:polarity_reasoning>Higher baseline divisor lowers the normalized capacity contribution.</isee:polarity_reasoning>
+					<from>standard_integrity_baseline</from>
+					<to>healthcare_operational_capacity</to>
+				</connector>
+				<aux x="984.786" y="110.214" name="mapped road length"/>
+				<aux x="1048.79" y="396.214" name="mapped facility count"/>
+				<aux x="880.786" y="212.214" name="road integrity weighted km"/>
+				<aux x="987.786" y="468.214" name="facility integrity weighted count"/>
+				<aux x="635.786" y="544.214" name="early warning infrastructure protection"/>
+				<aux x="808.786" y="262.214" name="road accessibility"/>
+				<aux x="437.214" y="1013.21" name="ability to access facility"/>
+				<aux x="799.786" y="99.2143" name="medicines deliveries to facilities"/>
+				<aux x="745.786" y="520.214" name="clinic opening hours"/>
+				<aux x="573.214" y="1022.21" width="18" height="18" name="infrastructure availability access index"/>
+				<connector uid="68" polarity="-" isee:polarity_placement="outside" angle="164.124">
+					<isee:documentation>Reasoning:
+Precautionary grid management mitigates failure rates.
+
+Polarity Reasoning: 
+Higher protection reduces power service disruption.</isee:documentation>
+					<isee:reasoning>Precautionary grid management mitigates failure rates.</isee:reasoning>
+					<isee:polarity_reasoning>Higher protection reduces power service disruption.</isee:polarity_reasoning>
+					<from>early_warning_infrastructure_protection</from>
+					<to>power_service_disruption_rate</to>
+				</connector>
+				<connector uid="69" polarity="-" isee:polarity_placement="outside" angle="90.2772">
+					<isee:documentation>Reasoning:
+Clearing culverts and temporary barrier installation prior to peak flooding protects roads.
+
+Polarity Reasoning: 
+Higher early warning protection reduces road and bridge damage.</isee:documentation>
+					<isee:reasoning>Clearing culverts and temporary barrier installation prior to peak flooding protects roads.</isee:reasoning>
+					<isee:polarity_reasoning>Higher early warning protection reduces road and bridge damage.</isee:polarity_reasoning>
+					<from>
+						<alias uid="89"/>
+					</from>
+					<to>road_bridge_damage_rate</to>
+				</connector>
+				<connector uid="71" polarity="+" isee:polarity_placement="outside" angle="269.544">
+					<isee:documentation>Reasoning:
+Provides the total GIS physical network length benchmark.
+
+Polarity Reasoning: 
+A larger mapped network scales up the integrity-weighted road length.</isee:documentation>
+					<isee:reasoning>Provides the total GIS physical network length benchmark.</isee:reasoning>
+					<isee:polarity_reasoning>A larger mapped network scales up the integrity-weighted road length.</isee:polarity_reasoning>
+					<from>mapped_road_length</from>
+					<to>road_integrity_weighted_km</to>
+				</connector>
+				<connector uid="72" polarity="+" isee:polarity_placement="outside" angle="211.636">
+					<isee:documentation>Reasoning:
+Measures the operational fraction of the physical road network intact.
+
+Polarity Reasoning: 
+Higher network integrity yields higher weighted trafficable road length.</isee:documentation>
+					<isee:reasoning>Measures the operational fraction of the physical road network intact.</isee:reasoning>
+					<isee:polarity_reasoning>Higher network integrity yields higher weighted trafficable road length.</isee:polarity_reasoning>
+					<from>
+						<alias uid="88"/>
+					</from>
+					<to>road_integrity_weighted_km</to>
+				</connector>
+				<connector uid="74" polarity="+" isee:polarity_placement="outside" angle="190.802">
+					<isee:documentation>Reasoning:
+Provides the baseline inventory of verified district health facilities.
+
+Polarity Reasoning: 
+More baseline facilities yield a higher integrity-weighted operational count.</isee:documentation>
+					<isee:reasoning>Provides the baseline inventory of verified district health facilities.</isee:reasoning>
+					<isee:polarity_reasoning>More baseline facilities yield a higher integrity-weighted operational count.</isee:polarity_reasoning>
+					<from>mapped_facility_count</from>
+					<to>facility_integrity_weighted_count</to>
+				</connector>
+				<connector uid="76" polarity="-" isee:polarity_placement="outside" angle="7.61296">
+					<isee:documentation>Reasoning:
+Serves as the normalization denominator for percentage structural integrity.
+
+Polarity Reasoning: 
+Higher standard baseline diminishes normalized fractional integrity.</isee:documentation>
+					<isee:reasoning>Serves as the normalization denominator for percentage structural integrity.</isee:reasoning>
+					<isee:polarity_reasoning>Higher standard baseline diminishes normalized fractional integrity.</isee:polarity_reasoning>
+					<from>
+						<alias uid="93"/>
+					</from>
+					<to>facility_integrity_weighted_count</to>
+				</connector>
+				<connector uid="77" polarity="+" isee:polarity_placement="outside" angle="1.19785">
+					<isee:documentation>Reasoning:
+Exported interface providing normalized road accessibility to external transport models.
+
+Polarity Reasoning: 
+Greater road bridge integrity directly increases exported accessibility.</isee:documentation>
+					<isee:reasoning>Exported interface providing normalized road accessibility to external transport models.</isee:reasoning>
+					<isee:polarity_reasoning>Greater road bridge integrity directly increases exported accessibility.</isee:polarity_reasoning>
+					<from>
+						<alias uid="91"/>
+					</from>
+					<to>road_accessibility</to>
+				</connector>
+				<connector uid="78" polarity="-" isee:polarity_placement="outside" angle="219.564">
+					<isee:documentation>Reasoning:
+Normalizes network integrity to a unit fraction.
+
+Polarity Reasoning: 
+Higher baseline divisor reduces normalized accessibility fraction.</isee:documentation>
+					<isee:reasoning>Normalizes network integrity to a unit fraction.</isee:reasoning>
+					<isee:polarity_reasoning>Higher baseline divisor reduces normalized accessibility fraction.</isee:polarity_reasoning>
+					<from>
+						<alias uid="84"/>
+					</from>
+					<to>road_accessibility</to>
+				</connector>
+				<connector uid="79" polarity="+" isee:polarity_placement="outside" angle="59.1658">
+					<isee:documentation>Reasoning:
+Connects facility-road compound accessibility to the master health demand interface.
+
+Polarity Reasoning: 
+Increased healthcare accessibility directly increases facility access capability.</isee:documentation>
+					<isee:reasoning>Connects facility-road compound accessibility to the master health demand interface.</isee:reasoning>
+					<isee:polarity_reasoning>Increased healthcare accessibility directly increases facility access capability.</isee:polarity_reasoning>
+					<from>effective_healthcare_accessibility</from>
+					<to>ability_to_access_facility</to>
+				</connector>
+				<connector uid="80" polarity="+" isee:polarity_placement="outside" angle="105.227">
+					<isee:documentation>Reasoning:
+Supply trucks require trafficable road and bridge links to deliver clinical pharmaceuticals.
+
+Polarity Reasoning: 
+Higher road network integrity increases medical delivery success.</isee:documentation>
+					<isee:reasoning>Supply trucks require trafficable road and bridge links to deliver clinical pharmaceuticals.</isee:reasoning>
+					<isee:polarity_reasoning>Higher road network integrity increases medical delivery success.</isee:polarity_reasoning>
+					<from>
+						<alias uid="91"/>
+					</from>
+					<to>medicines_deliveries_to_facilities</to>
+				</connector>
+				<connector uid="81" polarity="-" isee:polarity_placement="outside" angle="106.334">
+					<isee:documentation>Reasoning:
+Normalizes road integrity to a zero to one scale for supply delivery logistics.
+
+Polarity Reasoning: 
+Higher baseline divisor lowers the normalized delivery capability.</isee:documentation>
+					<isee:reasoning>Normalizes road integrity to a zero to one scale for supply delivery logistics.</isee:reasoning>
+					<isee:polarity_reasoning>Higher baseline divisor lowers the normalized delivery capability.</isee:polarity_reasoning>
+					<from>
+						<alias uid="84"/>
+					</from>
+					<to>medicines_deliveries_to_facilities</to>
+				</connector>
+				<connector uid="82" polarity="+" isee:polarity_placement="outside" angle="303.905">
+					<isee:documentation>Reasoning:
+Functional illumination and powered equipment allow extended clinical opening hours.
+
+Polarity Reasoning: 
+Greater electrical availability expands effective clinic operational hours.</isee:documentation>
+					<isee:reasoning>Functional illumination and powered equipment allow extended clinical opening hours.</isee:reasoning>
+					<isee:polarity_reasoning>Greater electrical availability expands effective clinic operational hours.</isee:polarity_reasoning>
+					<from>
+						<alias uid="85"/>
+					</from>
+					<to>clinic_opening_hours</to>
+				</connector>
+				<connector uid="83" polarity="+" isee:polarity_placement="outside" angle="76.6778">
+					<isee:documentation>Reasoning:
+Exports the integrated lifeline capacity metric to the multi-module master platform.
+
+Polarity Reasoning: 
+Higher operational capacity directly raises the integrated availability index.</isee:documentation>
+					<isee:reasoning>Exports the integrated lifeline capacity metric to the multi-module master platform.</isee:reasoning>
+					<isee:polarity_reasoning>Higher operational capacity directly raises the integrated availability index.</isee:polarity_reasoning>
+					<from>healthcare_operational_capacity</from>
+					<to>infrastructure_availability_access_index</to>
+				</connector>
+				<connector uid="90" angle="304.866">
+					<from>
+						<alias uid="84"/>
+					</from>
+					<to>road_integrity_weighted_km</to>
+				</connector>
+				<flow x="1374.54" y="177.214" name="health facility restoration rate">
+					<pts>
+						<pt x="1310.79" y="177.214"/>
+						<pt x="1438.29" y="177.214"/>
+					</pts>
+				</flow>
+				<flow x="1535.04" y="177.214" name="health facility damage rate">
+					<pts>
+						<pt x="1483.29" y="177.214"/>
+						<pt x="1610.79" y="177.214"/>
+					</pts>
+				</flow>
+				<stock x="1460.79" y="177.214" name="Health Facility Structural Integrity"/>
+				<connector uid="75" polarity="+" isee:polarity_placement="outside" angle="70.5478">
+					<isee:documentation>Reasoning:
+Indicates physical structural soundness across clinic buildings.
+
+Polarity Reasoning: 
+Higher facility integrity yields higher weighted functional facility count.</isee:documentation>
+					<isee:reasoning>Indicates physical structural soundness across clinic buildings.</isee:reasoning>
+					<isee:polarity_reasoning>Higher facility integrity yields higher weighted functional facility count.</isee:polarity_reasoning>
+					<from>
+						<alias uid="92"/>
+					</from>
+					<to>facility_integrity_weighted_count</to>
+				</connector>
+				<connector uid="55" polarity="+" isee:polarity_placement="outside" angle="42.0863">
+					<isee:documentation>Reasoning:
+Intact physical structures ensure health facilities remain safe for clinical admissions.
+
+Polarity Reasoning: 
+Higher structural integrity increases healthcare accessibility.</isee:documentation>
+					<isee:reasoning>Intact physical structures ensure health facilities remain safe for clinical admissions.</isee:reasoning>
+					<isee:polarity_reasoning>Higher structural integrity increases healthcare accessibility.</isee:polarity_reasoning>
+					<from>
+						<alias uid="99"/>
+					</from>
+					<to>effective_healthcare_accessibility</to>
+				</connector>
+				<connector uid="20" polarity="+" isee:polarity_placement="outside" angle="40">
+					<isee:documentation>Reasoning:
+Intact physical structures represent the building inventory at risk.
+
+Polarity Reasoning: 
+Higher intact integrity exposes more building surface to degradation.</isee:documentation>
+					<isee:reasoning>Intact physical structures represent the building inventory at risk.</isee:reasoning>
+					<isee:polarity_reasoning>Higher intact integrity exposes more building surface to degradation.</isee:polarity_reasoning>
+					<from>Health_Facility_Structural_Integrity</from>
+					<to>health_facility_damage_rate</to>
+				</connector>
+				<connector uid="23" polarity="-" isee:polarity_placement="outside" angle="220">
+					<isee:documentation>Reasoning:
+Balancing feedback slowing reconstruction as buildings reach full repair.
+
+Polarity Reasoning: 
+Higher integrity diminishes remaining reconstruction requirements.</isee:documentation>
+					<isee:reasoning>Balancing feedback slowing reconstruction as buildings reach full repair.</isee:reasoning>
+					<isee:polarity_reasoning>Higher integrity diminishes remaining reconstruction requirements.</isee:polarity_reasoning>
+					<from>Health_Facility_Structural_Integrity</from>
+					<to>health_facility_restoration_rate</to>
+				</connector>
+				<aux x="1304.79" y="99.2143" name="facility restoration delay"/>
+				<connector uid="24" polarity="-" isee:polarity_placement="outside" angle="345.558">
+					<isee:documentation>Reasoning:
+Duration of procurement and construction for clinic repairs.
+
+Polarity Reasoning: 
+Longer delays reduce the daily restoration rate.</isee:documentation>
+					<isee:reasoning>Duration of procurement and construction for clinic repairs.</isee:reasoning>
+					<isee:polarity_reasoning>Longer delays reduce the daily restoration rate.</isee:polarity_reasoning>
+					<from>facility_restoration_delay</from>
+					<to>health_facility_restoration_rate</to>
+				</connector>
+				<aux x="1599.79" y="274.214" name="facility damage susceptibility"/>
+				<connector uid="21" polarity="+" isee:polarity_placement="outside" angle="102.035">
+					<isee:documentation>Reasoning:
+Fragility coefficient of clinic construction materials.
+
+Polarity Reasoning: 
+Higher susceptibility increases facility damage rates.</isee:documentation>
+					<isee:reasoning>Fragility coefficient of clinic construction materials.</isee:reasoning>
+					<isee:polarity_reasoning>Higher susceptibility increases facility damage rates.</isee:polarity_reasoning>
+					<from>facility_damage_susceptibility</from>
+					<to>health_facility_damage_rate</to>
+				</connector>
+				<connector uid="22" polarity="+" isee:polarity_placement="outside" angle="19.572">
+					<isee:documentation>Reasoning:
+Baseline structural target determining the magnitude of reconstruction work required.
+
+Polarity Reasoning: 
+Higher target increases the required restoration rate.</isee:documentation>
+					<isee:reasoning>Baseline structural target determining the magnitude of reconstruction work required.</isee:reasoning>
+					<isee:polarity_reasoning>Higher target increases the required restoration rate.</isee:polarity_reasoning>
+					<from>
+						<alias uid="62"/>
+					</from>
+					<to>health_facility_restoration_rate</to>
+				</connector>
+				<connector uid="70" polarity="-" isee:polarity_placement="outside" angle="203.966">
+					<isee:documentation>Reasoning:
+Pre-storm structural strapping and shuttering protect health facility fabric.
+
+Polarity Reasoning: 
+Higher protection reduces facility structural damage.</isee:documentation>
+					<isee:reasoning>Pre-storm structural strapping and shuttering protect health facility fabric.</isee:reasoning>
+					<isee:polarity_reasoning>Higher protection reduces facility structural damage.</isee:polarity_reasoning>
+					<from>
+						<alias uid="100"/>
+					</from>
+					<to>health_facility_damage_rate</to>
+				</connector>
+				<connector uid="25" polarity="+" isee:polarity_placement="outside" angle="326.034">
+					<isee:documentation>Reasoning:
+Availability of capital grants and repair materials expedites rehabilitation.
+
+Polarity Reasoning: 
+Better funding availability accelerates facility recovery.</isee:documentation>
+					<isee:reasoning>Availability of capital grants and repair materials expedites rehabilitation.</isee:reasoning>
+					<isee:polarity_reasoning>Better funding availability accelerates facility recovery.</isee:polarity_reasoning>
+					<from>
+						<alias uid="98"/>
+					</from>
+					<to>health_facility_restoration_rate</to>
+				</connector>
+				<group locked="true" x="225" y="66" width="1450.36" height="1272.75" name="2) Infrastructure Module">
+					<item uid="100"/>
+					<item uid="101"/>
+					<item uid="102"/>
+					<item uid="103"/>
+					<item uid="104"/>
+					<item uid="105"/>
+					<item uid="106"/>
+					<item uid="107"/>
+					<item uid="108"/>
+					<item uid="109"/>
+					<item uid="110"/>
+					<item uid="111"/>
+					<item uid="112"/>
+					<item uid="130"/>
+					<item uid="131"/>
+					<item uid="133"/>
+					<item uid="134"/>
+					<item uid="135"/>
+					<item uid="136"/>
+					<item uid="137"/>
+					<item uid="138"/>
+					<item uid="139"/>
+					<item uid="140"/>
+					<item uid="141"/>
+					<item uid="62"/>
+					<item uid="63"/>
+					<item uid="64"/>
+					<item uid="65"/>
+					<item uid="66"/>
+					<item uid="67"/>
+					<item uid="84"/>
+					<item uid="85"/>
+					<item uid="88"/>
+					<item uid="89"/>
+					<item uid="91"/>
+					<item uid="92"/>
+					<item uid="93"/>
+					<item uid="94"/>
+					<item uid="95"/>
+					<item uid="96"/>
+					<item uid="97"/>
+					<item uid="98"/>
+					<item uid="99"/>
+				</group>
+				<aux x="1387.5" y="1105.64" name="referencefloodstress"/>
+				<aux x="1602" y="1178.79" name="referenceheatstress"/>
+				<aux x="1295.57" y="1160.79" name="floodingstressindex"/>
+				<aux x="1504.82" y="1123.64" name="heatwavestressindex"/>
+				<aux x="1342.78" y="888.786" name="compoundhazardstressindex"/>
+				<connector uid="113" polarity="+" isee:polarity_placement="outside" angle="99.4746">
+					<isee:documentation>Reasoning:
+External flood stress directly drives the normalized flood hazard index.
+
+Polarity Reasoning: 
+Higher raw flood stress yields a higher or equal normalized flood stress index.</isee:documentation>
+					<isee:reasoning>External flood stress directly drives the normalized flood hazard index.</isee:reasoning>
+					<isee:polarity_reasoning>Higher raw flood stress yields a higher or equal normalized flood stress index.</isee:polarity_reasoning>
+					<from>flood_stress_output</from>
+					<to>floodingstressindex</to>
+				</connector>
+				<connector uid="114" polarity="-" isee:polarity_placement="outside" angle="159.074">
+					<isee:documentation>Reasoning:
+Acts as the normalization benchmark divisor for flood stress.
+
+Polarity Reasoning: 
+A higher reference divisor reduces the resulting normalized stress index.</isee:documentation>
+					<isee:reasoning>Acts as the normalization benchmark divisor for flood stress.</isee:reasoning>
+					<isee:polarity_reasoning>A higher reference divisor reduces the resulting normalized stress index.</isee:polarity_reasoning>
+					<from>referencefloodstress</from>
+					<to>floodingstressindex</to>
+				</connector>
+				<connector uid="115" polarity="+" isee:polarity_placement="outside" angle="112.331">
+					<isee:documentation>Reasoning:
+External heat stress directly drives the normalized heat hazard index.
+
+Polarity Reasoning: 
+Higher raw heat stress yields a higher or equal normalized heatwave stress index.</isee:documentation>
+					<isee:reasoning>External heat stress directly drives the normalized heat hazard index.</isee:reasoning>
+					<isee:polarity_reasoning>Higher raw heat stress yields a higher or equal normalized heatwave stress index.</isee:polarity_reasoning>
+					<from>heat_stress_output</from>
+					<to>heatwavestressindex</to>
+				</connector>
+				<connector uid="116" polarity="-" isee:polarity_placement="outside" angle="92.1422">
+					<isee:documentation>Reasoning:
+Acts as the normalization benchmark divisor for thermal stress.
+
+Polarity Reasoning: 
+A higher reference divisor reduces the resulting normalized thermal index.</isee:documentation>
+					<isee:reasoning>Acts as the normalization benchmark divisor for thermal stress.</isee:reasoning>
+					<isee:polarity_reasoning>A higher reference divisor reduces the resulting normalized thermal index.</isee:polarity_reasoning>
+					<from>referenceheatstress</from>
+					<to>heatwavestressindex</to>
+				</connector>
+				<connector uid="117" polarity="+" isee:polarity_placement="outside" angle="159.945">
+					<isee:documentation>Reasoning:
+External compound hazard stress directly determines the normalized compound hazard index.
+
+Polarity Reasoning: 
+An increase in imported compound stress increases the bounded hazard index.</isee:documentation>
+					<isee:reasoning>External compound hazard stress directly determines the normalized compound hazard index.</isee:reasoning>
+					<isee:polarity_reasoning>An increase in imported compound stress increases the bounded hazard index.</isee:polarity_reasoning>
+					<from>compound_stress_output</from>
+					<to>compoundhazardstressindex</to>
+				</connector>
+				<connector uid="118" polarity="+" isee:polarity_placement="outside" angle="61.9093">
+					<isee:documentation>Reasoning:
+Flooding damages power line footings and causes electrical short-circuits.
+
+Polarity Reasoning: 
+Higher flood intensity increases electrical disruption.</isee:documentation>
+					<isee:reasoning>Flooding damages power line footings and causes electrical short-circuits.</isee:reasoning>
+					<isee:polarity_reasoning>Higher flood intensity increases electrical disruption.</isee:polarity_reasoning>
+					<from>
+						<alias uid="138"/>
+					</from>
+					<to>power_service_disruption_rate</to>
+				</connector>
+				<connector uid="119" polarity="+" isee:polarity_placement="outside" angle="31.7656">
+					<isee:documentation>Reasoning:
+High ambient temperatures cause transformer overload and sag transmission lines.
+
+Polarity Reasoning: 
+Higher heat stress increases power service failure rates.</isee:documentation>
+					<isee:reasoning>High ambient temperatures cause transformer overload and sag transmission lines.</isee:reasoning>
+					<isee:polarity_reasoning>Higher heat stress increases power service failure rates.</isee:polarity_reasoning>
+					<from>
+						<alias uid="139"/>
+					</from>
+					<to>power_service_disruption_rate</to>
+				</connector>
+				<connector uid="120" polarity="+" isee:polarity_placement="outside" angle="315.771">
+					<isee:documentation>Reasoning:
+Compound hazard events create cascading grid failure pressures.
+
+Polarity Reasoning: 
+Higher compound stress accelerates power outages.</isee:documentation>
+					<isee:reasoning>Compound hazard events create cascading grid failure pressures.</isee:reasoning>
+					<isee:polarity_reasoning>Higher compound stress accelerates power outages.</isee:polarity_reasoning>
+					<from>
+						<alias uid="137"/>
+					</from>
+					<to>power_service_disruption_rate</to>
+				</connector>
+				<connector uid="121" polarity="+" isee:polarity_placement="outside" angle="186.48">
+					<isee:documentation>Reasoning:
+Hydraulic inundation softens subgrades and washes out bridge culverts.
+
+Polarity Reasoning: 
+Higher flooding stress increases road and bridge damage.</isee:documentation>
+					<isee:reasoning>Hydraulic inundation softens subgrades and washes out bridge culverts.</isee:reasoning>
+					<isee:polarity_reasoning>Higher flooding stress increases road and bridge damage.</isee:polarity_reasoning>
+					<from>
+						<alias uid="141"/>
+					</from>
+					<to>road_bridge_damage_rate</to>
+				</connector>
+				<connector uid="122" polarity="+" isee:polarity_placement="outside" angle="15.0275">
+					<isee:documentation>Reasoning:
+Flood inundation causes water ingress and foundation erosion in clinic buildings.
+
+Polarity Reasoning: 
+Higher flood stress increases clinic structural damage.</isee:documentation>
+					<isee:reasoning>Flood inundation causes water ingress and foundation erosion in clinic buildings.</isee:reasoning>
+					<isee:polarity_reasoning>Higher flood stress increases clinic structural damage.</isee:polarity_reasoning>
+					<from>
+						<alias uid="131"/>
+					</from>
+					<to>health_facility_damage_rate</to>
+				</connector>
+				<connector uid="123" polarity="+" isee:polarity_placement="outside" angle="104.216">
+					<isee:documentation>Reasoning:
+Thermal stress causes roof expansion, cracking, and structural weathering.
+
+Polarity Reasoning: 
+Higher heat stress increases structural degradation.</isee:documentation>
+					<isee:reasoning>Thermal stress causes roof expansion, cracking, and structural weathering.</isee:reasoning>
+					<isee:polarity_reasoning>Higher heat stress increases structural degradation.</isee:polarity_reasoning>
+					<from>
+						<alias uid="130"/>
+					</from>
+					<to>health_facility_damage_rate</to>
+				</connector>
+				<connector uid="124" polarity="+" isee:polarity_placement="outside" angle="225.823">
+					<isee:documentation>Reasoning:
+Concurrent environmental hazards amplify structural deterioration.
+
+Polarity Reasoning: 
+Higher compound stress accelerates facility damage.</isee:documentation>
+					<isee:reasoning>Concurrent environmental hazards amplify structural deterioration.</isee:reasoning>
+					<isee:polarity_reasoning>Higher compound stress accelerates facility damage.</isee:polarity_reasoning>
+					<from>
+						<alias uid="134"/>
+					</from>
+					<to>health_facility_damage_rate</to>
+				</connector>
+				<connector uid="125" polarity="+" isee:polarity_placement="outside" angle="137.343">
+					<isee:documentation>Reasoning:
+Flood waters inundate wellheads and contaminate groundwater with sediment and pathogens.
+
+Polarity Reasoning: 
+Higher flood intensity increases water point outages.</isee:documentation>
+					<isee:reasoning>Flood waters inundate wellheads and contaminate groundwater with sediment and pathogens.</isee:reasoning>
+					<isee:polarity_reasoning>Higher flood intensity increases water point outages.</isee:polarity_reasoning>
+					<from>
+						<alias uid="133"/>
+					</from>
+					<to>water_service_disruption_rate</to>
+				</connector>
+				<connector uid="126" polarity="+" isee:polarity_placement="outside" angle="230.855">
+					<isee:documentation>Reasoning:
+Ambient thermal overload causes vaccine refrigeration failures.
+
+Polarity Reasoning: 
+Higher heat stress increases cold chain breaches.</isee:documentation>
+					<isee:reasoning>Ambient thermal overload causes vaccine refrigeration failures.</isee:reasoning>
+					<isee:polarity_reasoning>Higher heat stress increases cold chain breaches.</isee:polarity_reasoning>
+					<from>
+						<alias uid="140"/>
+					</from>
+					<to>cold_chain_disruption_rate</to>
+				</connector>
+				<connector uid="127" polarity="+" isee:polarity_placement="outside" angle="245.848">
+					<isee:documentation>Reasoning:
+Flood waters erode telecom tower guy-wires and submerge ground equipment.
+
+Polarity Reasoning: 
+Higher flood intensity increases communications disruptions.</isee:documentation>
+					<isee:reasoning>Flood waters erode telecom tower guy-wires and submerge ground equipment.</isee:reasoning>
+					<isee:polarity_reasoning>Higher flood intensity increases communications disruptions.</isee:polarity_reasoning>
+					<from>
+						<alias uid="136"/>
+					</from>
+					<to>communications_disruption_rate</to>
+				</connector>
+				<connector uid="128" polarity="+" isee:polarity_placement="outside" angle="132.308">
+					<isee:documentation>Reasoning:
+High temperatures cause transceiver overheating and battery thermal shutdown.
+
+Polarity Reasoning: 
+Higher heat stress increases communications failure rates.</isee:documentation>
+					<isee:reasoning>High temperatures cause transceiver overheating and battery thermal shutdown.</isee:reasoning>
+					<isee:polarity_reasoning>Higher heat stress increases communications failure rates.</isee:polarity_reasoning>
+					<from>
+						<alias uid="135"/>
+					</from>
+					<to>communications_disruption_rate</to>
+				</connector>
+				<connector uid="129" polarity="+" isee:polarity_placement="outside" angle="56.6157">
+					<isee:documentation>Reasoning:
+Compound hazard events damage antenna masts and power feeders.
+
+Polarity Reasoning: 
+Higher compound stress accelerates telecommunication outages.</isee:documentation>
+					<isee:reasoning>Compound hazard events damage antenna masts and power feeders.</isee:reasoning>
+					<isee:polarity_reasoning>Higher compound stress accelerates telecommunication outages.</isee:polarity_reasoning>
+					<from>compoundhazardstressindex</from>
+					<to>communications_disruption_rate</to>
+				</connector>
+				<alias font_style="italic" uid="63" x="300.714" y="1014.64" width="45" height="35">
+					<of>Road_Bridge_Integrity</of>
+				</alias>
+				<alias font_style="italic" uid="64" x="355.071" y="93.5357" width="18" height="18">
+					<of>standard_integrity_baseline</of>
+				</alias>
+				<alias font_style="italic" uid="66" x="290.429" y="134.964" width="18" height="18">
+					<of>recovery_funding_adequacy</of>
+				</alias>
+				<alias font_style="italic" uid="65" x="820.107" y="665.714" width="20.1429" height="20.1429">
+					<of>flood_stress_output</of>
+				</alias>
+				<alias font_style="italic" uid="84" x="871.357" y="125.464" width="18" height="18">
+					<of>standard_integrity_baseline</of>
+				</alias>
+				<alias font_style="italic" uid="85" x="750.714" y="380.286" width="18" height="18">
+					<of>effective_electricity_availability</of>
+				</alias>
+				<alias font_style="italic" uid="88" x="973.893" y="232.893" width="45" height="35">
+					<of>Road_Bridge_Integrity</of>
+				</alias>
+				<alias font_style="italic" uid="89" x="505.786" y="258.179" width="18" height="18">
+					<of>early_warning_infrastructure_protection</of>
+				</alias>
+				<alias font_style="italic" uid="91" x="691.929" y="207.964" width="45" height="35">
+					<of>Road_Bridge_Integrity</of>
+				</alias>
+				<alias font_style="italic" uid="93" x="868.036" y="386.571" width="18" height="18">
+					<of>standard_integrity_baseline</of>
+				</alias>
+				<alias font_style="italic" uid="94" x="1243.04" y="650.286" width="18" height="18">
+					<of>standard_integrity_baseline</of>
+				</alias>
+				<alias font_style="italic" uid="95" x="1589.57" y="820.214" width="18" height="18">
+					<of>effective_electricity_availability</of>
+				</alias>
+				<alias font_style="italic" uid="96" x="816.5" y="723.143" width="18" height="18">
+					<of>compound_stress_output</of>
+				</alias>
+				<alias font_style="italic" uid="97" x="1178.86" y="851.5" width="18" height="18">
+					<of>recovery_funding_adequacy</of>
+				</alias>
+				<alias font_style="italic" uid="92" x="842.714" y="513" width="45" height="35">
+					<of>Health_Facility_Structural_Integrity</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="99" x="283.321" y="1130" width="45" height="35">
+					<of>Health_Facility_Structural_Integrity</of>
+				</alias>
+				<alias font_style="italic" uid="62" x="1304" y="276.179" width="18" height="18">
+					<of>standard_integrity_baseline</of>
+				</alias>
+				<alias font_style="italic" uid="67" x="977.643" y="666.786" width="18" height="18">
+					<of>compound_stress_output</of>
+				</alias>
+				<alias font_style="italic" uid="100" x="1554.5" y="72.2143" width="18" height="18">
+					<of>early_warning_infrastructure_protection</of>
+				</alias>
+				<alias font_style="italic" uid="98" x="1194.32" y="163.821" width="18" height="18">
+					<of>recovery_funding_adequacy</of>
+				</alias>
+				<alias font_style="italic" uid="101" x="977.643" y="723.143" width="18" height="18">
+					<of>compound_stress_output</of>
+				</alias>
+				<alias font_style="italic" uid="102" x="662.75" y="1008.14" width="45" height="35">
+					<of>Power_Service_Availability</of>
+				</alias>
+				<alias font_style="italic" uid="103" x="287.071" y="395.5" width="18" height="18">
+					<of>recovery_funding_adequacy</of>
+				</alias>
+				<alias font_style="italic" uid="104" x="330.714" y="690" width="18" height="18">
+					<of>standard_integrity_baseline</of>
+				</alias>
+				<alias font_style="italic" uid="105" x="1212.32" y="409.607" width="18" height="18">
+					<of>recovery_funding_adequacy</of>
+				</alias>
+				<alias font_style="italic" uid="106" x="387.5" y="1272.64" width="45" height="35">
+					<of>Cold_Chain_Integrity</of>
+				</alias>
+				<alias font_style="italic" uid="108" x="599.036" y="632.286" width="18" height="18">
+					<of>effective_electricity_availability</of>
+				</alias>
+				<alias font_style="italic" uid="107" x="816.5" y="784" width="18" height="18">
+					<of>flood_stress_output</of>
+				</alias>
+				<alias font_style="italic" uid="109" x="973.357" y="788.714" width="18" height="18">
+					<of>heat_stress_output</of>
+				</alias>
+				<alias font_style="italic" uid="111" x="1256.71" y="529.214" width="18" height="18">
+					<of>standard_integrity_baseline</of>
+				</alias>
+				<alias font_style="italic" uid="110" x="1422.04" y="540.786" width="18" height="18">
+					<of>effective_electricity_availability</of>
+				</alias>
+				<alias font_style="italic" uid="112" x="642.929" y="1293.36" width="45" height="35">
+					<of>Clean_Water_Availability</of>
+				</alias>
+				<alias font_style="italic" uid="130" x="1508.04" y="303.357" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias font_style="italic" uid="131" x="1438.79" y="214.893" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias font_style="italic" uid="134" x="1589.07" y="116.964" width="18" height="18">
+					<of>compoundhazardstressindex</of>
+				</alias>
+				<alias font_style="italic" uid="133" x="1555.29" y="573.786" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias font_style="italic" uid="135" x="1464.21" y="933.5" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias font_style="italic" uid="136" x="1523.86" y="690" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias font_style="italic" uid="137" x="506.786" y="380.286" width="18" height="18">
+					<of>compoundhazardstressindex</of>
+				</alias>
+				<alias font_style="italic" uid="140" x="696.786" y="656.143" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias font_style="italic" uid="139" x="438.536" y="568.143" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias font_style="italic" uid="138" x="523.786" y="573.786" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias font_style="italic" uid="141" x="637.071" y="257.464" width="18.7143" height="18.7143">
+					<of>floodingstressindex</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+

@@ -1,0 +1,2 @@
+method,time_units,start,stop,dt
+Euler,Months,0,12,0.25

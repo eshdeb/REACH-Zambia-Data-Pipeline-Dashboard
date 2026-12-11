@@ -1,0 +1,16 @@
+source_id,url_or_local_path,limitation
+SEN-IDP,https://www.senangacouncil.gov.zm/wp-content/uploads/2024/10/Draft-IDP-UPDATED-AT-COMMENT-STATGE-.pdf#page=33,DHO 2024 Figure 7; RHC displayed deficit 30 but 91-57=34; screenshot failed
+SIN-DHO,V05.zip::V05/M05/STAFFING_REFERENCE.csv,Original DHO table not independently reopened; no verified exact staffing date
+SIN-HIRES,V05.zip::V05/LOCAL_EVIDENCE/TARGETED_REVIEW.csv,"DHO action plan paragraphs 327,331; reported gross new staff"
+ZHFR,https://zhfr.moh.gov.zm/facilities/ZHFR-01332-4,"Senanga hospital 190; facility record last verified 2022-06-22, updated 2026-11-25; count date unclear"
+MAAMBA,https://academic.oup.com/heapol/article/33/10/1055/5162956,Table 1 end-2015; all reported staff; excludes trainees and expatriates and external support
+PETS,https://documents1.worldbank.org/curated/en/495051559625589764/pdf/Zambia-Health-Sector-Public-Expenditure-Tracking-and-Quantitative-Service-Delivery-Survey.pdf,Table A.6 sampled FTE loss; denominator unavailable; PDF screenshot failed
+WISN,https://pubmed.ncbi.nlm.nih.gov/28461362/,Zambia demand-based allocation approach; no district coefficient
+REGISTRY,https://zhfr.moh.gov.zm/facilities/developers,Official open facility data and bulk CSV documented; direct download unavailable in runtime
+HEAT,https://pmc.ncbi.nlm.nih.gov/articles/PMC12855563/,Regional HCW review; no district response calibration
+REACH-SITES,REACH_Survey_Facility_Register_and_Data_Plan.xlsx,"Community survey catchment/site register, not staffing"
+REACH-HMIS,M05_HMIS_ACTIVITY_CONTEXT.csv,District reported OPD; not clinical capacity
+PASCO,https://chemonics.com/wp-content/uploads/2023/09/Annex-03-2_Zambia_Consolidated_Health_Facilities_List_PASCO-Supported-Hubs.pdf#page=10,Facility code crosswalk; PDF screenshot not available
+ZHFR-CORE,https://zhfr.moh.gov.zm/facilities/search?service=8&sort=mfl,Kafwambila identifier; headcount unavailable
+WESTERN-2022,https://doi.org/10.1016/j.ssmhs.2025.100106,2022 questionnaire includes 18 Senanga sites; named microdata not retrieved
+MOH-DASP,https://z360dasp.moh.gov.zm/,Controlled access; no automated login or access bypass

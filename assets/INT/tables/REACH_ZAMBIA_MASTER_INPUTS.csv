@@ -1,0 +1,171 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,8,SEN_warning_build_days,7.0,Days,3.0,14.0,M08 central scenario,provisional scenario,False
+Senanga,8,SEN_warning_decay_days,30.0,Days,14.0,60.0,M08 central scenario,provisional scenario,False
+Senanga,8,SEN_warning_effect_pct,40.0,percent,0.0,40.0,M08 central scenario,provisional scenario,False
+Senanga,3,SEN_funding_release_delay_months,2.0,Months,1.0,4.0,M03 master: funding_release_delay_months,provisional scenario,False
+Senanga,3,SEN_assessment_days,1.0,Days,1.0,7.0,M03 master: assessment_time,provisional scenario,False
+Senanga,3,SEN_emergency_need_reference,100000.0,ZMW,50000.0,200000.0,M03 master: baselineemergencyfundingneed,provisional scenario,False
+Senanga,3,SEN_mobilisation_pct,100.0,%,50.0,100.0,M03 master: fundingmobilisationcapacity,provisional scenario,False
+Senanga,3,SEN_funding_loss_pct,5.0,%,0.0,10.0,M03 master: funding_loss_rate_fraction,provisional scenario,False
+Senanga,3,SEN_repairs_share_pct,20.0,%,10.0,30.0,M03 master: repairs_spending_fraction,provisional scenario,False
+Senanga,3,SEN_commodity_share_pct,25.0,%,15.0,30.0,M03 master: commodities_spending_fraction,provisional scenario,False
+Senanga,3,SEN_outreach_share_pct,20.0,%,10.0,30.0,M03 master: outreach_spending_fraction,provisional scenario,False
+Senanga,3,SEN_cd_share_pct,20.0,%,10.0,30.0,M03 master: cd_funding_share,provisional scenario,False
+Senanga,3,SEN_ngo_share_pct,30.0,%,15.0,40.0,M03 master: ngo_funding_share,provisional scenario,False
+Senanga,3,SEN_council_budget_reference_2024,2577995.0,ZMW,2577995.0,2577995.0,M03 master: routine_annual_health_budget,documented council allocation proxy,False
+Senanga,3,SEN_routine_release_pct,100.0,%,50.0,100.0,M03 master: routine_budget_release_fraction,provisional scenario,False
+Senanga,3,SEN_days_per_month,30.4375,Days/Months,,,M03 average calendar conversion,definition,False
+Senanga,3,SEN_assessment_reference_days,30.4375,Days,,,M03 one-month need accumulation window,provisional scenario,False
+Senanga,2,SEN_power_susceptibility,25.0,%/day,12.5,50.0,M02 master: power_susceptibility_factor,Provisional scenario,False
+Senanga,2,SEN_power_delay,3.0,Days,1.5,6.0,M02 master: power_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_backup_pct,0.0,%,0.0,20.0,M02 master: backup_readiness_fraction,Provisional scenario,False
+Senanga,2,SEN_road_susceptibility,0.657077,%/day,0.0095986233525593,1.314154,M02 master: road_flood_susceptibility,Provisional scenario,False
+Senanga,2,SEN_road_delay,182.625,Days,91.3125,365.25,M02 master: road_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_water_power_pct,50.0,%,30.0,70.0,M02 master: water_power_dependency,Provisional scenario,False
+Senanga,2,SEN_water_susceptibility,0.59137,%/day,0.295685,1.18274,M02 master: water_vulnerability_factor,Provisional scenario,False
+Senanga,2,SEN_water_delay,182.625,Days,91.3125,365.25,M02 master: water_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_cold_heat_pct,40.0,%,20.0,60.0,M02 master: cold_chain_heat_sensitivity,Provisional scenario,False
+Senanga,2,SEN_cold_power_pct,60.0,%,40.0,80.0,M02 master: cold_chain_power_dependency,Provisional scenario,False
+Senanga,2,SEN_cold_susceptibility,0.4928079999999999,%/day,0.2464039999999999,0.985616,M02 master: cold_chain_disruption_factor,Provisional scenario,False
+Senanga,2,SEN_cold_delay,121.75,Days,60.875,243.5,M02 master: cold_chain_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_comms_power_pct,70.0,%,50.0,90.0,M02 master: communications_power_dependency,Provisional scenario,False
+Senanga,2,SEN_comms_susceptibility,0.328539,%/day,0.1642695,0.657078,M02 master: communications_disruption_factor,Provisional scenario,False
+Senanga,2,SEN_comms_delay,121.75,Days,60.875,243.5,M02 master: communications_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_facility_susceptibility,0.394246,%/day,0.197123,0.788492,M02 master: facility_damage_susceptibility,Provisional scenario,False
+Senanga,2,SEN_facility_delay,273.9375,Days,136.96875,547.875,M02 master: facility_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_mapped_road_length,2608.536462374845,kilometres,2608.536462374845,2608.536462374845,M02 master: mapped_road_length,Reference or reviewed candidate (not approved),False
+Senanga,2,SEN_mapped_facility_count,19.0,facilities,19.0,19.0,M02 master: mapped_facility_count,Reference or reviewed candidate (not approved),False
+Senanga,2,SEN_power_initial_pct,100.0,%,80.0,100.0,M02 master: Power_Service_Availability,Provisional scenario,False
+Senanga,2,SEN_road_initial_pct,80.0,%,0.0,100.0,M02 master: Road_Bridge_Integrity,Provisional scenario,False
+Senanga,2,SEN_facility_initial_pct,100.0,%,80.0,100.0,M02 master: Health_Facility_Structural_Integrity,Provisional scenario,False
+Senanga,2,SEN_water_initial_pct,100.0,%,80.0,100.0,M02 master: Clean_Water_Availability,Provisional scenario,False
+Senanga,2,SEN_cold_initial_pct,100.0,%,80.0,100.0,M02 master: Cold_Chain_Integrity,Provisional scenario,False
+Senanga,2,SEN_comms_initial_pct,100.0,%,80.0,100.0,M02 master: Communications_Integrity,Provisional scenario,False
+Senanga,5,SEN_heat_absence_rate_pct_per_day,0.16427104722792607,percent/Days,0.0,0.32854209445585214,"Original M05 heat coefficient 0.05 per process month; provisional reinterpretation, excludes duplicated dehydration/stress",provisional scenario,False
+Senanga,5,SEN_staff_return_days,7.0,Days,1.0,30.0,Analyst-selected temporary absence duration; no verified district absence series,provisional scenario,False
+Senanga,5,SEN_heat_productivity_loss_pct,20.0,percent,0.0,40.0,Original M05 heat productivity coefficient only; uncalibrated,provisional scenario,False
+Senanga,6,SEN_reference_Neonates,296.75,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_Infants,3264.25,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_Preschoolers,14988.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_Children,35272.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_ReproductiveAgeAdults,53854.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_AdultsAbove50,11024.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_annual_births_reference,4635.4627,People,,,M06 2023 ASFR-derived annual birth benchmark,derived proxy,False
+Senanga,6,SEN_female_reproductive_pct,53.27552270954804,percent,,,M06 2023 district age-sex projection,derived proxy,False
+Senanga,6,SEN_fertility_per_woman_day,0.0004423409850446653,1/Days,,,M06 2023 provincial ASFR-based monthly GFR / 30.4375,provincial proxy,False
+Senanga,6,SEN_mortality_Neonates_pct_day,0.07218860532244041,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; NeonateMortalityRate_PE,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Neonates_days,30.4375,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_Infants_pct_day,0.004178349764629157,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; lMortalityRate_1y,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Infants_days,334.8125,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_Preschoolers_pct_day,0.001014925231321889,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; FinalPreschoolerMortalyRate,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Preschoolers_days,1461.0,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_Children_pct_day,0.00025972184194588224,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ChildMortalityRate,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Children_days,3652.5,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_ReproductiveAgeAdults_pct_day,0.0008181771148606161,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ReprodAgeMortalityRate,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_ReproductiveAgeAdults_days,12783.75,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_AdultsAbove50_pct_day,0.011292415897074004,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; Above50MortalityRate,"national/derived proxy, not observed district rate",False
+Senanga,7,SEN_home_delivery_pct,17.579536647910704,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Senanga,7,SEN_facility_delivery_pct,80.19784787527574,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Senanga,7,SEN_other_delivery_pct,2.2226154768135724,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Senanga,7,SEN_reference_anc1,3888.0,Visits,,,HMIS 2023 annual reported anc1,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_anc4,2366.0,Visits,,,HMIS 2023 annual reported anc4,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_pnc48h,2383.0,Visits,,,HMIS 2023 annual reported pnc48h,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_bcg,3173.0,Visits,,,HMIS 2023 annual reported bcg,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_penta1,2881.0,Visits,,,HMIS 2023 annual reported penta1,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_penta3,3015.0,Visits,,,HMIS 2023 annual reported penta3,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_measles1,3564.0,Visits,,,HMIS 2023 annual reported measles1,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_opd_total,220756.0,Visits,,,HMIS 2023 annual reported opd_total,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_idelv,2567.0,Visits,,,HMIS 2023 annual reported idelv,"reported activity reference, not eligible need or max capacity",False
+Senanga,4,SEN_delivery_delay,30.4375,Days,15.0,60.875,M04 central procurement lead time,provisional scenario,False
+Senanga,4,SEN_inventory_coverage,60.875,Days,30.0,90.0,M04 central target coverage,provisional scenario,False
+Senanga,4,SEN_procurement_pct,100.0,percent,50.0,100.0,M04 central procurement capacity,provisional scenario,False
+Senanga,4,SEN_cold_loss_multiplier,1.0,dmnl,0.0,2.0,"M04 cold loss sensitivity, uncalibrated",provisional scenario,False
+Senanga,7,SEN_reference_measles2,2482.0,Visits,,,M04 tracer annual vaccine activity minus other listed dose counts (2023),derived reported activity residual; excludes Penta2,False
+Senanga,4,SEN_drug_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Senanga,4,SEN_consumable_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Senanga,4,SEN_vaccine_gross_multiplier,1.4288052720245237,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Sinazongwe,8,SIN_warning_build_days,7.0,Days,3.0,14.0,M08 central scenario,provisional scenario,False
+Sinazongwe,8,SIN_warning_decay_days,30.0,Days,14.0,60.0,M08 central scenario,provisional scenario,False
+Sinazongwe,8,SIN_warning_effect_pct,40.0,percent,0.0,40.0,M08 central scenario,provisional scenario,False
+Sinazongwe,3,SIN_funding_release_delay_months,2.0,Months,1.0,4.0,M03 master: funding_release_delay_months,provisional scenario,False
+Sinazongwe,3,SIN_assessment_days,1.0,Days,1.0,7.0,M03 master: assessment_time,provisional scenario,False
+Sinazongwe,3,SIN_emergency_need_reference,100000.0,ZMW,50000.0,200000.0,M03 master: baselineemergencyfundingneed,provisional scenario,False
+Sinazongwe,3,SIN_mobilisation_pct,100.0,%,50.0,100.0,M03 master: fundingmobilisationcapacity,provisional scenario,False
+Sinazongwe,3,SIN_funding_loss_pct,5.0,%,0.0,10.0,M03 master: funding_loss_rate_fraction,provisional scenario,False
+Sinazongwe,3,SIN_repairs_share_pct,20.0,%,10.0,30.0,M03 master: repairs_spending_fraction,provisional scenario,False
+Sinazongwe,3,SIN_commodity_share_pct,25.0,%,15.0,30.0,M03 master: commodities_spending_fraction,provisional scenario,False
+Sinazongwe,3,SIN_outreach_share_pct,20.0,%,10.0,30.0,M03 master: outreach_spending_fraction,provisional scenario,False
+Sinazongwe,3,SIN_cd_share_pct,20.0,%,10.0,30.0,M03 master: cd_funding_share,provisional scenario,False
+Sinazongwe,3,SIN_ngo_share_pct,30.0,%,15.0,40.0,M03 master: ngo_funding_share,provisional scenario,False
+Sinazongwe,3,SIN_council_budget_reference_2024,2882024.0,ZMW,2882024.0,2882024.0,M03 master: routine_annual_health_budget,documented council allocation proxy,False
+Sinazongwe,3,SIN_routine_release_pct,100.0,%,50.0,100.0,M03 master: routine_budget_release_fraction,provisional scenario,False
+Sinazongwe,3,SIN_days_per_month,30.4375,Days/Months,,,M03 average calendar conversion,definition,False
+Sinazongwe,3,SIN_assessment_reference_days,30.4375,Days,,,M03 one-month need accumulation window,provisional scenario,False
+Sinazongwe,2,SIN_power_susceptibility,25.0,%/day,12.5,50.0,M02 master: power_susceptibility_factor,Provisional scenario,False
+Sinazongwe,2,SIN_power_delay,3.0,Days,1.5,6.0,M02 master: power_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_backup_pct,0.0,%,0.0,20.0,M02 master: backup_readiness_fraction,Provisional scenario,False
+Sinazongwe,2,SIN_road_susceptibility,0.657077,%/day,0.0018803166394509,1.314154,M02 master: road_flood_susceptibility,Provisional scenario,False
+Sinazongwe,2,SIN_road_delay,182.625,Days,91.3125,365.25,M02 master: road_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_water_power_pct,50.0,%,30.0,70.0,M02 master: water_power_dependency,Provisional scenario,False
+Sinazongwe,2,SIN_water_susceptibility,0.59137,%/day,0.295685,1.18274,M02 master: water_vulnerability_factor,Provisional scenario,False
+Sinazongwe,2,SIN_water_delay,182.625,Days,91.3125,365.25,M02 master: water_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_cold_heat_pct,40.0,%,20.0,60.0,M02 master: cold_chain_heat_sensitivity,Provisional scenario,False
+Sinazongwe,2,SIN_cold_power_pct,60.0,%,40.0,80.0,M02 master: cold_chain_power_dependency,Provisional scenario,False
+Sinazongwe,2,SIN_cold_susceptibility,0.4928079999999999,%/day,0.2464039999999999,0.985616,M02 master: cold_chain_disruption_factor,Provisional scenario,False
+Sinazongwe,2,SIN_cold_delay,121.75,Days,60.875,243.5,M02 master: cold_chain_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_comms_power_pct,70.0,%,50.0,90.0,M02 master: communications_power_dependency,Provisional scenario,False
+Sinazongwe,2,SIN_comms_susceptibility,0.328539,%/day,0.1642695,0.657078,M02 master: communications_disruption_factor,Provisional scenario,False
+Sinazongwe,2,SIN_comms_delay,121.75,Days,60.875,243.5,M02 master: communications_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_facility_susceptibility,0.394246,%/day,0.197123,0.788492,M02 master: facility_damage_susceptibility,Provisional scenario,False
+Sinazongwe,2,SIN_facility_delay,273.9375,Days,136.96875,547.875,M02 master: facility_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_mapped_road_length,1276.6611403960303,kilometres,1276.6611403960303,1276.6611403960303,M02 master: mapped_road_length,Reference or reviewed candidate (not approved),False
+Sinazongwe,2,SIN_mapped_facility_count,40.0,facilities,40.0,40.0,M02 master: mapped_facility_count,Reference or reviewed candidate (not approved),False
+Sinazongwe,2,SIN_power_initial_pct,100.0,%,80.0,100.0,M02 master: Power_Service_Availability,Provisional scenario,False
+Sinazongwe,2,SIN_road_initial_pct,80.0,%,0.0,100.0,M02 master: Road_Bridge_Integrity,Provisional scenario,False
+Sinazongwe,2,SIN_facility_initial_pct,100.0,%,80.0,100.0,M02 master: Health_Facility_Structural_Integrity,Provisional scenario,False
+Sinazongwe,2,SIN_water_initial_pct,100.0,%,80.0,100.0,M02 master: Clean_Water_Availability,Provisional scenario,False
+Sinazongwe,2,SIN_cold_initial_pct,100.0,%,80.0,100.0,M02 master: Cold_Chain_Integrity,Provisional scenario,False
+Sinazongwe,2,SIN_comms_initial_pct,100.0,%,80.0,100.0,M02 master: Communications_Integrity,Provisional scenario,False
+Sinazongwe,5,SIN_heat_absence_rate_pct_per_day,0.16427104722792607,percent/Days,0.0,0.32854209445585214,"Original M05 heat coefficient 0.05 per process month; provisional reinterpretation, excludes duplicated dehydration/stress",provisional scenario,False
+Sinazongwe,5,SIN_staff_return_days,7.0,Days,1.0,30.0,Analyst-selected temporary absence duration; no verified district absence series,provisional scenario,False
+Sinazongwe,5,SIN_heat_productivity_loss_pct,20.0,percent,0.0,40.0,Original M05 heat productivity coefficient only; uncalibrated,provisional scenario,False
+Sinazongwe,6,SIN_reference_Neonates,479.8333333333333,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_Infants,5278.166666666667,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_Preschoolers,23188.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_Children,46574.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_ReproductiveAgeAdults,79618.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_AdultsAbove50,14049.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_annual_births_reference,6640.805800000001,People,,,M06 2023 ASFR-derived annual birth benchmark,derived proxy,False
+Sinazongwe,6,SIN_female_reproductive_pct,50.85282222612977,percent,,,M06 2023 district age-sex projection,derived proxy,False
+Sinazongwe,6,SIN_fertility_per_woman_day,0.00044905985444382095,1/Days,,,M06 2023 provincial ASFR-based monthly GFR / 30.4375,provincial proxy,False
+Sinazongwe,6,SIN_mortality_Neonates_pct_day,0.07218860532244041,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; NeonateMortalityRate_PE,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Neonates_days,30.4375,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_Infants_pct_day,0.004178349764629157,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; lMortalityRate_1y,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Infants_days,334.8125,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_Preschoolers_pct_day,0.001014925231321889,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; FinalPreschoolerMortalyRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Preschoolers_days,1461.0,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_Children_pct_day,0.00025972184194588224,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ChildMortalityRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Children_days,3652.5,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_ReproductiveAgeAdults_pct_day,0.0008181771148606161,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ReprodAgeMortalityRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_ReproductiveAgeAdults_days,12783.75,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_AdultsAbove50_pct_day,0.011292415897074004,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; Above50MortalityRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,7,SIN_home_delivery_pct,8.515992097892687,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Sinazongwe,7,SIN_facility_delivery_pct,90.32984997639431,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Sinazongwe,7,SIN_other_delivery_pct,1.1541579257130197,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Sinazongwe,7,SIN_reference_anc1,6557.0,Visits,,,HMIS 2023 annual reported anc1,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_anc4,3729.0,Visits,,,HMIS 2023 annual reported anc4,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_pnc48h,5287.0,Visits,,,HMIS 2023 annual reported pnc48h,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_bcg,5299.0,Visits,,,HMIS 2023 annual reported bcg,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_penta1,5877.0,Visits,,,HMIS 2023 annual reported penta1,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_penta3,5281.0,Visits,,,HMIS 2023 annual reported penta3,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_measles1,4725.0,Visits,,,HMIS 2023 annual reported measles1,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_opd_total,196223.0,Visits,,,HMIS 2023 annual reported opd_total,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_idelv,5233.0,Visits,,,HMIS 2023 annual reported idelv,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,4,SIN_delivery_delay,30.4375,Days,15.0,60.875,M04 central procurement lead time,provisional scenario,False
+Sinazongwe,4,SIN_inventory_coverage,60.875,Days,30.0,90.0,M04 central target coverage,provisional scenario,False
+Sinazongwe,4,SIN_procurement_pct,100.0,percent,50.0,100.0,M04 central procurement capacity,provisional scenario,False
+Sinazongwe,4,SIN_cold_loss_multiplier,1.0,dmnl,0.0,2.0,"M04 cold loss sensitivity, uncalibrated",provisional scenario,False
+Sinazongwe,7,SIN_reference_measles2,3720.0,Visits,,,M04 tracer annual vaccine activity minus other listed dose counts (2023),derived reported activity residual; excludes Penta2,False
+Sinazongwe,4,SIN_drug_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Sinazongwe,4,SIN_consumable_gross_multiplier,1.0,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False
+Sinazongwe,4,SIN_vaccine_gross_multiplier,1.4114069919873273,dmnl,,,M04 category planning gross/net ratio,"derived planning proxy, not observed loss",False

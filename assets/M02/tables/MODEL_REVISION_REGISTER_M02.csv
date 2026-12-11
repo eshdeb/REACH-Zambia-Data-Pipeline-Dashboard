@@ -1,0 +1,60 @@
+module,original_variable,original_type,candidate_suffix,decision,limitation
+2,flood stress output,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,heat stress output,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,compound stress output,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,recovery funding adequacy,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,standard integrity baseline,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,full power baseline,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,power susceptibility factor,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,power service disruption rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,power restoration delay,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,power service restoration rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,backup readiness fraction,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,effective electricity availability,aux,effective_electricity_fraction,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,road flood susceptibility,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,road bridge damage rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,road restoration delay,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,road bridge restoration rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,water power dependency,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,water vulnerability factor,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,water service disruption rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,water restoration delay,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,water service restoration rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,cold chain heat sensitivity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,cold chain power dependency,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,cold chain disruption factor,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,cold chain disruption rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,cold chain restoration delay,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,cold chain restoration rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,communications power dependency,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,communications disruption factor,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,communications disruption rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,communications restoration delay,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,communications restoration rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,effective healthcare accessibility,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,healthcare operational capacity,aux,facility_readiness,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,Power Service Availability,stock,power_pct,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,Road Bridge Integrity,stock,road_pct,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,Clean Water Availability,stock,water_pct,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,Cold Chain Integrity,stock,cold_pct,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,Communications Integrity,stock,comms_pct,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,mapped road length,aux,mapped_road_length,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,mapped facility count,aux,mapped_facility_count,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,road integrity weighted km,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,facility integrity weighted count,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,early warning infrastructure protection,aux,protection_fraction,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,road accessibility,aux,access_fraction,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,ability to access facility,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,medicines deliveries to facilities,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,clinic opening hours,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,infrastructure availability access index,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,health facility restoration rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,health facility damage rate,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,Health Facility Structural Integrity,stock,facility_pct,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+2,facility restoration delay,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,facility damage susceptibility,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,referencefloodstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,referenceheatstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,floodingstressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,heatwavestressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+2,compoundhazardstressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name

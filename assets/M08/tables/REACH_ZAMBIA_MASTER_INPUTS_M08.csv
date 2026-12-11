@@ -1,0 +1,7 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,8,SEN_warning_build_days,7.0,Days,3.0,14.0,M08 central scenario,provisional scenario,False
+Senanga,8,SEN_warning_decay_days,30.0,Days,14.0,60.0,M08 central scenario,provisional scenario,False
+Senanga,8,SEN_warning_effect_pct,40.0,percent,0.0,40.0,M08 central scenario,provisional scenario,False
+Sinazongwe,8,SIN_warning_build_days,7.0,Days,3.0,14.0,M08 central scenario,provisional scenario,False
+Sinazongwe,8,SIN_warning_decay_days,30.0,Days,14.0,60.0,M08 central scenario,provisional scenario,False
+Sinazongwe,8,SIN_warning_effect_pct,40.0,percent,0.0,40.0,M08 central scenario,provisional scenario,False

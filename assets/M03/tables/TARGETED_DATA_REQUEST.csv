@@ -1,0 +1,10 @@
+parameter,needed_evidence
+baselineemergencyfundingneed,"Event-specific costed needs assessment, matched hazard period and price year"
+funding release delay months,Approval and actual receipt dates by source
+fundingmobilisationcapacity,"Requested, eligible, approved amounts and assessment duration"
+cd funding share; ngo funding share,Actual emergency releases by source
+outreach/repairs/commodities spending fractions,Emergency spending ledger by category
+funding loss rate fraction,Documented irrecoverable loss; distinguish delayed funds
+routine budget release fraction,"Matched approved allocation and cash receipts, same scope and period"
+assessment time,Request initiation and assessment completion dates
+initial stocks,"Opening emergency need, commitments and cash balance"

@@ -1,0 +1,2 @@
+district,year_reported,grant_receipts_zmw,number_of_monthly_grants,council_budget_zmw,difference_zmw,receipt_to_budget_pct_not_release_rate,source,locator,status
+Sinazongwe,2024,2939841.72,12,2882024,57817.720000000205,102.0061498446925,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\V05\LOCAL_EVIDENCE\TARGETED_REVIEW.csv,paragraph 192,different scope/year possible; do not calibrate release fraction

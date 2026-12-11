@@ -1,0 +1,824 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee"/>
+		<name>6_Population_Module</name>
+		<uuid>01b2c804-6987-4244-ba4c-679e42f07476</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.1.2" isee:build_number="3810" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="false" trusted="false" tampered="true" uses="true" analyzed="false" log_truncated="true" timestamp="1778603159" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="1" signature="xO+ehIZjYI1PUmqlq27FbGfhF71i51qFLvwlMYskYJ9n3J+8R4E9fI2pQGCTq4vVt1sth24430qMzyktbrrLAw=="/>
+		<settings>
+			<isee:setting key="problemStatement" value="Estou tendo que desenha o workload de trabalho em decorrência de eventos climáticos, como ondas e calor e enchentes. Em ondas de calor, os acs trabalham menos horas do dia devido ao calor. 
+Já em relação as enchentes, parte da equipe médica não consegue comparecer nas UBS e existe tb demanda nos shelters. Aumento a carga de trabalho desses momentos. Outro ponto importante é que a população não consegue chegar as UBS para as consuptas e acompanhamentos"/>
+			<isee:setting key="quantitative/backgroundKnowledge" value="estou modelando o impacto das mudanças climáticas na saúde e preciso modelar esses mecanismos"/>
+			<isee:setting key="quantitative/problemStatement" value="workload health facility"/>
+		</settings>
+	</ai_information>
+	<sim_specs isee:sim_duration="1.5" isee:run_prefix="Run" isee:simulation_delay="0.125" isee:restore_on_start="false" method="Euler" time_units="Months" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>0</start>
+		<stop>12</stop>
+		<dt reciprocal="true">4</dt>
+	</sim_specs>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="People">
+			<eqn/>
+			<alias>person</alias>
+			<alias>persons</alias>
+		</unit>
+		<unit name="Months">
+			<eqn/>
+			<alias>mo</alias>
+			<alias>month</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<group name="4) Population\nattributes modules" run="true" ai_state="F">
+				<entity name="Above50MortalityRate"/>
+				<entity name="AdultsAbove50"/>
+				<entity name="ChildMortalityRate"/>
+				<entity name="Children"/>
+				<entity name="DurationAdultAbove50"/>
+				<entity name="DurationChild"/>
+				<entity name="DurationInfant"/>
+				<entity name="DurationPreschool"/>
+				<entity name="DurationReprod"/>
+				<entity name="DyingAbove50"/>
+				<entity name="DyingChildren"/>
+				<entity name="DyingInfants"/>
+				<entity name="DyingNeonates"/>
+				<entity name="DyingPreschoolers"/>
+				<entity name="DyingReprodPeople"/>
+				<entity name="estimationFertilityRatePE"/>
+				<entity name="Female_reproductive_adults"/>
+				<entity name="fertilityRate2000_2024"/>
+				<entity name="FinalPreschoolerMortalyRate"/>
+				<entity name="Fraction_of_reproductive_age_adults_female"/>
+				<entity name="General_fertility_rate"/>
+				<entity name="GrowAbove50"/>
+				<entity name="GrowToChild"/>
+				<entity name="GrowToInfant"/>
+				<entity name="GrowToPreschool"/>
+				<entity name="GrowtoReproductiveAge"/>
+				<entity name="Infants"/>
+				<entity name="lMortalityRate_1y"/>
+				<entity name="NeonateMortalityRate"/>
+				<entity name="NeonateMortalityRate_PE"/>
+				<entity name="Neonates"/>
+				<entity name="NeonatesBeingBorn"/>
+				<entity name="Number_of_newly_pregnant_women"/>
+				<entity name="Preschoolers"/>
+				<entity name="ReprodAgeMortalityRate"/>
+				<entity name="ReproductiveAgeAdults"/>
+				<entity name="TFT"/>
+			</group>
+			<stock name="AdultsAbove50" ai_state="F">
+				<doc>AdultsAbove50
+Definition: Number of adults aged 50 years and above.
+How it’s calculated: AdultsAbove50(t − dt) + (GrowAbove50 − DyingAbove50) × dt
+Units: People
+Why needed: Tracks aging population dynamics affecting mortality rates and dependency ratio.</doc>
+				<eqn>8709</eqn>
+				<inflow>GrowAbove50</inflow>
+				<outflow>DyingAbove50</outflow>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<flow name="GrowAbove50" ai_state="F">
+				<doc>GrowAbove50
+Definition: Rate of transition from reproductive to above-50 age group.
+How it’s calculated: ReproductiveAgeAdults / DurationAdultAbove50
+Units: People/Month
+Why needed: Captures aging dynamics that shift population from reproductive to older groups.</doc>
+				<eqn>ReproductiveAgeAdults/DurationAdultAbove50</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="DyingAbove50" ai_state="F">
+				<doc>DyingAbove50
+Definition: Number of adults above 50 years dying each month.
+How it’s calculated: AdultsAbove50 × Above50MortalityRate.
+Units: People per month.
+Why needed: Captures mortality among older adults, influencing total population and dependency ratio.</doc>
+				<eqn>AdultsAbove50*Above50MortalityRate</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="DurationAdultAbove50" ai_state="F">
+				<doc>DurationAdultAbove50
+Definition: Average time an individual remains in the older adult age group (aged 50 years and above).
+How it’s calculated: Set as a constant value representing the typical remaining lifespan after age 50 — usually around 420 months (35 years).
+Units: Months.
+Why needed: Determines how long people stay in the 50+ age group before death, influencing the aging pattern, mortality, and overall population structure in the model.</doc>
+				<eqn>35*12</eqn>
+				<units>Months</units>
+			</aux>
+			<aux name="Above50MortalityRate" ai_state="F">
+				<doc>Above50MortalityRate
+Definition: Average monthly death rate for individuals aged 50 years and above.
+How it’s calculated: Set as a constant value based on observed or estimated annual mortality for this age group — for example, 0.0575 ÷ 12 to convert annual rate to monthly.
+Units: 1/Month.
+Why needed: Determines the proportion of adults over 50 who die each month, influencing total deaths and shaping the aging and population decline dynamics in the model.
+
+Pernambuco:
+For the population aged 50 years and over, the mortality rate was derived from the ratio between the number of survivors at age 50 and the total number of person-years lived beyond that age (T₅₀), as provided in the life table. This formulation is equivalent to the inverse of life expectancy at age 50 and represents the average annual mortality intensity for the open-ended age group.
+
+</doc>
+				<eqn>0.03716/12</eqn>
+				<units>People/Month</units>
+			</aux>
+			<stock name="ReproductiveAgeAdults" ai_state="F">
+				<doc>ReproductiveAgeAdults
+Definition: Number of adults in reproductive age (15–49 years).
+How it’s calculated: ReproductiveAgeAdults(t − dt) + (GrowtoReproductiveAge − DyingReprodPeople − GrowAbove50) × dt
+Units: People
+Why needed: Key stock determining birth potential and maternal health dynamics.
+
+
+Para Pernambuco, entre 15 e 49 anos em 2000:
+4285337
+</doc>
+				<eqn>28290</eqn>
+				<inflow>GrowtoReproductiveAge</inflow>
+				<outflow>DyingReprodPeople</outflow>
+				<outflow>GrowAbove50</outflow>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<flow name="GrowtoReproductiveAge" ai_state="F">
+				<doc>GrowtoReproductiveAge
+Definition: Rate of transition from child to reproductive-age adult.
+How it’s calculated: Children / DurationReprod
+Units: People/Month
+Why needed: Determines how quickly the next generation enters reproductive potential.</doc>
+				<eqn>Children/DurationReprod</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="DyingReprodPeople" ai_state="F">
+				<doc>DyingReprodPeople
+Definition: Number of reproductive-age adults dying each month.
+How it’s calculated: ReproductiveAgeAdults × ReprodMortalityRate.
+Units: People per month.
+Why needed: Indicates deaths among adults in reproductive age, influencing fertility and maternal health.</doc>
+				<eqn>ReproductiveAgeAdults*ReprodAgeMortalityRate</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="DurationReprod" ai_state="F">
+				<doc>DurationReprod
+Definition: Average time an individual remains in the reproductive-age group (typically from 15 to 49 years old).
+How it’s calculated: Set as a constant value representing the average reproductive lifespan — usually 420 months (35 years).
+Units: Months.
+Why needed: Determines how long individuals stay in the reproductive-age population before moving to the older age group, directly affecting fertility rates and overall population growth.</doc>
+				<eqn>10*12</eqn>
+				<units>Months</units>
+			</aux>
+			<aux name="ReprodAgeMortalityRate" ai_state="F">
+				<doc>ReprodAgeMortalityRate
+Definition: Average monthly death rate among reproductive-age adults (typically 15 to 49 years old).
+How it’s calculated: Set as a constant value derived from observed or estimated annual mortality data for this age group — for example, 0.013 ÷ 12 to convert from yearly to monthly rate.
+Units: 1/Month.
+Why needed: Determines the proportion of reproductive-age adults who die each month, affecting fertility potential, maternal health outcomes, and overall population structure in the model.
+
+Pernambuco data:
+15–19: nqx = 0,00842
+20–24: 0,01317
+25–29: 0,01390
+30–34: 0,01618
+35–39: 0,01942
+40–44: 0,02457
+45–49: 0,03251
+
+The mortality rate for individuals aged 15 to 49 years was calculated using life table survivorship data. Specifically, it was obtained as the ratio between the number of deaths occurring between ages 15 and 50 (difference between survivors at ages 15 and 50) and the total person-years lived within that interval. This approach produces an average annual mortality rate consistent with aggregated stock modeling. </doc>
+				<eqn>0.00365/12</eqn>
+				<units>People/Month</units>
+			</aux>
+			<stock name="Children" ai_state="F">
+				<doc>Children
+Definition: Number of individuals aged 5–15 years.
+How it’s calculated: Children(t − dt) + (GrowToChild − DyingChildren − GrowtoReproductiveAge) × dt
+Units: People
+Why needed: Measures school-aged population for planning long-term population growth and health needs.
+
+5-14, 2000, PE</doc>
+				<eqn>12608</eqn>
+				<inflow>GrowToChild</inflow>
+				<outflow>DyingChildren</outflow>
+				<outflow>GrowtoReproductiveAge</outflow>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<flow name="DyingChildren" ai_state="F">
+				<doc>DyingChildren
+Definition: Number of children (5–15 years) dying each month.
+How it’s calculated: Children × ChildMortalityRate.
+Units: People per month.
+Why needed: Represents mortality in school-aged children, affecting population growth and structure.</doc>
+				<eqn>Children*ChildMortalityRate</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="GrowToPreschool" ai_state="F">
+				<doc>GrowToPreschool
+Definition: Rate of transition from infant to preschool stage.
+How it’s calculated: Infants / DurationPreschool
+Units: People/Month
+Why needed: Indicates maturation and survival beyond infancy.</doc>
+				<eqn>Infants/DurationPreschool</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="DurationPreschool" ai_state="F">
+				<doc>DurationPreschool
+Definition: Average time an individual remains in the preschool age group (from 1 year to about 5 years old).
+How it’s calculated: Set as a constant value representing the typical duration of preschool age — usually 48 months (4 years).
+Units: Months.
+Why needed: Determines how quickly children move from the preschool group to the school-age (child) group, controlling the population flow and age distribution in the model.</doc>
+				<eqn>11</eqn>
+				<units>Months</units>
+			</aux>
+			<aux name="ChildMortalityRate" ai_state="F">
+				<doc>ChildMortalityRate
+Definition: Average monthly death rate among school-aged children (5 to 15 years old).
+How it’s calculated: Set as a constant value derived from observed or estimated annual mortality data — for example, 0.0024 ÷ 12 to convert from yearly to monthly rate.
+Units: 1/Month.
+Why needed: Determines the proportion of children who die each month within this age group, influencing population growth patterns and helping assess long-term survival and education-age health outcomes.
+
+| Intervalo | nqx     |
+| --------- | ------- |
+| 5–9       | 0,00217 |
+| 10–14     | 0,00225 |
+
+Indicadores implícitos PE, 2000</doc>
+				<eqn>0.00221/12</eqn>
+				<units>People/Month</units>
+			</aux>
+			<stock name="Infants" ai_state="F">
+				<doc>Infants
+Definition: Number of children aged 1 month to 1 year.
+How it’s calculated: Infants(t − dt) + (GrowToInfant − DyingInfants − GrowToPreschool) × dt
+Units: People
+Why needed: Tracks the infant population, an essential determinant of health service demand and mortality rates.
+
+
+Infants=169.875−14.156 para Pernambuco</doc>
+				<eqn>1092</eqn>
+				<inflow>GrowToInfant</inflow>
+				<outflow>DyingInfants</outflow>
+				<outflow>GrowToPreschool</outflow>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<flow name="DyingInfants" ai_state="F">
+				<doc>DyingInfants
+Definition: Number of infants (1–12 months) dying each month.
+How it’s calculated: Infants × InfantMortalityRate.
+Units: People per month.
+Why needed: Tracks infant deaths to assess survival rates and early childhood health outcomes.</doc>
+				<eqn>Infants*lMortalityRate_1y</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="GrowToInfant" ai_state="F">
+				<doc>GrowToInfant
+Definition: Rate of transition from neonate to infant stage.
+How it’s calculated: Neonates / DurationInfant
+Units: People/Month
+Why needed: Captures survival and growth of newborns in the first month of life.</doc>
+				<eqn>Neonates/DurationInfant</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="DurationInfant" ai_state="F">
+				<doc>DurationInfant
+Definition: Average time an individual remains in the infant stage (from 1 month to 1 year of age).
+How it’s calculated: Set as a constant value representing the typical duration of infancy — usually 11 months.
+Units: Months.
+Why needed: Determines how quickly infants transition to the preschool age group, controlling the flow rate from Infants to Preschoolers in the population model.</doc>
+				<eqn>1</eqn>
+				<units>Months</units>
+			</aux>
+			<stock name="Neonates" ai_state="F">
+				<doc>Neonates
+Definition: Number of newborns aged 0–1 month.
+How it’s calculated: Neonates(t − dt) + (NeonatesBeingBorn − DyingNeonates − GrowToInfant) × dt
+Units: People
+Why needed: Represents newborns’ survival, influencing population growth and neonatal mortality indicators.</doc>
+				<eqn>99</eqn>
+				<inflow>NeonatesBeingBorn</inflow>
+				<outflow>DyingNeonates</outflow>
+				<outflow>GrowToInfant</outflow>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<flow name="NeonatesBeingBorn" ai_state="F">
+				<doc>NeonatesBeingBorn
+Definition: Rate at which newborns are added to the population.
+How it’s calculated: Number_of_newly_pregnant_women
+Units: People/Month
+Why needed: Directly reflects birth rate driven by reproductive-age women and fertility rate.</doc>
+				<eqn>Number_of_newly_pregnant_women/12</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="DyingNeonates" ai_state="F">
+				<doc>DyingNeonates
+Definition: Number of neonates dying each month.
+How it’s calculated: Neonates × NeonateMortalityRate.
+Units: People per month.
+Why needed: Represents neonatal deaths and affects total infant survival and population growth.</doc>
+				<eqn>Neonates*(NeonateMortalityRate_PE/12)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="General fertility rate" ai_state="F">
+				<doc>if time &lt; 2025 then</doc>
+				<eqn>TFT/12</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="NeonateMortalityRate" ai_state="F">
+				<doc>NeonateMortalityRate
+Definition: Average monthly death rate among newborns aged 0 to 1 month.
+How it’s calculated: Set as a constant value based on neonatal mortality data or estimated proportion of neonatal deaths per month — for example, 0.015 ÷ 12 if annual rate is used.
+Units: 1/Month.
+Why needed: Determines the proportion of neonates who die within the first month of life, influencing early survival and overall population growth dynamics.</doc>
+				<eqn>0.026/12</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="Female reproductive adults" ai_state="F">
+				<doc>Female_reproductive_adults
+Definition: Number of females within reproductive age.
+How it’s calculated: ReproductiveAgeAdults × Fraction_of_reproductive_age_adults_female
+Units: People
+Why needed: Determines the potential number of women who can become pregnant.</doc>
+				<eqn>ReproductiveAgeAdults*Fraction_of_reproductive_age_adults_female</eqn>
+				<units>People</units>
+			</aux>
+			<aux name="Fraction of reproductive age adults female" ai_state="F">
+				<doc>Fraction_of_reproductive_age_adults_female
+Definition: Proportion of females among reproductive-age adults.
+How it’s calculated: Constant = 0.52
+Units: Unitless
+Why needed: Provides gender distribution essential for fertility and pregnancy estimations.</doc>
+				<eqn>0.5188</eqn>
+				<units>Unitless</units>
+			</aux>
+			<aux name="Number of newly pregnant women" ai_state="F">
+				<eqn>Female_reproductive_adults*General_fertility_rate</eqn>
+				<units>People</units>
+			</aux>
+			<stock name="Preschoolers" ai_state="F">
+				<doc>Preschoolers
+Definition: Number of children aged 1–5 years.
+How it’s calculated: Preschoolers(t − dt) + (GrowToPreschool − DyingPreschoolers − GrowToChild) × dt
+Units: People
+Why needed: Captures the size of early childhood population requiring preventive and growth monitoring services.
+
+
+de 1 a 4 anos, Pernambuco</doc>
+				<eqn>3754</eqn>
+				<inflow>GrowToPreschool</inflow>
+				<outflow>DyingPreschoolers</outflow>
+				<outflow>GrowToChild</outflow>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<flow name="DyingPreschoolers" ai_state="F">
+				<doc>DyingPreschoolers
+Definition: Number of preschool-aged children (1–5 years) dying each month.
+How it’s calculated: Preschoolers × PreschoolMortalityRate.
+Units: People per month.
+Why needed: Reflects mortality among young children before entering school age.</doc>
+				<eqn>Preschoolers*FinalPreschoolerMortalyRate</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="GrowToChild" ai_state="F">
+				<doc>GrowToChild
+Definition: Rate of transition from preschool to child stage.
+How it’s calculated: Preschoolers / DurationChild
+Units: People/Month
+Why needed: Represents population flow into schooling age and associated needs.</doc>
+				<eqn>Preschoolers/DurationChild</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="DurationChild" ai_state="F">
+				<doc>DurationChild
+Definition: Average time an individual remains in the child age group (from about 5 to 15 years old).
+How it’s calculated: Set as a constant value representing the typical length of childhood — usually 120 months (10 years).
+Units: Months.
+Why needed: Controls how quickly individuals transition from the child stage to the reproductive-age adult group, influencing the timing of fertility and workforce entry in the population model.</doc>
+				<eqn>4*12</eqn>
+				<units>Months</units>
+			</aux>
+			<aux name="fertilityRate2000 2024" ai_state="F">
+				<doc>Fertility Rate - Recife 
+
+Data
+TabNet - Datasus
+
+Nascim p/resid.mãe por Município e Ano do nascimento
+ População Residente - Estudo de Estimativas Populacionais por Município, Idade e Sexo 2000-2025 - Brasil
+
+
+</doc>
+				<eqn>TIME</eqn>
+				<gf>
+					<xscale min="2000" max="2024"/>
+					<yscale min="0" max="100"/>
+					<ypts>2.5,2.3,2.2,2.2,2.1,2.1,2,1.9,1.9,1.9,1.8,1.9,1.8,1.8,1.8,1.9,1.7,1.8,1.8,1.8,1.7,1.7,1.6,1.6,1.5</ypts>
+				</gf>
+			</aux>
+			<aux name="estimationFertilityRatePE" ai_state="F">
+				<doc>Source:
+
+Estimation of Fertility Rate Pernambuco
+Projeções das Populações, Revisão 2024						
+Brasil, Grandes Regiões e Unidades da Federação							
+Indicadores Implícitos - 2000/2070							
+</doc>
+				<eqn>TIME</eqn>
+				<gf>
+					<yscale min="0" max="100"/>
+					<xpts>2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070</xpts>
+					<ypts>1.5,1.5,1.5,1.5,1.5,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5</ypts>
+				</gf>
+			</aux>
+			<aux name="lMortalityRate 1y" ai_state="F">
+				<eqn>0.04196</eqn>
+			</aux>
+			<aux name="FinalPreschoolerMortalyRate" ai_state="F">
+				<doc>Tábuas de Mortalidade por sexo e idade quinquenal - 2000/2070
+Indicador
+nqx
+</doc>
+				<eqn>0.00637/12</eqn>
+			</aux>
+			<aux name="TFT" ai_state="F">
+				<doc>Source:
+
+Estimation of Fertility Rate Pernambuco
+Projeções das Populações, Revisão 2024						
+Brasil, Grandes Regiões e Unidades da Federação							
+Indicadores Implícitos - 2000/2070							</doc>
+				<eqn>TIME</eqn>
+				<gf>
+					<yscale min="0" max="100"/>
+					<xpts>2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070</xpts>
+					<ypts>2.5,2.3,2.2,2.2,2.1,2.1,2,1.9,1.9,1.9,1.8,1.9,1.8,1.8,1.8,1.9,1.7,1.8,1.8,1.8,1.7,1.7,1.6,1.6,1.5,1.5,1.5,1.5,1.5,1.5,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.4,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5,1.5</ypts>
+				</gf>
+			</aux>
+			<aux name="NeonateMortalityRate PE" ai_state="F">
+				<eqn>TIME</eqn>
+				<gf isee:roll_forward="true">
+					<yscale min="0" max="100"/>
+					<xpts>2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035,2036,2037,2038,2039,2040,2041,2042,2043,2044,2045,2046,2047,2048,2049,2050,2051,2052,2053,2054,2055,2056,2057,2058,2059,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070</xpts>
+					<ypts>0.04348,0.03971,0.03419,0.03375,0.02694,0.02579,0.02193,0.02066,0.01879,0.01813,0.01595,0.01468,0.01506,0.0146,0.01403,0.01354,0.01282,0.01295,0.01255,0.01208,0.01141,0.01292,0.01304,0.01307,0.01283,0.0126,0.01238,0.01215,0.01194,0.01172,0.01152,0.01131,0.01111,0.01091,0.01072,0.01053,0.01035,0.01017,0.00999,0.00982,0.00965,0.00948,0.00932,0.00916,0.009,0.00885,0.0087,0.00855,0.00841,0.00827,0.00813,0.008,0.00787,0.00774,0.00761,0.00749,0.00736,0.00725,0.00713,0.00702,0.0069,0.00679,0.00669,0.00658,0.00648,0.00638,0.00628,0.00619,0.00609,0.006,0.00591</ypts>
+				</gf>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" isee:lock_all="true" page_width="768" page_height="576" isee:page_cols="3" isee:page_rows="2" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<group locked="true" color="#550000" font_color="#550000" x="117.986" y="120.714" width="1513.2" height="639.537" name="4) Population\nattributes modules">
+					<item uid="1"/>
+					<item uid="2"/>
+				</group>
+				<stock label_side="right" label_angle="45" x="1331.2" y="497.05" name="AdultsAbove50"/>
+				<flow x="1279.52" y="443.77" name="GrowAbove50">
+					<pts>
+						<pt x="1227.84" y="443.77"/>
+						<pt x="1331.2" y="443.77"/>
+						<pt x="1331.2" y="479.55"/>
+					</pts>
+				</flow>
+				<flow x="1382.09" y="600.48" name="DyingAbove50">
+					<pts>
+						<pt x="1333.29" y="514.55"/>
+						<pt x="1333.29" y="600.48"/>
+						<pt x="1454.89" y="600.48"/>
+					</pts>
+				</flow>
+				<aux label_side="right" x="1382.09" y="400.97" name="DurationAdultAbove50"/>
+				<connector uid="3" angle="336.198">
+					<from>AdultsAbove50</from>
+					<to>DyingAbove50</to>
+				</connector>
+				<aux label_side="left" label_angle="135" x="1439.87" y="669.37" name="Above50MortalityRate"/>
+				<connector uid="4" angle="89.8203">
+					<from>Above50MortalityRate</from>
+					<to>DyingAbove50</to>
+				</connector>
+				<stock x="1205.34" y="443.77" name="ReproductiveAgeAdults"/>
+				<flow x="1097.51" y="441.85" name="GrowtoReproductiveAge">
+					<pts>
+						<pt x="1024.17" y="441.85"/>
+						<pt x="1182.84" y="441.85"/>
+					</pts>
+				</flow>
+				<flow label_side="left" label_angle="225" x="1199.34" y="500.355" name="DyingReprodPeople">
+					<pts>
+						<pt x="1199.34" y="461.27"/>
+						<pt x="1199.34" y="560.44"/>
+					</pts>
+				</flow>
+				<aux label_side="top" x="1041.57" y="358.77" width="17" height="17" name="DurationReprod"/>
+				<connector uid="5" angle="338.095">
+					<from>DurationReprod</from>
+					<to>GrowtoReproductiveAge</to>
+				</connector>
+				<connector uid="6" angle="40">
+					<from>ReproductiveAgeAdults</from>
+					<to>GrowAbove50</to>
+				</connector>
+				<connector uid="7" angle="153.715">
+					<from>DurationAdultAbove50</from>
+					<to>GrowAbove50</to>
+				</connector>
+				<connector uid="8" angle="303.946">
+					<from>ReproductiveAgeAdults</from>
+					<to>DyingReprodPeople</to>
+				</connector>
+				<aux x="1271.67" y="569.97" name="ReprodAgeMortalityRate"/>
+				<connector uid="9" angle="89.4253">
+					<from>ReprodAgeMortalityRate</from>
+					<to>DyingReprodPeople</to>
+				</connector>
+				<stock x="1001.67" y="441.06" name="Children"/>
+				<flow label_side="left" x="1004.67" y="498.205" name="DyingChildren">
+					<pts>
+						<pt x="1004.67" y="458.56"/>
+						<pt x="1004.67" y="558.85"/>
+					</pts>
+				</flow>
+				<flow x="758.008" y="438.77" name="GrowToPreschool">
+					<pts>
+						<pt x="718.173" y="438.77"/>
+						<pt x="809.843" y="438.77"/>
+					</pts>
+				</flow>
+				<aux label_side="top" x="711.473" y="349.77" name="DurationPreschool"/>
+				<connector uid="10" angle="349.046">
+					<from>DurationPreschool</from>
+					<to>GrowToPreschool</to>
+				</connector>
+				<connector uid="11" angle="39.5277">
+					<from>Children</from>
+					<to>GrowtoReproductiveAge</to>
+				</connector>
+				<connector uid="12" angle="313.005">
+					<from>Children</from>
+					<to>DyingChildren</to>
+				</connector>
+				<aux x="1062.27" y="587.97" name="ChildMortalityRate"/>
+				<connector uid="13" angle="72.949">
+					<from>ChildMortalityRate</from>
+					<to>DyingChildren</to>
+				</connector>
+				<stock x="695.673" y="438.77" name="Infants"/>
+				<flow label_side="right" label_angle="315" x="697.286" y="511.075" name="DyingInfants">
+					<pts>
+						<pt x="697.286" y="456.27"/>
+						<pt x="697.286" y="586.88"/>
+					</pts>
+				</flow>
+				<flow x="600.508" y="438.34" name="GrowToInfant">
+					<pts>
+						<pt x="539.843" y="438.34"/>
+						<pt x="673.173" y="438.34"/>
+					</pts>
+				</flow>
+				<aux label_side="top" x="573.673" y="349.77" name="DurationInfant"/>
+				<connector uid="14" angle="317.919">
+					<from>DurationInfant</from>
+					<to>GrowToInfant</to>
+				</connector>
+				<connector uid="15" angle="311.278">
+					<from>Infants</from>
+					<to>DyingInfants</to>
+				</connector>
+				<connector uid="16" angle="40">
+					<from>Infants</from>
+					<to>GrowToPreschool</to>
+				</connector>
+				<stock x="517.343" y="436.02" name="Neonates"/>
+				<flow x="453.758" y="436.02" name="NeonatesBeingBorn">
+					<pts>
+						<pt x="412.672" y="436.02"/>
+						<pt x="494.843" y="436.02"/>
+					</pts>
+				</flow>
+				<flow label_side="left" x="517.343" y="496.815" name="DyingNeonates">
+					<pts>
+						<pt x="517.343" y="453.52"/>
+						<pt x="517.343" y="561.11"/>
+					</pts>
+				</flow>
+				<aux x="276.273" y="307.57" name="General fertility rate"/>
+				<connector uid="17" angle="38.4021">
+					<from>Neonates</from>
+					<to>GrowToInfant</to>
+				</connector>
+				<connector uid="18" angle="310">
+					<from>Neonates</from>
+					<to>DyingNeonates</to>
+				</connector>
+				<aux x="208.6" y="644.77" name="NeonateMortalityRate"/>
+				<aux label_side="left" x="453.758" y="218.57" name="Female reproductive adults"/>
+				<connector uid="19" angle="128.341">
+					<from>ReproductiveAgeAdults</from>
+					<to>Female_reproductive_adults</to>
+				</connector>
+				<aux label_side="right" label_angle="45" x="453.758" y="162.2" name="Fraction of reproductive age adults female"/>
+				<connector uid="20" angle="270">
+					<from>Fraction_of_reproductive_age_adults_female</from>
+					<to>Female_reproductive_adults</to>
+				</connector>
+				<aux label_side="left" label_angle="225" x="453.758" y="341.77" name="Number of newly pregnant women"/>
+				<stock x="832.343" y="438.77" name="Preschoolers"/>
+				<flow label_side="left" label_angle="135" x="832.013" y="509.71" name="DyingPreschoolers">
+					<pts>
+						<pt x="832.013" y="456.27"/>
+						<pt x="832.013" y="584.15"/>
+					</pts>
+				</flow>
+				<flow x="911.008" y="441.06" name="GrowToChild">
+					<pts>
+						<pt x="854.843" y="441.06"/>
+						<pt x="979.173" y="441.06"/>
+					</pts>
+				</flow>
+				<connector uid="21" angle="38.3325">
+					<from>Preschoolers</from>
+					<to>GrowToChild</to>
+				</connector>
+				<aux label_side="top" x="917.273" y="352.97" name="DurationChild"/>
+				<connector uid="22" angle="303.044">
+					<from>DurationChild</from>
+					<to>GrowToChild</to>
+				</connector>
+				<connector uid="23" angle="309.733">
+					<from>Preschoolers</from>
+					<to>DyingPreschoolers</to>
+				</connector>
+				<connector uid="24" angle="270">
+					<from>Number_of_newly_pregnant_women</from>
+					<to>NeonatesBeingBorn</to>
+				</connector>
+				<connector uid="25" angle="16.1371">
+					<from>General_fertility_rate</from>
+					<to>Number_of_newly_pregnant_women</to>
+				</connector>
+				<connector uid="26" angle="270">
+					<from>Female_reproductive_adults</from>
+					<to>Number_of_newly_pregnant_women</to>
+				</connector>
+				<aux color="fuchsia" font_color="fuchsia" label_side="top" x="208.6" y="587.97" name="fertilityRate2000 2024"/>
+				<aux color="fuchsia" font_color="fuchsia" label_side="right" x="208.6" y="516.21" name="estimationFertilityRatePE"/>
+				<aux label_side="top" x="611.873" y="511.07" name="lMortalityRate 1y"/>
+				<connector uid="27" angle="359.997">
+					<from>lMortalityRate_1y</from>
+					<to>DyingInfants</to>
+				</connector>
+				<aux label_side="bottom" x="776.008" y="591.77" name="FinalPreschoolerMortalyRate"/>
+				<connector uid="28" angle="79.5268">
+					<from>FinalPreschoolerMortalyRate</from>
+					<to>DyingPreschoolers</to>
+				</connector>
+				<aux label_side="top" x="276.273" y="236.57" name="TFT"/>
+				<connector uid="29" angle="270">
+					<from>TFT</from>
+					<to>General_fertility_rate</to>
+				</connector>
+				<aux x="467.673" y="573.77" name="NeonateMortalityRate PE"/>
+				<connector uid="30" angle="70.8876">
+					<from>NeonateMortalityRate_PE</from>
+					<to>DyingNeonates</to>
+				</connector>
+				<text_box uid="1" x="1266.4" y="159.4" width="260" height="58">Senanga Data</text_box>
+				<stacked_container uid="31" x="1728" y="204" width="534" height="411" minimized="true">
+					<graph width="534" height="411" isee:locked="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="estimationFertilityRatePE"/>
+						</plot>
+						<plot color="red" pen_style="dot_dashed" isee:keep_zero_visible="true" pen_width="1" index="1" show_y_axis="true">
+							<entity name="fertilityRate2000_2024"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<alias font_style="italic" uid="2" x="901.622" y="153.2" width="18" height="18">
+					<of>Fraction_of_reproductive_age_adults_female</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+

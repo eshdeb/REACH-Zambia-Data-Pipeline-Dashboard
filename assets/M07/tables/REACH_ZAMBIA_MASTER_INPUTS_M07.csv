@@ -1,0 +1,27 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,7,SEN_home_delivery_pct,17.579536647910704,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Senanga,7,SEN_facility_delivery_pct,80.19784787527574,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Senanga,7,SEN_other_delivery_pct,2.2226154768135724,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Senanga,7,SEN_reference_anc1,3888.0,Visits,,,HMIS 2023 annual reported anc1,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_anc4,2366.0,Visits,,,HMIS 2023 annual reported anc4,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_pnc48h,2383.0,Visits,,,HMIS 2023 annual reported pnc48h,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_bcg,3173.0,Visits,,,HMIS 2023 annual reported bcg,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_penta1,2881.0,Visits,,,HMIS 2023 annual reported penta1,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_penta3,3015.0,Visits,,,HMIS 2023 annual reported penta3,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_measles1,3564.0,Visits,,,HMIS 2023 annual reported measles1,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_opd_total,220756.0,Visits,,,HMIS 2023 annual reported opd_total,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_idelv,2567.0,Visits,,,HMIS 2023 annual reported idelv,"reported activity reference, not eligible need or max capacity",False
+Senanga,7,SEN_reference_measles2,2482.0,Visits,,,M04 tracer annual vaccine activity minus other listed dose counts (2023),derived reported activity residual; excludes Penta2,False
+Sinazongwe,7,SIN_home_delivery_pct,8.515992097892687,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Sinazongwe,7,SIN_facility_delivery_pct,90.32984997639431,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Sinazongwe,7,SIN_other_delivery_pct,1.1541579257130197,percent,,,M07 V02 interpolated 2023 DHS provincial delivery-place distribution,provincial proxy,False
+Sinazongwe,7,SIN_reference_anc1,6557.0,Visits,,,HMIS 2023 annual reported anc1,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_anc4,3729.0,Visits,,,HMIS 2023 annual reported anc4,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_pnc48h,5287.0,Visits,,,HMIS 2023 annual reported pnc48h,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_bcg,5299.0,Visits,,,HMIS 2023 annual reported bcg,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_penta1,5877.0,Visits,,,HMIS 2023 annual reported penta1,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_penta3,5281.0,Visits,,,HMIS 2023 annual reported penta3,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_measles1,4725.0,Visits,,,HMIS 2023 annual reported measles1,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_opd_total,196223.0,Visits,,,HMIS 2023 annual reported opd_total,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_idelv,5233.0,Visits,,,HMIS 2023 annual reported idelv,"reported activity reference, not eligible need or max capacity",False
+Sinazongwe,7,SIN_reference_measles2,3720.0,Visits,,,M04 tracer annual vaccine activity minus other listed dose counts (2023),derived reported activity residual; excludes Penta2,False

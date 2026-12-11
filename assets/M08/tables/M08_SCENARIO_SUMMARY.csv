@@ -1,0 +1,13 @@
+district,scenario,warning_days,event_days,mean_event_preparedness_pct,mean_onset_preparedness_pct,mean_event_gap_reduction_pct,status
+Senanga,no_warning,0,498,0.0,0.0,0.0,counterfactual scenario; not empirical effect
+Senanga,reactive_native,394,498,9.00595923820579,6.762577600350232,3.6023836952823163,counterfactual scenario; not empirical effect
+Senanga,event_reactive,498,498,28.645854260464965,18.12884275719898,11.458341704185987,counterfactual scenario; not empirical effect
+Senanga,perfect_lead_3d,1204,498,61.8491176395945,58.11028316284814,24.739647055837803,counterfactual scenario; not empirical effect
+Senanga,perfect_lead_7d,2025,498,81.64590942471236,80.73705995007113,32.65836376988494,counterfactual scenario; not empirical effect
+Senanga,perfect_lead_10d,2572,498,89.08427336747866,88.81793167858007,35.63370934699146,counterfactual scenario; not empirical effect
+Sinazongwe,no_warning,0,381,0.0,0.0,0.0,counterfactual scenario; not empirical effect
+Sinazongwe,reactive_native,354,381,8.469547026198729,7.692843433487015,3.3878188104794917,counterfactual scenario; not empirical effect
+Sinazongwe,event_reactive,381,381,27.955502740491315,15.617043342792844,11.182201096196525,counterfactual scenario; not empirical effect
+Sinazongwe,perfect_lead_3d,899,381,60.49281600021024,55.27262059192738,24.197126400084098,counterfactual scenario; not empirical effect
+Sinazongwe,perfect_lead_7d,1494,381,80.48480956291677,78.63293693672016,32.193923825166706,counterfactual scenario; not empirical effect
+Sinazongwe,perfect_lead_10d,1912,381,88.26768177350918,87.40344339821404,35.30707270940367,counterfactual scenario; not empirical effect

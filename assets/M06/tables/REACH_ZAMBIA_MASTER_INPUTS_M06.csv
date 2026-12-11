@@ -1,0 +1,41 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,6,SEN_reference_Neonates,296.75,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_Infants,3264.25,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_Preschoolers,14988.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_Children,35272.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_ReproductiveAgeAdults,53854.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_reference_AdultsAbove50,11024.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Senanga,6,SEN_annual_births_reference,4635.4627,People,,,M06 2023 ASFR-derived annual birth benchmark,derived proxy,False
+Senanga,6,SEN_female_reproductive_pct,53.27552270954804,percent,,,M06 2023 district age-sex projection,derived proxy,False
+Senanga,6,SEN_fertility_per_woman_day,0.0004423409850446,1/Days,,,M06 2023 provincial ASFR-based monthly GFR / 30.4375,provincial proxy,False
+Senanga,6,SEN_mortality_Neonates_pct_day,0.0721886053224404,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; NeonateMortalityRate_PE,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Neonates_days,30.4375,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_Infants_pct_day,0.0041783497646291,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; lMortalityRate_1y,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Infants_days,334.8125,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_Preschoolers_pct_day,0.0010149252313218,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; FinalPreschoolerMortalyRate,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Preschoolers_days,1461.0,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_Children_pct_day,0.0002597218419458,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ChildMortalityRate,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_Children_days,3652.5,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_ReproductiveAgeAdults_pct_day,0.0008181771148606,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ReprodAgeMortalityRate,"national/derived proxy, not observed district rate",False
+Senanga,6,SEN_residence_ReproductiveAgeAdults_days,12783.75,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Senanga,6,SEN_mortality_AdultsAbove50_pct_day,0.011292415897074,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; Above50MortalityRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_reference_Neonates,479.8333333333333,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_Infants,5278.166666666667,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_Preschoolers,23188.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_Children,46574.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_ReproductiveAgeAdults,79618.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_reference_AdultsAbove50,14049.0,People,,,M06 2023 district age-group estimates,demographic reference; not daily observation,False
+Sinazongwe,6,SIN_annual_births_reference,6640.805800000001,People,,,M06 2023 ASFR-derived annual birth benchmark,derived proxy,False
+Sinazongwe,6,SIN_female_reproductive_pct,50.85282222612977,percent,,,M06 2023 district age-sex projection,derived proxy,False
+Sinazongwe,6,SIN_fertility_per_woman_day,0.0004490598544438,1/Days,,,M06 2023 provincial ASFR-based monthly GFR / 30.4375,provincial proxy,False
+Sinazongwe,6,SIN_mortality_Neonates_pct_day,0.0721886053224404,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; NeonateMortalityRate_PE,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Neonates_days,30.4375,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_Infants_pct_day,0.0041783497646291,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; lMortalityRate_1y,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Infants_days,334.8125,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_Preschoolers_pct_day,0.0010149252313218,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; FinalPreschoolerMortalyRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Preschoolers_days,1461.0,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_Children_pct_day,0.0002597218419458,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ChildMortalityRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_Children_days,3652.5,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_ReproductiveAgeAdults_pct_day,0.0008181771148606,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; ReprodAgeMortalityRate,"national/derived proxy, not observed district rate",False
+Sinazongwe,6,SIN_residence_ReproductiveAgeAdults_days,12783.75,Days,,,M06 residence duration in months converted to days,structural approximation,False
+Sinazongwe,6,SIN_mortality_AdultsAbove50_pct_day,0.011292415897074,percent/Days,,,M06 V06.3 monthly mortality intensity converted to percent/day; Above50MortalityRate,"national/derived proxy, not observed district rate",False

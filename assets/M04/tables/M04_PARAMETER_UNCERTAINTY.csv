@@ -1,0 +1,7 @@
+parameter,lower,central,upper,unit,status,limitation
+lead_days,15.0,30.4375,60.875,days,"analyst-selected range, not CI",lead time unobserved
+coverage_days,30.0,60.875,90.0,days,"analyst-selected range, not CI",coverage policy unverified
+procurement_pct,50.0,100.0,100.0,%,"analyst-selected range, not CI",procurement capacity unobserved
+demand_scale,0.75,1.0,1.25,dimensionless multiplier,"analyst-selected range, not CI",scales demand and inventory together; cancels for relative outcomes
+buffer_multiplier,1.0,1.0,1.5,dimensionless multiplier,"analyst-selected range, not CI",policy scenario
+cold_loss_multiplier,0.0,1.0,2.0,dimensionless multiplier,"analyst-selected range, not CI",unvalidated cold-chain loss multiplier

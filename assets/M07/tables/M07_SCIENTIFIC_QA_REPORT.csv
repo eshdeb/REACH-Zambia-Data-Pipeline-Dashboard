@@ -1,0 +1,16 @@
+check,status,detail
+unique top-level variables,PASS,190
+original simulation time units consistent with daily flow equations,REVIEW,Months; review all day/month conversions
+parameter names matched,PASS,57/57
+HMIS unique district/date/indicator,PASS,2160
+nonnegative reported counts,PASS,
+DHS proportion bounds (floating-point tolerance),PASS,1492
+survey fractions reconcile,PASS,24
+four survey sites / 402 respondents,PASS,
+population keys unique,PASS,480
+upstream dates aligned,PASS,31410
+facility clinical observations available,REVIEW,No facility monthly counts or cohort records in embedded archives; templates preserved
+workforce readiness,REVIEW,M05 no calibrated dynamic capacity
+compound hazard variation,REVIEW,All zero if REVIEW
+model executable/empirically calibrated,REVIEW,Original 2 pathways not assigned; daily/monthly inconsistency; no STELLA replay claimed
+8 figures x 3 formats,PASS,

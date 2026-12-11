@@ -1,0 +1,6 @@
+﻿source,reference_or_file,use_in_module,scope_and_limitation
+Senanga Integrated Development Plan,https://www.senangacouncil.gov.zm/wp-content/uploads/2024/10/Draft-IDP-UPDATED-AT-COMMENT-STATGE-.pdf#page=33,"DHO staffing evidence, Figure 7",Reported categories and deficit discrepancy require review.
+Sinazongwe DHO staffing reports,M05_DISTRICT_STAFFING_REFERENCE.csv,Reported staffing and hires,Exact dates and categories not fully reconciled.
+Zambia Health Facility Registry,https://zhfr.moh.gov.zm/facilities/developers,Facility identifiers and registry evidence,Headcount date may be unclear; not effective FTE.
+REACH facility register and HMIS,M05_CORE_SURVEY_FACILITIES.csv; M05_DISTRICT_MONTHLY_OPD.csv,Four survey sites; district monthly OPD,Survey location and service activity are not staff productivity.
+Workload indicators / WISN,https://pubmed.ncbi.nlm.nih.gov/28461362/,Demand-based staff allocation context,No district response coefficient.

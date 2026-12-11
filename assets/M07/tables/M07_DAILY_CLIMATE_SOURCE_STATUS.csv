@@ -1,0 +1,3 @@
+district,status,source,sha256
+Senanga,daily CSV available; Time 1 mapped to 1981-01-01 (assumption),embedded original Senanga daily CSV,6c57ea06dd72b2d7e09c6385c016d66ad16ec3d420aacd059ca42fad4266576e
+Sinazongwe,daily M01 intensities missing; catalogue-only flags used in comparative analysis,missing; catalogue-only exposure,

@@ -1,0 +1,4 @@
+year,income_zmw,expenditure_zmw,reported_total_income,reported_total_expenditure,income_difference,expenditure_difference,reconciled,district,source,use
+2022,9308143.08,9685403.209999999,9308143.08,9685403.21,0.0,-1.862645149230957e-09,True,Sinazongwe,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\V05\M03\DHO_RECONCILIATION.csv,Accounting reconciliation only; not emergency disbursements
+2023,10759224.42,9488033.24,10759224.23,9488633.24,0.18999999947845936,-600.0,False,Sinazongwe,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\V05\M03\DHO_RECONCILIATION.csv,Accounting reconciliation only; not emergency disbursements
+2024,5192659.47,5615201.89,4649451.63,5492757.16,543207.8399999999,122444.72999999952,False,Sinazongwe,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\V05\M03\DHO_RECONCILIATION.csv,Accounting reconciliation only; not emergency disbursements

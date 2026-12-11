@@ -1,0 +1,896 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee"/>
+		<name>Module 05</name>
+		<uuid>93089780-39e7-4445-b7cb-f29a039fd2e7</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.1.2" isee:build_number="3810" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="false" trusted="false" tampered="true" uses="true" analyzed="false" log_truncated="true" timestamp="1796131787" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="1" signature="/DAovt2yi1bFx3XF5lcrBxf32o91csDDEQ35UEJow6CQDrYYvfdDmYn1RcMEpQjvQ0KH0yLhHORSxvg/ONmNBw=="/>
+		<settings>
+			<isee:setting key="problemStatement" value="Estou tendo que desenha o workload de trabalho em decorrência de eventos climáticos, como ondas e calor e enchentes. Em ondas de calor, os acs trabalham menos horas do dia devido ao calor. 
+Já em relação as enchentes, parte da equipe médica não consegue comparecer nas UBS e existe tb demanda nos shelters. Aumento a carga de trabalho desses momentos. Outro ponto importante é que a população não consegue chegar as UBS para as consuptas e acompanhamentos"/>
+			<isee:setting key="quantitative/backgroundKnowledge" value="estou modelando o impacto das mudanças climáticas na saúde e preciso modelar esses mecanismos"/>
+			<isee:setting key="quantitative/problemStatement" value="workload health facility"/>
+		</settings>
+	</ai_information>
+	<sim_specs isee:sim_duration="1.5" isee:run_prefix="Run" isee:simulation_delay="0.125" isee:restore_on_start="false" method="Euler" time_units="Months" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>0</start>
+		<stop>12</stop>
+		<dt reciprocal="true">4</dt>
+	</sim_specs>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+			<isee:tag_style tag="Tag 1"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+		<unit name="Months">
+			<eqn/>
+			<alias>mo</alias>
+			<alias>month</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<aux name="heatwavestressindex" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing heatwavestressindex.
+
+2) Equation used:
+MIN(1, MAX(0, heat_stress_output/referenceheatstress))
+
+3) How calculated:
+The model calculates this variable using: MIN(1, MAX(0, heat_stress_output/referenceheatstress)). The calculation uses heat stress output, referenceheatstress.
+
+4) Why this equation is used:
+MIN and MAX are used to keep the result within a feasible range, commonly a proportion from 0 to 1 or a non-negative value.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the bounded scale is appropriate for this variable and that values outside the bound should be clipped.
+
+6) Variables used:
+heat stress output, referenceheatstress
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyheatwavestressindex Cross-module use by: emergencyfundingneed (3) Mobilisation of \nFunding Zambia), heatwave (5) Staff Availability\nand Workloads module), climatewaterstress (2) Infrastructure Module), coldchainclimatestress (2) Infrastructure Module), climatehazardpressure (2) Infrastructure Module), heatwarningtrigger (08) Intervention module), climatewarningindex (08) Intervention module), heatwavewarningsignal (08) Intervention module)
+
+</doc>
+				<eqn>MIN(1, MAX(0, heat_stress_output/referenceheatstress))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="dayspermonth" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing dayspermonth.
+
+2) Equation used: 30.4375
+
+3) How calculated:
+This is a fixed value in the current model. It is set to 30.4375.
+
+4) Why this equation is used:
+The fixed value provides the current model setting or placeholder parameter needed for the model to run.
+
+5) Unit and assumption:
+Unit: Days/Month.
+Assumption: Assumes the current fixed value is acceptable for Version 1 until it is replaced or confirmed with final data or team judgement.
+
+6) Variables used:
+None detected from the current equation.
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyfloodingstressindex, monthindex, monthlyheatwavestressindex, monthlycompoundhazardstressindex Cross-module use by: roaddamagerate (2) Infrastructure Module), facilitydamagerate (2) Infrastructure Module), waterdamagerate (2) Infrastructure Module), coldchaindamagerate (2) Infrastructure Module), communicationsdamagerate (2) Infrastructure Module), roadrepairrate (2) Infrastructure Module), facilityrepairrate (2) Infrastructure Module), waterrepairrate (2) Infrastructure Module), coldchainrepairrate (2) Infrastructure Module), communicationsrepairrate (2) Infrastructure Module), governmentfundingrelease (3) Mobilisation of \nFunding Zambia), cdfundingrelease (3) Mobilisation of \nFunding Zambia), ngofundingrelease (3) Mobilisation of \nFunding Zambia), spendingonfacilityoperations (3) Mobilisation of \nFunding Zambia), spendingonoutreachsupport (3) Mobilisation of \nFunding Zambia), spendingonrepairs (3) Mobilisation of \nFunding Zambia), spendingoncommodities (3) Mobilisation of \nFunding Zambia), fundinglossordelay (3) Mobilisation of \nFunding Zambia), commodityorderingrate (4) Municipal and Facility\nHealth Commodities), drugdeliveryrate (4) Municipal and Facility\nHealth Commodities) ...
+
+</doc>
+				<eqn>30.4375</eqn>
+				<units>Days/Month</units>
+			</aux>
+			<aux name="clinicopeninghours" ai_state="G">
+				<doc>Operational hours based on utility and safety readiness.</doc>
+				<eqn>MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="fundingadequacyindex" ai_state="F">
+				<eqn>IF emergencyfundingneed &gt; 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<stock name="availablehealthworkers" ai_state="F">
+				<doc>staff currently available to provide services.</doc>
+				<eqn>20</eqn>
+				<inflow>staffrecruitmentrate</inflow>
+				<inflow>staffreturnrate</inflow>
+				<outflow>staffabsenteerate</outflow>
+				<outflow>staffattritionrate</outflow>
+				<non_negative/>
+				<units>HealthWorkers</units>
+			</stock>
+			<stock name="accumulatedworkstress" ai_state="F">
+				<doc>delayed workload/stress pressure that reduces productivity and motivation.</doc>
+				<eqn>0</eqn>
+				<inflow>workstressaccumulationrate</inflow>
+				<outflow>workstressrecoveryrate</outflow>
+				<non_negative/>
+				<units>dmnl</units>
+			</stock>
+			<flow name="staffrecruitmentrate" ai_state="F">
+				<eqn>MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))</eqn>
+				<non_negative/>
+				<units>HealthWorkers/Months</units>
+			</flow>
+			<flow name="staffreturnrate" ai_state="F">
+				<eqn>MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))</eqn>
+				<non_negative/>
+				<units>HealthWorkers/Months</units>
+			</flow>
+			<flow name="staffabsenteerate" ai_state="F">
+				<eqn>MAX(0, availablehealthworkers*(0.01 + 0.05*heatwave + 0.04*dehydration + 0.04*accumulatedworkstress)/(staffprocesscycle*dayspermonth))</eqn>
+				<non_negative/>
+				<units>HealthWorkers/Months</units>
+			</flow>
+			<flow name="staffattritionrate" ai_state="F">
+				<eqn>MAX(0, availablehealthworkers*(0.002 + 0.005*accumulatedworkstress)/(staffprocesscycle*dayspermonth))</eqn>
+				<non_negative/>
+				<units>HealthWorkers/Months</units>
+			</flow>
+			<flow name="workstressaccumulationrate" ai_state="F">
+				<eqn>MAX(0, (0.4*workloadpressure + 0.3*heatwave + 0.3*riskofdehydration)*(1-accumulatedworkstress)/(workstressrecoverytime*dayspermonth))</eqn>
+				<non_negative/>
+				<units>Per Month</units>
+			</flow>
+			<flow name="workstressrecoveryrate" ai_state="F">
+				<eqn>MAX(0, accumulatedworkstress/(workstressrecoverytime*dayspermonth))</eqn>
+				<non_negative/>
+				<units>Per Month</units>
+			</flow>
+			<aux name="numberofhealthcareworkersatdistrictlevel" ai_state="F">
+				<eqn>20</eqn>
+				<units>HealthWorkers</units>
+			</aux>
+			<aux name="healthfacilityattendancesallcause" ai_state="F">
+				<eqn>MAX(0,
+backgroundattendance
++ mchservicedemandfrompopulation
++ climateextraattendances
++ monthlycomplicationreturnvisits)</eqn>
+				<units>Visits/Months</units>
+			</aux>
+			<aux name="heatwave" ai_state="F">
+				<eqn>MIN(1, MAX(0, heatwavestressindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="dehydration" ai_state="F">
+				<eqn>riskofdehydration</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="riskofdehydration" ai_state="F">
+				<eqn>heatwave</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="fundingstaffsupport" ai_state="F">
+				<eqn>MIN(1, MAX(0, fundingadequacyindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="healthworkerworkload" ai_state="H">
+				<doc>Meaning:
+This variable represents the average workload experienced by each active health worker, defined as the ratio of patient visits to the effective staff capacity in a given period.
+
+How it is calculated:
+It is calculated by dividing the total all-cause health facility attendances (healthfacilityattendancesallcause) by the product of available health workers (availablehealthworkers) and health worker productivity (healthworkerproductivity). If the product of available staff and productivity is zero, it defaults to a nominal high value (999) to indicate extreme pressure.
+
+Why this equation is used:
+This equation is a demand-to-capacity ratio that represents workload pressure. It allows the model to capture how supply-side disruptions (such as staff absenteeism or reduced productivity during heatwaves) and demand-side surges interact to generate stress on the remaining active health workforce.
+
+Unit:
+Patient visits per health worker per month.
+
+Reference/evidence basis:
+No external source is recorded in the current model file; this should be confirmed by the SDM team or linked to the final data source.
+
+SDM team review:
+The SDM team should confirm if the default value of 999 under zero-capacity conditions appropriately triggers the intended behavioral responses in downstream stress modules without causing numerical instability.</doc>
+				<eqn>IF availablehealthworkers*healthworkerproductivity &gt; 0 THEN healthfacilityattendancesallcause/(availablehealthworkers*healthworkerproductivity) ELSE 999</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="workloadpressure" ai_state="F">
+				<eqn>MIN(1, healthworkerworkload/monthlyvisitsperworker)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="healthworkerproductivity" ai_state="F">
+				<eqn>MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effectiveconsultationcapacity" ai_state="F">
+				<eqn>availablehealthworkers*healthworkerproductivity*clinicopeninghours*monthlyvisitsperworker</eqn>
+				<units>Visits/Months</units>
+			</aux>
+			<aux name="waitingtimesatfacility" ai_state="F">
+				<eqn>MIN(1, IF effectiveconsultationcapacity &gt; 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="absenteeismpressure" ai_state="F">
+				<eqn>MIN(1, staffabsenteerate/MAX(1, availablehealthworkers))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="patientperceivedhealthworkermotivation" ai_state="F">
+				<eqn>MAX(0, MIN(1, staffmotivationindex*healthworkerproductivity*(1-0.5*accumulatedworkstress)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="staffmotivationindex" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="workstressrecoverytime" ai_state="F">
+				<eqn>3</eqn>
+				<units>Months</units>
+			</aux>
+			<group name="5) Staff Availability\nand Workloads module" run="false" ai_state="F">
+				<entity name="absenteeismpressure"/>
+				<entity name="accumulatedworkstress"/>
+				<entity name="availablehealthworkers"/>
+				<entity name="backgroundattendance"/>
+				<entity name="baselineallcauseattendance"/>
+				<entity name="baselinenonmchattendance"/>
+				<entity name="climateextraattendances"/>
+				<entity name="clinicopeninghours"/>
+				<entity name="dayspermonth"/>
+				<entity name="dehydration"/>
+				<entity name="effectiveconsultationcapacity"/>
+				<entity name="fundingadequacyindex"/>
+				<entity name="fundingstaffsupport"/>
+				<entity name="healthfacilityattendancesallcause"/>
+				<entity name="healthworkerproductivity"/>
+				<entity name="healthworkerworkload"/>
+				<entity name="heatwave"/>
+				<entity name="heatwavestressindex"/>
+				<entity name="initialscheduledmchattendance"/>
+				<entity name="mchservicedemandfrompopulation"/>
+				<entity name="monthlycomplicationreturnvisits"/>
+				<entity name="monthlyvisitsperworker"/>
+				<entity name="numberofhealthcareworkersatdistrictlevel"/>
+				<entity name="patientperceivedhealthworkermotivation"/>
+				<entity name="riskofdehydration"/>
+				<entity name="staffabsenteerate"/>
+				<entity name="staffadjustmenttime"/>
+				<entity name="staffattritionrate"/>
+				<entity name="staffmotivationindex"/>
+				<entity name="staffprocesscycle"/>
+				<entity name="staffrecruitmentrate"/>
+				<entity name="staffreturnrate"/>
+				<entity name="waitingtimesatfacility"/>
+				<entity name="workloadpressure"/>
+				<entity name="workstressaccumulationrate"/>
+				<entity name="workstressrecoveryrate"/>
+				<entity name="workstressrecoverytime"/>
+			</group>
+			<aux name="staffadjustmenttime" ai_state="F">
+				<eqn>6</eqn>
+				<units>Months</units>
+			</aux>
+			<aux name="staffprocesscycle" ai_state="F">
+				<eqn>1</eqn>
+				<units>Months</units>
+			</aux>
+			<aux name="monthlyvisitsperworker" ai_state="F">
+				<eqn>60</eqn>
+				<units>Visits/HealthWorkers/Months</units>
+			</aux>
+			<aux name="baselineallcauseattendance" ai_state="F">
+				<eqn>800</eqn>
+			</aux>
+			<aux name="backgroundattendance" ai_state="F">
+				<eqn>baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))</eqn>
+			</aux>
+			<aux name="climateextraattendances" ai_state="F">
+				<eqn>TotalPopulation * climatevisitperpersonmonth * climatehealthpressure</eqn>
+			</aux>
+			<aux name="initialscheduledmchattendance" ai_state="F">
+				<eqn>100</eqn>
+			</aux>
+			<aux name="baselinenonmchattendance" ai_state="F">
+				<eqn>MAX(0, baselineallcauseattendance - initialscheduledmchattendance)</eqn>
+			</aux>
+			<aux name="mchservicedemandfrompopulation" ai_state="F">
+				<eqn>MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)</eqn>
+				<units>Visits/Months</units>
+			</aux>
+			<aux name="monthlycomplicationreturnvisits" ai_state="F">
+				<eqn>0</eqn>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="2" isee:page_rows="2" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<stock x="592.141" y="358.77" width="48.6364" height="35" name="availablehealthworkers"/>
+				<stock x="614.777" y="561.77" name="accumulatedworkstress"/>
+				<flow label_side="bottom" x="526.709" y="376.27" name="staffrecruitmentrate">
+					<pts>
+						<pt x="461.277" y="376.27"/>
+						<pt x="592.141" y="376.27"/>
+					</pts>
+				</flow>
+				<flow x="622.277" y="442.77" name="staffreturnrate">
+					<pts>
+						<pt x="622.277" y="491.77"/>
+						<pt x="622.277" y="393.77"/>
+					</pts>
+				</flow>
+				<flow x="698.028" y="376.27" name="staffabsenteerate">
+					<pts>
+						<pt x="640.777" y="376.27"/>
+						<pt x="779.278" y="376.27"/>
+					</pts>
+				</flow>
+				<flow x="619.499" y="312.6" name="staffattritionrate">
+					<pts>
+						<pt x="619.499" y="358.77"/>
+						<pt x="619.499" y="245.43"/>
+					</pts>
+				</flow>
+				<flow x="530.027" y="561.77" name="workstressaccumulationrate">
+					<pts>
+						<pt x="467.777" y="561.77"/>
+						<pt x="592.277" y="561.77"/>
+					</pts>
+				</flow>
+				<flow x="691.278" y="558.77" name="workstressrecoveryrate">
+					<pts>
+						<pt x="637.277" y="558.77"/>
+						<pt x="769.278" y="558.77"/>
+					</pts>
+				</flow>
+				<aux label_side="left" label_angle="135" x="495.287" y="320.22" name="numberofhealthcareworkersatdistrictlevel"/>
+				<aux x="849.46" y="302.22" name="healthfacilityattendancesallcause"/>
+				<aux x="709.277" y="280.27" name="heatwave"/>
+				<aux x="771.233" y="326.95" name="dehydration"/>
+				<aux x="464.459" y="606.27" name="riskofdehydration"/>
+				<aux color="#00AAFF" background="#00AAFF" font_color="#00AAFF" x="428.584" y="400.04" name="fundingstaffsupport"/>
+				<aux x="812.004" y="248.4" name="healthworkerworkload"/>
+				<aux x="533.823" y="632.09" name="workloadpressure"/>
+				<aux x="530.027" y="476.9" name="healthworkerproductivity"/>
+				<aux x="849.46" y="665.76" name="effectiveconsultationcapacity"/>
+				<aux x="928.004" y="354.04" name="waitingtimesatfacility"/>
+				<aux x="709.277" y="436.99" name="absenteeismpressure"/>
+				<aux x="887.004" y="454.99" name="patientperceivedhealthworkermotivation"/>
+				<aux x="533.823" y="424.77" name="staffmotivationindex"/>
+				<aux x="646.277" y="624.27" name="workstressrecoverytime"/>
+				<connector uid="1" angle="342.893">
+					<from>numberofhealthcareworkersatdistrictlevel</from>
+					<to>staffrecruitmentrate</to>
+				</connector>
+				<connector uid="2" angle="65.7655">
+					<from>fundingstaffsupport</from>
+					<to>staffrecruitmentrate</to>
+				</connector>
+				<connector uid="3" angle="23.8716">
+					<from>availablehealthworkers</from>
+					<to>staffabsenteerate</to>
+				</connector>
+				<connector uid="4" angle="30.059">
+					<from>accumulatedworkstress</from>
+					<to>workstressrecoveryrate</to>
+				</connector>
+				<connector uid="5" angle="309.81">
+					<from>heatwave</from>
+					<to>staffabsenteerate</to>
+				</connector>
+				<connector uid="6" angle="247.315">
+					<from>dehydration</from>
+					<to>staffabsenteerate</to>
+				</connector>
+				<connector uid="7" angle="82.1003">
+					<from>
+						<alias uid="8"/>
+					</from>
+					<to>staffabsenteerate</to>
+				</connector>
+				<connector uid="9" angle="4.5135">
+					<from>
+						<alias uid="10"/>
+					</from>
+					<to>staffattritionrate</to>
+				</connector>
+				<connector uid="11" angle="190.42">
+					<from>
+						<alias uid="12"/>
+					</from>
+					<to>staffattritionrate</to>
+				</connector>
+				<connector uid="13" angle="149.615">
+					<from>healthfacilityattendancesallcause</from>
+					<to>healthworkerworkload</to>
+				</connector>
+				<connector uid="14" angle="8.37873">
+					<from>
+						<alias uid="15"/>
+					</from>
+					<to>workstressaccumulationrate</to>
+				</connector>
+				<connector uid="16" angle="355.316">
+					<from>riskofdehydration</from>
+					<to>workstressaccumulationrate</to>
+				</connector>
+				<connector uid="17" angle="7.60713">
+					<from>workstressrecoverytime</from>
+					<to>workstressrecoveryrate</to>
+				</connector>
+				<connector uid="18" angle="41.9483">
+					<from>workloadpressure</from>
+					<to>workstressaccumulationrate</to>
+				</connector>
+				<connector uid="19" angle="87.7925">
+					<from>accumulatedworkstress</from>
+					<to>healthworkerproductivity</to>
+				</connector>
+				<connector uid="20" angle="359.419">
+					<from>
+						<alias uid="21"/>
+					</from>
+					<to>healthworkerproductivity</to>
+				</connector>
+				<connector uid="22" angle="286.004">
+					<from>staffmotivationindex</from>
+					<to>healthworkerproductivity</to>
+				</connector>
+				<connector uid="23" angle="312.721">
+					<from>
+						<alias uid="24"/>
+					</from>
+					<to>effectiveconsultationcapacity</to>
+				</connector>
+				<connector uid="25" angle="32.691">
+					<from>
+						<alias uid="26"/>
+					</from>
+					<to>effectiveconsultationcapacity</to>
+				</connector>
+				<connector uid="27" angle="355.917">
+					<from>healthfacilityattendancesallcause</from>
+					<to>waitingtimesatfacility</to>
+				</connector>
+				<connector uid="28" angle="291.121">
+					<from>
+						<alias uid="29"/>
+					</from>
+					<to>waitingtimesatfacility</to>
+				</connector>
+				<connector uid="30" angle="166.614">
+					<from>
+						<alias uid="31"/>
+					</from>
+					<to>patientperceivedhealthworkermotivation</to>
+				</connector>
+				<connector uid="32" angle="22.5241">
+					<from>
+						<alias uid="33"/>
+					</from>
+					<to>patientperceivedhealthworkermotivation</to>
+				</connector>
+				<connector uid="34" angle="102.776">
+					<from>
+						<alias uid="35"/>
+					</from>
+					<to>patientperceivedhealthworkermotivation</to>
+				</connector>
+				<connector uid="36" angle="237.925">
+					<from>staffabsenteerate</from>
+					<to>absenteeismpressure</to>
+				</connector>
+				<connector uid="37" angle="314.592">
+					<from>availablehealthworkers</from>
+					<to>absenteeismpressure</to>
+				</connector>
+				<group locked="true" x="244.361" y="154.59" width="900.389" height="580.352" name="5) Staff Availability\nand Workloads module">
+					<item uid="10"/>
+					<item uid="12"/>
+					<item uid="15"/>
+					<item uid="21"/>
+					<item uid="24"/>
+					<item uid="26"/>
+					<item uid="29"/>
+					<item uid="31"/>
+					<item uid="33"/>
+					<item uid="35"/>
+					<item uid="38"/>
+					<item uid="39"/>
+					<item uid="40"/>
+					<item uid="41"/>
+					<item uid="42"/>
+					<item uid="43"/>
+					<item uid="44"/>
+					<item uid="45"/>
+					<item uid="46"/>
+					<item uid="47"/>
+					<item uid="48"/>
+					<item uid="49"/>
+					<item uid="50"/>
+					<item uid="51"/>
+					<item uid="52"/>
+					<item uid="53"/>
+					<item uid="8"/>
+				</group>
+				<connector uid="54" angle="148.618">
+					<from>availablehealthworkers</from>
+					<to>staffrecruitmentrate</to>
+				</connector>
+				<connector uid="55" angle="157.765">
+					<from>
+						<alias uid="42"/>
+					</from>
+					<to>healthworkerworkload</to>
+				</connector>
+				<connector uid="56" angle="293.46">
+					<from>
+						<alias uid="41"/>
+					</from>
+					<to>healthworkerworkload</to>
+				</connector>
+				<connector uid="57" angle="197.138">
+					<from>
+						<alias uid="15"/>
+					</from>
+					<to>riskofdehydration</to>
+				</connector>
+				<connector uid="58" angle="283.017">
+					<from>
+						<alias uid="50"/>
+					</from>
+					<to>dehydration</to>
+				</connector>
+				<connector uid="59" angle="77.719">
+					<from>
+						<alias uid="15"/>
+					</from>
+					<to>healthworkerproductivity</to>
+				</connector>
+				<aux x="746.857" y="468.9" name="staffadjustmenttime"/>
+				<aux x="1031.32" y="606.27" name="staffprocesscycle"/>
+				<aux x="997.45" y="543.9" name="monthlyvisitsperworker"/>
+				<connector uid="60" angle="351.293">
+					<from>
+						<alias uid="51"/>
+					</from>
+					<to>staffrecruitmentrate</to>
+				</connector>
+				<connector uid="61" angle="172.777">
+					<from>
+						<alias uid="45"/>
+					</from>
+					<to>staffreturnrate</to>
+				</connector>
+				<connector uid="62" angle="300">
+					<from>availablehealthworkers</from>
+					<to>staffreturnrate</to>
+				</connector>
+				<connector uid="63" color="#00AAFF" font_color="#00AAFF" angle="2.87769">
+					<from>fundingstaffsupport</from>
+					<to>staffreturnrate</to>
+				</connector>
+				<connector uid="64" angle="193.151">
+					<from>staffadjustmenttime</from>
+					<to>staffreturnrate</to>
+				</connector>
+				<connector uid="65" angle="289.043">
+					<from>
+						<alias uid="44"/>
+					</from>
+					<to>staffabsenteerate</to>
+				</connector>
+				<connector uid="66" angle="312.887">
+					<from>
+						<alias uid="43"/>
+					</from>
+					<to>staffattritionrate</to>
+				</connector>
+				<connector uid="67" angle="177.981">
+					<from>
+						<alias uid="52"/>
+					</from>
+					<to>workloadpressure</to>
+				</connector>
+				<connector uid="68" angle="2.19859">
+					<from>
+						<alias uid="48"/>
+					</from>
+					<to>workloadpressure</to>
+				</connector>
+				<connector uid="69" angle="205">
+					<from>accumulatedworkstress</from>
+					<to>workstressaccumulationrate</to>
+				</connector>
+				<connector uid="70" angle="176.736">
+					<from>workstressrecoverytime</from>
+					<to>workstressaccumulationrate</to>
+				</connector>
+				<connector uid="71" angle="244.469">
+					<from>monthlyvisitsperworker</from>
+					<to>effectiveconsultationcapacity</to>
+				</connector>
+				<connector uid="72" angle="321.906">
+					<from>
+						<alias uid="46"/>
+					</from>
+					<to>waitingtimesatfacility</to>
+				</connector>
+				<connector uid="73" angle="205.512">
+					<from>clinicopeninghours</from>
+					<to>effectiveconsultationcapacity</to>
+				</connector>
+				<connector uid="74" angle="56.0702">
+					<from>heatwavestressindex</from>
+					<to>heatwave</to>
+				</connector>
+				<connector uid="75" angle="14.6323">
+					<from>fundingadequacyindex</from>
+					<to>fundingstaffsupport</to>
+				</connector>
+				<connector uid="76" angle="5.58731">
+					<from>dayspermonth</from>
+					<to>staffrecruitmentrate</to>
+				</connector>
+				<connector uid="77" angle="8.67581">
+					<from>dayspermonth</from>
+					<to>staffreturnrate</to>
+				</connector>
+				<connector uid="78" angle="152.078">
+					<from>
+						<alias uid="53"/>
+					</from>
+					<to>staffabsenteerate</to>
+				</connector>
+				<connector uid="79" angle="350.309">
+					<from>
+						<alias uid="40"/>
+					</from>
+					<to>staffattritionrate</to>
+				</connector>
+				<connector uid="80" angle="351.457">
+					<from>
+						<alias uid="47"/>
+					</from>
+					<to>workstressaccumulationrate</to>
+				</connector>
+				<connector uid="81" angle="208.69">
+					<from>
+						<alias uid="39"/>
+					</from>
+					<to>workstressrecoveryrate</to>
+				</connector>
+				<stacked_container uid="49" x="1092.37" y="491.63" width="1371.6" height="749.96" minimized="true">
+					<graph axis_title_font_size="18pt" axis_label_font_size="18pt" width="1371.6" height="749.96" comparative="true" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true"/>
+					</graph>
+				</stacked_container>
+				<text_box font_weight="bold" font_color="#00AAFF" font_size="18pt" appearance="transparent" uid="38" x="290.059" y="172.67" width="285.05" height="43.95">03) Funding → 05) Staff</text_box>
+				<aux x="1012.75" y="311.88" name="initialscheduledmchattendance"/>
+				<aux x="1073.32" y="206" name="baselinenonmchattendance"/>
+				<connector uid="82" angle="66.8112">
+					<from>baselineallcauseattendance</from>
+					<to>baselinenonmchattendance</to>
+				</connector>
+				<connector uid="83" angle="85.2273">
+					<from>initialscheduledmchattendance</from>
+					<to>baselinenonmchattendance</to>
+				</connector>
+				<connector uid="84" angle="271.591">
+					<from>climateextraattendances</from>
+					<to>healthfacilityattendancesallcause</to>
+				</connector>
+				<connector uid="85" angle="248.962">
+					<from>backgroundattendance</from>
+					<to>healthfacilityattendancesallcause</to>
+				</connector>
+				<connector uid="86" angle="23.6294">
+					<from>mchservicedemandfrompopulation</from>
+					<to>healthfacilityattendancesallcause</to>
+				</connector>
+				<connector uid="87" angle="161.075">
+					<from>monthlycomplicationreturnvisits</from>
+					<to>healthfacilityattendancesallcause</to>
+				</connector>
+				<aux x="1034.32" y="661.52" name="clinicopeninghours"/>
+				<aux x="539.423" y="287.92" name="heatwavestressindex"/>
+				<aux x="318.382" y="388.07" name="fundingadequacyindex"/>
+				<aux label_side="bottom" x="295.112" y="346.95" name="dayspermonth"/>
+				<aux x="1105.37" y="299.83" name="baselineallcauseattendance"/>
+				<aux color="blue" background="white" x="956" y="200" name="backgroundattendance">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux color="blue" background="white" x="855" y="188" name="climateextraattendances">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux color="blue" background="white" x="916" y="306" name="monthlycomplicationreturnvisits">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux color="blue" background="white" x="800" y="314" name="mchservicedemandfrompopulation">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<alias font_style="italic" label_side="top" uid="8" x="739.823" y="424.63" width="26.8182" height="17.2727">
+					<of>accumulatedworkstress</of>
+				</alias>
+				<alias font_style="italic" uid="10" x="357.632" y="253.4" width="35" height="28.6364">
+					<of>availablehealthworkers</of>
+				</alias>
+				<alias font_style="italic" uid="12" x="689.504" y="243.03" width="29.5455" height="20.7071">
+					<of>accumulatedworkstress</of>
+				</alias>
+				<alias font_style="italic" uid="15" x="448.641" y="506.45" width="18" height="18">
+					<of>heatwave</of>
+				</alias>
+				<alias font_style="italic" uid="21" x="434.095" y="441.9" width="18" height="18">
+					<of>dehydration</of>
+				</alias>
+				<alias font_style="italic" uid="24" x="803.596" y="546.95" width="34.0909" height="23.6364">
+					<of>availablehealthworkers</of>
+				</alias>
+				<alias font_style="italic" uid="26" x="733.857" y="637.98" width="18" height="18">
+					<of>healthworkerproductivity</of>
+				</alias>
+				<alias font_style="italic" uid="29" x="935.733" y="251.13" width="18" height="18">
+					<of>effectiveconsultationcapacity</of>
+				</alias>
+				<alias font_style="italic" uid="46" x="811.642" y="376.37" width="18" height="18">
+					<of>workloadpressure</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="31" x="941.596" y="420.54" width="31.3636" height="25.4545">
+					<of>accumulatedworkstress</of>
+				</alias>
+				<alias font_style="italic" uid="33" x="803.004" y="427.99" width="18" height="18">
+					<of>staffmotivationindex</of>
+				</alias>
+				<alias font_style="italic" uid="35" x="935.733" y="490.27" width="18" height="18">
+					<of>healthworkerproductivity</of>
+				</alias>
+				<alias font_style="italic" uid="42" x="881.278" y="248.99" width="37.7273" height="22.2727">
+					<of>availablehealthworkers</of>
+				</alias>
+				<alias font_style="italic" uid="41" x="721.823" y="154.67" width="18" height="18">
+					<of>healthworkerproductivity</of>
+				</alias>
+				<alias font_style="italic" uid="50" x="762.233" y="275.22" width="18" height="18">
+					<of>riskofdehydration</of>
+				</alias>
+				<alias font_style="italic" uid="51" x="419.584" y="321.6" width="18" height="18">
+					<of>staffadjustmenttime</of>
+				</alias>
+				<alias font_style="italic" uid="45" x="712.084" y="493.63" width="18" height="18">
+					<of>numberofhealthcareworkersatdistrictlevel</of>
+				</alias>
+				<alias font_style="italic" uid="43" x="566.757" y="205.22" width="18" height="18">
+					<of>staffprocesscycle</of>
+				</alias>
+				<alias font_style="italic" uid="44" x="682.277" y="303.6" width="18" height="18">
+					<of>staffprocesscycle</of>
+				</alias>
+				<alias font_style="italic" uid="52" x="600.209" y="665.51" width="18" height="18">
+					<of>healthworkerworkload</of>
+				</alias>
+				<alias font_style="italic" uid="48" x="427.516" y="656.76" width="18" height="18">
+					<of>monthlyvisitsperworker</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="53" x="1046.32" y="420.9" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="40" x="452.095" y="216.62" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="47" x="351.112" y="459.9" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="39" x="774.321" y="586.98" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+

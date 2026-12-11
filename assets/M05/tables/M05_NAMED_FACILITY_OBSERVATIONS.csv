@@ -1,0 +1,12 @@
+district,facility,mfl_code,cadre,reported_headcount,observation_date,source_id,approved_for_import
+Senanga,Senanga General Hospital,1332,all health workers,190,unknown (record verified 2022-06-22),ZHFR,False
+Sinazongwe,Maamba General Hospital,,all staff,141,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,medical officers,4,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,surgically trained clinical officers,2,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,anaesthesia clinical officers,2,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,registered nurses,13,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,other nursing staff,50,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,laboratory and X-ray,7,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,other paramedical,4,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,administrative,21,2015,MAAMBA,False
+Sinazongwe,Maamba General Hospital,,support,38,2015,MAAMBA,False

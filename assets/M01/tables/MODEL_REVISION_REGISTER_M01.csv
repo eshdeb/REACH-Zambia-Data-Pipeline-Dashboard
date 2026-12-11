@@ -1,0 +1,98 @@
+module,original_variable,original_type,candidate_suffix,decision,limitation
+1,heatwave on,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,flood on,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported tmax c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heatwaveintensity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heattrigger tx95,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,increasestreak,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,resetstreak,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heatwavestreak tx95 days,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heatwaveduration,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heatseverity tx95,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heatwaveseverity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heatwaveaccumulation,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heatwaverecovery,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported p mm day,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,floodintensity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodseverity combined,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,floodseverity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodtrigger any,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,floodonset,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,floodrecoveryrate,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,floodrecovery,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported compoundheatflood,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported compoundseverity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,compoundstressmultiplier,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,adjustedheatstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,adjustedfloodstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heat stress output,aux,heat_stress_output,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+1,flood stress output,aux,flood_stress_output,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+1,compound stress output,aux,compound_stress_output,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported p 3day mm,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported laggedrain 7d,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported antecedentwetnessindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heatwaveevent tx95 3day,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodseverity p95,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodseverity p3,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,HeatwaveStreak,stock,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,HeatwaveStress,stock,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,FloodStress,stock,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,isheatwaveactive,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,floodduration,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,compoundactive,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display tmean c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display tmin c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display tmax c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display p mm day,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display p 3day mm,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display p 5day mm,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display heatseverity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display floodseverity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,display compoundseverity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,floodingstressindex,aux,flood_pressure,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+1,compoundhazardstressindex,aux,compound_pressure,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+1,heatwavestressindex,aux,heat_pressure,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+1,referencefloodstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,referenceheatstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,monthlyfloodingstressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,dayspermonth,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,monthindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,monthlyheatwavestressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,monthlycompoundhazardstressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,event stress rate,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,ref baseline name,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,compound on,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodtrigger p95,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported hotday 32c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heatwave cma extreme,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heatwaveevent\ntx95 5day,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,ref rain p95 obsbaseline,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodtrigger severe,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported tmean c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodtrigger p5 95,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heattrigger tx90,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported warmnight 20c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported p 5day mm,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodtrigger p99,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heatwave cma strong,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported hi c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported dtr c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heatwaverecoveryrate,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported heattrigger tx99,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported laggedrain 14d,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported rh percent,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,heat recovery modifier,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported td c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported hotday 38c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported tmin c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,flood recovery modifier,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,ref tmax p95 obsbaseline,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported floodtrigger p3 95,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported p 14day mm,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported p 7day mm,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported hotday 35c,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,imported flooddurationproxy days,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,selected district,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,selected baseline,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,selected climatemodel,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+1,selected scenario,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name

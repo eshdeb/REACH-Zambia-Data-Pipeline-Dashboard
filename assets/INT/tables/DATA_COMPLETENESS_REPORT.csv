@@ -1,0 +1,10 @@
+module,missing_information,minimum_fields,owner,why_needed,status
+02,Asset failure and repair records,"Asset ID, date, hazard depth, damage/functionality, repair start/end, grid outage, water/cold-chain operation","DHO, council, RDA, utility",Calibrate damage/recovery; GIS footprint alone cannot identify these,OPEN: requires source review or new local data
+03,Funding and cost ledger,"District, event, requested/approved/released dates and ZMW, spending category, repair unit costs","DHO finance, DMMU, CDF",Identify funding delays and cost parameters,OPEN: requires source review or new local data
+04,Commodity logistics,"Facility/warehouse, SKU, month, stock on hand, ordered, received, issued, expired, unit price, lead time, temperature excursions",ZAMMSA / eLMIS / DHO,Actual inventory and replenishment; HMIS is a proxy,OPEN: requires source review or new local data
+05,Staffing and workforce time,"Facility, cadre, roster, FTE, hours, attendance/absence, duration, postings, exits, non-MCH workload",DHO HR / facility survey,Calibrate staff availability and productivity,OPEN: requires source review or new local data
+06,Demographic inputs,"District age/sex counts, births, deaths, migration, historical boundary, official single-age projection tables, WorldPop rasters",ZamStats / DHS / WorldPop,No inferred migration or missing historical observations,OPEN: requires source review or new local data
+07,Linked care cohorts,"De-identified cohort or aggregate transitions by age/gestation, eligible denominators, ANC3, home deliveries, PNC, vaccine dates",DHO / HMIS / DHS / survey,Estimate transition rates and initial stocks; totals alone insufficient,OPEN: requires source review or new local data
+ALL,Shared parameter inventory and facility survey,"REACH facility survey (5 facilities), parameter inventory V4, parameters.csv, actual codebook and consistent indicator definitions",REACH team,Review coefficients; reconcile scope and survey eligibility,OPEN: requires source review or new local data
+01,Original future forcing and climate provenance,,,,VERIFY ARCHIVE; do not recreate
+08,Actual module specification and parameter requirements,,,,NOT ASSESSED

@@ -1,0 +1,61 @@
+module,original_variable,original_type,candidate_suffix,decision,limitation
+3,flood stress output,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,heat stress output,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,compound stress output,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,referencefloodstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,referenceheatstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,referencecompoundstress,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,floodingstressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,heatwavestressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,compoundhazardstressindex,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,climateeventpressure,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,localneedsidentified,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,dmmuneedsassessmenttriggered,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,disasterdeclaration,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,mohrequestforassistance,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,dayspermonth,aux,days_per_month,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,funding release delay months,aux,funding_release_delay_months,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,fundingreleasedelay,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,assessment time,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,emergency assessment period,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,one month,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,baselineemergencyfundingneed,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,fundingmobilisationcapacity,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,cd funding share,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,ngo funding share,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,government funding share,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,resultsbasedfinancingsupport,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,transportoroutreachsupport,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,outreach spending fraction,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,repairs spending fraction,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,commodities spending fraction,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,funding loss rate fraction,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,facility operations spending fraction,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,funding spending time,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,routine annual health budget,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,routine budget reference days,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,routine budget release fraction,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,routine funding demand,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,routine funding release,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,routine funding adequacy,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,routine spending,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,outstanding emergency need,stock,outstanding_emergency_need,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,approved funding pipeline,stock,approved_funding_pipeline,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,availablemobilisedfunding,stock,availablemobilisedfunding,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,new emergency need,flow,new_emergency_need,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,emergencyfundingneed,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,funding gap,aux,funding_gap,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,approved funding requests,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,governmentfundingrelease,flow,government_release,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,cdfundingrelease,flow,cd_release,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,ngofundingrelease,flow,ngo_release,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,gross emergency withdrawal,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,spendingonfacilityoperations,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,spendingonoutreachsupport,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,spendingonrepairs,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,spendingoncommodities,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,fundinglossordelay,flow,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,fulfilled emergency need,flow,fulfilled_emergency_need,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,required emergency repair spending,aux,,not transferred to reduced 2023 candidate; source retained,See module-level decisions; do not infer equivalent stock/flow from name
+3,fundingadequacyindex,aux,funding_adequacy,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name
+3,recovery funding adequacy,aux,funding_adequacy,reformulated / concept mapping; not exact numerical equivalence,See module-level decisions; do not infer equivalent stock/flow from name

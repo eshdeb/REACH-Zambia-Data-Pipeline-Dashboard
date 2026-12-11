@@ -1,0 +1,69 @@
+district,level,group,variable,value,unit,period,source_id,status,limitation,approved_for_import
+Senanga,facility category,Health posts,reported_headcount,36.0,workers,2024,SEN-IDP,reported,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Health posts,establishment,110.0,posts,2024,SEN-IDP,reported,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Health posts,filled_pct,32.72727272727273,%,2024,SEN-IDP,derived,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Rural health centres,reported_headcount,57.0,workers,2024,SEN-IDP,reported,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Rural health centres,establishment,91.0,posts,2024,SEN-IDP,reported,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Rural health centres,filled_pct,62.637362637362635,%,2024,SEN-IDP,derived,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Urban health centres,reported_headcount,39.0,workers,2024,SEN-IDP,reported,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Urban health centres,establishment,72.0,posts,2024,SEN-IDP,reported,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,facility category,Urban health centres,filled_pct,54.166666666666664,%,2024,SEN-IDP,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,CHAs,reported_headcount,34.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,CHAs,establishment,32.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,CHAs,filled_pct,106.25,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Clinical officers,reported_headcount,60.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Clinical officers,establishment,53.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Clinical officers,filled_pct,113.20754716981132,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Environmental staff,reported_headcount,43.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Environmental staff,establishment,33.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Environmental staff,filled_pct,130.3030303030303,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Medical doctors,reported_headcount,14.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Medical doctors,establishment,10.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Medical doctors,filled_pct,140.0,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Medical licentiates,reported_headcount,4.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Medical licentiates,establishment,1.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Medical licentiates,filled_pct,400.0,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Non-medical professional staff,reported_headcount,86.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Non-medical professional staff,establishment,56.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Non-medical professional staff,filled_pct,153.57142857142858,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Nursing staff,reported_headcount,218.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Nursing staff,establishment,193.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Nursing staff,filled_pct,112.95336787564767,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Other,reported_headcount,62.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Other,establishment,126.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Other,filled_pct,49.20634920634921,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Paramedical staff,reported_headcount,63.0,workers,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Paramedical staff,establishment,82.0,posts,unverified,SIN-DHO,reported,Not attendance or clinical FTE; scope not harmonised,False
+Sinazongwe,district cadre,Paramedical staff,filled_pct,76.82926829268293,%,unverified,SIN-DHO,derived,Not attendance or clinical FTE; scope not harmonised,False
+Senanga,named facility,Senanga General Hospital | all health workers,reported_headcount,190.0,workers,unknown (record verified 2022-06-22),ZHFR,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | all staff,reported_headcount,141.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | medical officers,reported_headcount,4.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | surgically trained clinical officers,reported_headcount,2.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | anaesthesia clinical officers,reported_headcount,2.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | registered nurses,reported_headcount,13.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | other nursing staff,reported_headcount,50.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | laboratory and X-ray,reported_headcount,7.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | other paramedical,reported_headcount,4.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | administrative,reported_headcount,21.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,named facility,Maamba General Hospital | support,reported_headcount,38.0,workers,2015,MAAMBA,reported,Total overlaps cadre rows; do not sum totals and subgroups or mix years,False
+Sinazongwe,district,all reported new staff,staffrecruitmentrate_annual_count,74.0,workers/year,2022,SIN-HIRES,reported approximate gross hires,"Not net change, not facility-specific or future recruitment rate",False
+Sinazongwe,district,all reported new staff,staffrecruitmentrate_annual_count,20.0,workers/year,2023,SIN-HIRES,reported approximate gross hires,"Not net change, not facility-specific or future recruitment rate",False
+Sinazongwe,district,all reported new staff,staffrecruitmentrate_annual_count,24.0,workers/year,2024,SIN-HIRES,reported approximate gross hires,"Not net change, not facility-specific or future recruitment rate",False
+Senanga,district sample,survey sample,fte_loss_per_month,0.86,FTE,2018 survey,PETS,reported,Sample not full district; zero not evidence of no absence; cannot convert to percent without denominator,False
+Sinazongwe,district sample,survey sample,fte_loss_per_month,0.0,FTE,2018 survey,PETS,reported,Sample not full district; zero not evidence of no absence; cannot convert to percent without denominator,False
+Senanga,district/facility,core model input,availablehealthworkers,,clinical FTE,not established,,unresolved,Need comparable facility/cadre roster and scheduled time,False
+Senanga,district/facility,core model input,numberofhealthcareworkersatdistrictlevel,,workers,not established,,unresolved,Need matched district roster excluding double counts,False
+Senanga,district/facility,core model input,monthlyvisitsperworker,,visits/FTE/month,not established,,unresolved,Need matched service workload and clinical FTE,False
+Senanga,district/facility,core model input,staffabsenteerate,,%,not established,,unresolved,Need absence person-days and scheduled person-days,False
+Senanga,district/facility,core model input,staffattritionrate,,workers/day,not established,,unresolved,Need confirmed exits,False
+Senanga,district/facility,core model input,heat_productivity_loss,,%,not established,,unresolved,Need matched heat and staff productivity,False
+Senanga,district/facility,core model input,staffadjustmenttime,,days,not established,,unresolved,Need approval/posting dates if vacancy-driven,False
+Senanga,district/facility,core model input,baselineallcauseattendance,,visits/month,not established,,unresolved,Need non-MCH/all-cause attendance by scope and dates,False
+Sinazongwe,district/facility,core model input,availablehealthworkers,,clinical FTE,not established,,unresolved,Need comparable facility/cadre roster and scheduled time,False
+Sinazongwe,district/facility,core model input,numberofhealthcareworkersatdistrictlevel,,workers,not established,,unresolved,Need matched district roster excluding double counts,False
+Sinazongwe,district/facility,core model input,monthlyvisitsperworker,,visits/FTE/month,not established,,unresolved,Need matched service workload and clinical FTE,False
+Sinazongwe,district/facility,core model input,staffabsenteerate,,%,not established,,unresolved,Need absence person-days and scheduled person-days,False
+Sinazongwe,district/facility,core model input,staffattritionrate,,workers/day,not established,,unresolved,Need confirmed exits,False
+Sinazongwe,district/facility,core model input,heat_productivity_loss,,%,not established,,unresolved,Need matched heat and staff productivity,False
+Sinazongwe,district/facility,core model input,staffadjustmenttime,,days,not established,,unresolved,Need approval/posting dates if vacancy-driven,False
+Sinazongwe,district/facility,core model input,baselineallcauseattendance,,visits/month,not established,,unresolved,Need non-MCH/all-cause attendance by scope and dates,False

@@ -1,0 +1,41 @@
+district,variable,status,source,limitation,approved_for_import
+Senanga,dayspermonth,model convention,Module 04.stmx,Not observed or calibrated,False
+Senanga,ColdChainIntegrity,provisional upstream time series,M02_HISTORICAL_REPLAY_PERCENT.csv,Original stock has no flows; external linkage proposed,False
+Senanga,ordersintransit,derived opening pipeline scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Not measured stock; diagnostic splits pipeline by category,False
+Senanga,drugstockatfacilitylevel,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Senanga,equipmentstockatfacilitylevel,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Senanga,viablevaccinedosesfacilitylevel,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Senanga,expiredwastedcommodities,"original model default, unverified",Module 04.stmx,Not observed or calibrated,False
+Senanga,targetdrugstock,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Senanga,targetequipmentstock,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Senanga,targetvaccinestock,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Senanga,monthlydrugrequirement,derived tracer activity proxy,V05/M04/REFERENCE_TRACER_INPUTS.csv,Net activity; not unconstrained need or total commodity class; uncertainty range assumed,False
+Senanga,monthlyequipmentrequirement,derived tracer activity proxy,V05/M04/REFERENCE_TRACER_INPUTS.csv,Net activity; not unconstrained need or total commodity class; uncertainty range assumed,False
+Senanga,monthlyvaccinerequirement,derived tracer activity proxy,V05/M04/REFERENCE_TRACER_INPUTS.csv,Net activity; not unconstrained need or total commodity class; uncertainty range assumed,False
+Senanga,deliverydelay,provisional scenario range,Module 04.stmx,"Analyst-selected, not CI; delivery cycle context is not measured lead time",False
+Senanga,procurementcapacity,provisional scenario range,Module 04.stmx,"Analyst-selected, not CI; delivery cycle context is not measured lead time",False
+Senanga,emergencybufferpolicy,provisional scenario range,Module 04.stmx,"Analyst-selected, not CI; delivery cycle context is not measured lead time",False
+Senanga,coldchaininfrast\nructureprovision,"original model default, unverified",Module 04.stmx,Not observed or calibrated,False
+Senanga,RoadBridgeIntegrity,provisional upstream time series,M02 roads_pct,Requires cross-module mapping; not observed,False
+Senanga,emergencyfundingneed,provisional upstream time series,M03 outstanding_emergency_need_zmw,Requires cross-module mapping; not observed,False
+Senanga,availablemobilisedfunding,provisional upstream time series,M03 availablemobilisedfunding_zmw,Requires cross-module mapping; not observed,False
+Sinazongwe,dayspermonth,model convention,Module 04.stmx,Not observed or calibrated,False
+Sinazongwe,ColdChainIntegrity,provisional upstream time series,M02_HISTORICAL_REPLAY_PERCENT.csv,Original stock has no flows; external linkage proposed,False
+Sinazongwe,ordersintransit,derived opening pipeline scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Not measured stock; diagnostic splits pipeline by category,False
+Sinazongwe,drugstockatfacilitylevel,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Sinazongwe,equipmentstockatfacilitylevel,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Sinazongwe,viablevaccinedosesfacilitylevel,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Sinazongwe,expiredwastedcommodities,"original model default, unverified",Module 04.stmx,Not observed or calibrated,False
+Sinazongwe,targetdrugstock,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Sinazongwe,targetequipmentstock,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Sinazongwe,targetvaccinestock,derived tracer stock scenario,V05/M04/REFERENCE_TRACER_INPUTS.csv,Gross activity proxy x assumed coverage days; no observed stock,False
+Sinazongwe,monthlydrugrequirement,derived tracer activity proxy,V05/M04/REFERENCE_TRACER_INPUTS.csv,Net activity; not unconstrained need or total commodity class; uncertainty range assumed,False
+Sinazongwe,monthlyequipmentrequirement,derived tracer activity proxy,V05/M04/REFERENCE_TRACER_INPUTS.csv,Net activity; not unconstrained need or total commodity class; uncertainty range assumed,False
+Sinazongwe,monthlyvaccinerequirement,derived tracer activity proxy,V05/M04/REFERENCE_TRACER_INPUTS.csv,Net activity; not unconstrained need or total commodity class; uncertainty range assumed,False
+Sinazongwe,deliverydelay,provisional scenario range,Module 04.stmx,"Analyst-selected, not CI; delivery cycle context is not measured lead time",False
+Sinazongwe,procurementcapacity,provisional scenario range,Module 04.stmx,"Analyst-selected, not CI; delivery cycle context is not measured lead time",False
+Sinazongwe,emergencybufferpolicy,provisional scenario range,Module 04.stmx,"Analyst-selected, not CI; delivery cycle context is not measured lead time",False
+Sinazongwe,coldchaininfrast\nructureprovision,"original model default, unverified",Module 04.stmx,Not observed or calibrated,False
+Sinazongwe,RoadBridgeIntegrity,provisional upstream time series,M02 roads_pct,Requires cross-module mapping; not observed,False
+Sinazongwe,emergencyfundingneed,provisional upstream time series,M03 outstanding_emergency_need_zmw,Requires cross-module mapping; not observed,False
+Sinazongwe,availablemobilisedfunding,provisional upstream time series,M03 availablemobilisedfunding_zmw,Requires cross-module mapping; not observed,False

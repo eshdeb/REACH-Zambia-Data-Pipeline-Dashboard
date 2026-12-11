@@ -1,0 +1,23 @@
+check,status,detail
+unique variables; all equation identifiers resolve; no instantaneous algebraic cycle,PASS,"523 variables, 90 stocks, 146 flows"
+each physical/accounting flow has at most one source and one destination and is attached,PASS,
+diagram variable names match equations,PASS,
+embedded daily graphical functions complete,PASS,32
+all stocks and flows nonnegative,PASS,"minimum 0.0, 0.0"
+bounded infrastructure / staffing / preparedness percentage stocks,PASS,
+birth location partition,PASS,7.105427357601002e-15
+population accounting,PASS,1.2596501619555056e-10
+emergency funding accounting,PASS,3.9040770616338705e-11
+commodity class inventory accounting,PASS,2.355449169044732e-12
+scheduled service contact accounting,PASS,0.0
+no-hazard scenario has no emergency need and no warning,PASS,
+daily rows match 365 intervals x two districts x three scenarios,PASS,2190
+uncertainty runs two districts,PASS,256
+native STELLA engine and diagram load,REVIEW,NOT executed; Python direct equation evaluator only
+strict native unit checker,REVIEW,"disabled in candidate to permit first test; time units harmonised conceptually, native checker outstanding"
+empirical calibration,REVIEW,not performed; same-year references and assumed parameters; not independent validation
+actual forecast performance,REVIEW,perfect advance event timing only; no verified issued forecast data
+future climate and full historical run,REVIEW,not included; 2023 only; original data preserved; unresolved future SSP links
+facility-level data,REVIEW,four survey facility records retained as context; no individual staffing or service model
+full original M07 cohort pathways,REVIEW,"separate indicator contact proxies; original cohort transitions, backlog/complication pathways and full immunisation deferred"
+"six figures each in PNG, SVG and PDF",PASS,

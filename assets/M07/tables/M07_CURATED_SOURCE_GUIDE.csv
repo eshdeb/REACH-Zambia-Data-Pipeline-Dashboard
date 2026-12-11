@@ -1,0 +1,6 @@
+﻿source,reference_or_file,use_in_module,scope_and_limitation
+District HMIS,M07_HMIS_MONTHLY_OBSERVED.csv,"2,160 monthly district-indicator records, 2014–2023",Reported activities; not daily or facility-level observations.
+Zambia DHS,https://www.dhsprogram.com/pubs/pdf/PR159/PR159.pdf#page=34,"Seven rounds, 1992–2024; provincial coverage and delivery-location proxies",Not district cohort-transition estimates.
+REACH community survey,M07_REACH_SURVEY_CONDITIONAL_TARGETS.csv,402 respondents across four sites; conditional disruption estimates,Not population prevalence or causal effects.
+M06 births and M01 event catalogues,M07_BIRTH_COHORT_SCENARIOS.csv; M07_DAILY_EVENT_WINDOWS.csv,Delivery partition and daily-to-monthly climate alignment,"Derived cohorts and catalogue exposure, not observed daily utilisation."
+WHO ANC definitions,https://www.ncbi.nlm.nih.gov/sites/books/NBK409099/,Eight-contact ANC guidance,"ANC3, ANC4 and ANC8 are not interchangeable."

@@ -1,0 +1,5 @@
+﻿source,reference_or_file,use_in_module,scope_and_limitation
+HMIS tracer activity,TRACER_DEMAND_AND_INVENTORY_PERCENT.csv; V05/M04/REFERENCE_TRACER_INPUTS.csv,2023 district deliveries and vaccination activity used to derive tracer requirements,Not measured stock or dose-by-dose inventory.
+Zambia supply-chain trial,https://pubmed.ncbi.nlm.nih.gov/31194645/,Stockout frequency and duration context,Paediatric malaria medicines; not local MCH tracer calibration.
+Family planning supply-chain assessment,https://insupplyhealth.com/wp-content/uploads/2025/05/Zambia-FP-Supply-Chain-Assessment-Report_.pptx.pdf,Routine delivery cycle and emergency delivery context,Other provinces; not district-specific lead times.
+M02 and M03 upstream outputs,M04_HISTORICAL_DRIVERS_NATIVE.csv; M04_INPUT_PROVENANCE.csv,"Road, cold-chain and funding proxies",Simulated/provisional; not observed commodity availability.

@@ -1,0 +1,27 @@
+variable,original_unit,unit,divide_display_by
+flood stress output,stress,dimensionless index,1
+heat stress output,stress,dimensionless index,1
+compound stress output,dmnl,dimensionless index,1
+referencefloodstress,stress,dimensionless index,1
+referenceheatstress,stress,dimensionless index,1
+referencecompoundstress,dmnl,dimensionless index,1
+dayspermonth,Days/Month,Days/Month,1
+funding release delay months,Months,Months,1
+assessment time,Days,Days,1
+one month,Months,Months,1
+baselineemergencyfundingneed,ZMW,ZMW,1
+fundingmobilisationcapacity,dmnl,%,100
+cd funding share,dmnl,%,100
+ngo funding share,dmnl,%,100
+resultsbasedfinancingsupport,dmnl,%,100
+transportoroutreachsupport,dmnl,%,100
+outreach spending fraction,dmnl,%,100
+repairs spending fraction,dmnl,%,100
+commodities spending fraction,dmnl,%,100
+funding loss rate fraction,dmnl,%,100
+routine annual health budget,ZMW,ZMW,1
+routine budget reference days,Days,Days,1
+routine budget release fraction,dmnl,%,100
+outstanding emergency need,ZMW,ZMW,1
+approved funding pipeline,ZMW,ZMW,1
+availablemobilisedfunding,ZMW,ZMW,1

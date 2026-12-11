@@ -1,0 +1,958 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee"/>
+		<name>Module 04</name>
+		<uuid>fe5970a4-2685-4a8e-b7ef-2e3eddf881b8</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.1.2" isee:build_number="3810" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="false" trusted="false" tampered="true" uses="true" analyzed="false" log_truncated="true" timestamp="1795809562" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="1" signature="1mstyZ1mqp/A3ZyhBJfzHCaBl5l0UthHAsbkMkVYQbb31qkbSWSYEa5AhCS6/vkjlCHI8nkMt/XAKmUinqvMAQ=="/>
+		<settings>
+			<isee:setting key="problemStatement" value="Estou tendo que desenha o workload de trabalho em decorrência de eventos climáticos, como ondas e calor e enchentes. Em ondas de calor, os acs trabalham menos horas do dia devido ao calor. 
+Já em relação as enchentes, parte da equipe médica não consegue comparecer nas UBS e existe tb demanda nos shelters. Aumento a carga de trabalho desses momentos. Outro ponto importante é que a população não consegue chegar as UBS para as consuptas e acompanhamentos"/>
+			<isee:setting key="quantitative/backgroundKnowledge" value="estou modelando o impacto das mudanças climáticas na saúde e preciso modelar esses mecanismos"/>
+			<isee:setting key="quantitative/problemStatement" value="workload health facility"/>
+		</settings>
+	</ai_information>
+	<sim_specs isee:sim_duration="1.5" isee:run_prefix="Run" isee:simulation_delay="0.125" isee:restore_on_start="false" method="Euler" time_units="Months" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>0</start>
+		<stop>12</stop>
+		<dt reciprocal="true">4</dt>
+	</sim_specs>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+			<isee:tag_style tag="Tag 1"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+		<unit name="Months">
+			<eqn/>
+			<alias>mo</alias>
+			<alias>month</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<aux name="dayspermonth" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing dayspermonth.
+
+2) Equation used: 30.4375
+
+3) How calculated:
+This is a fixed value in the current model. It is set to 30.4375.
+
+4) Why this equation is used:
+The fixed value provides the current model setting or placeholder parameter needed for the model to run.
+
+5) Unit and assumption:
+Unit: Days/Month.
+Assumption: Assumes the current fixed value is acceptable for Version 1 until it is replaced or confirmed with final data or team judgement.
+
+6) Variables used:
+None detected from the current equation.
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyfloodingstressindex, monthindex, monthlyheatwavestressindex, monthlycompoundhazardstressindex Cross-module use by: roaddamagerate (2) Infrastructure Module), facilitydamagerate (2) Infrastructure Module), waterdamagerate (2) Infrastructure Module), coldchaindamagerate (2) Infrastructure Module), communicationsdamagerate (2) Infrastructure Module), roadrepairrate (2) Infrastructure Module), facilityrepairrate (2) Infrastructure Module), waterrepairrate (2) Infrastructure Module), coldchainrepairrate (2) Infrastructure Module), communicationsrepairrate (2) Infrastructure Module), governmentfundingrelease (3) Mobilisation of \nFunding Zambia), cdfundingrelease (3) Mobilisation of \nFunding Zambia), ngofundingrelease (3) Mobilisation of \nFunding Zambia), spendingonfacilityoperations (3) Mobilisation of \nFunding Zambia), spendingonoutreachsupport (3) Mobilisation of \nFunding Zambia), spendingonrepairs (3) Mobilisation of \nFunding Zambia), spendingoncommodities (3) Mobilisation of \nFunding Zambia), fundinglossordelay (3) Mobilisation of \nFunding Zambia), commodityorderingrate (4) Municipal and Facility\nHealth Commodities), drugdeliveryrate (4) Municipal and Facility\nHealth Commodities) ...
+
+</doc>
+				<eqn>30.4375</eqn>
+				<units>Days/Month</units>
+			</aux>
+			<aux name="roadaccessibility" ai_state="G">
+				<doc>The functional state of the road network for accessibility.</doc>
+				<eqn>MIN(1, MAX(0, RoadBridgeIntegrity/100))</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<stock name="ColdChainIntegrity" ai_state="G">
+				<doc>The functionality and reliability of medical cooling systems.</doc>
+				<eqn>100</eqn>
+				<units>percent</units>
+			</stock>
+			<aux name="fundingadequacyindex" ai_state="F">
+				<eqn>IF emergencyfundingneed &gt; 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<stock name="ordersintransit" ai_state="F">
+				<eqn>0</eqn>
+				<inflow>commodityorderingrate</inflow>
+				<outflow>drugdeliveryrate</outflow>
+				<outflow>equipmentdeliveryrate</outflow>
+				<outflow>vaccinedeliveryrate</outflow>
+				<non_negative/>
+				<units>CommodityUnits</units>
+			</stock>
+			<stock name="drugstockatfacilitylevel" ai_state="F">
+				<eqn>200</eqn>
+				<inflow>drugdeliveryrate</inflow>
+				<outflow>drugexpirywastage</outflow>
+				<outflow>druguseforservices</outflow>
+				<non_negative/>
+				<units>CommodityUnits</units>
+			</stock>
+			<stock name="equipmentstockatfacilitylevel" ai_state="F">
+				<eqn>160</eqn>
+				<inflow>equipmentdeliveryrate</inflow>
+				<outflow>equipmentuseforservices</outflow>
+				<outflow>equipmentdamageorloss</outflow>
+				<non_negative/>
+				<units>CommodityUnits</units>
+			</stock>
+			<stock name="viablevaccinedosesfacilitylevel" ai_state="F">
+				<eqn>240</eqn>
+				<inflow>vaccinedeliveryrate</inflow>
+				<outflow>vaccineuseforimmunisation</outflow>
+				<outflow>vaccinewastage</outflow>
+				<non_negative/>
+				<units>CommodityUnits</units>
+			</stock>
+			<stock name="expiredwastedcommodities" ai_state="F">
+				<eqn>0</eqn>
+				<inflow>equipmentdamageorloss</inflow>
+				<inflow>drugexpirywastage</inflow>
+				<inflow>vaccinewastage</inflow>
+				<non_negative/>
+				<units>CommodityUnits</units>
+			</stock>
+			<flow name="commodityorderingrate" ai_state="F">
+				<eqn>MAX(0, (((monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement)/dayspermonth) + ordergap/(deliverydelay*dayspermonth))*procurementcapacity*fundingavailability*emergencybufferpolicy)</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="drugdeliveryrate" ai_state="F">
+				<eqn>IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) &gt; 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlydrugrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="equipmentdeliveryrate" ai_state="F">
+				<eqn>IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) &gt; 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyequipmentrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="vaccinedeliveryrate" ai_state="F">
+				<eqn>IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) &gt; 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyvaccinerequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*vaccineviabilityindex) ELSE 0</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="druguseforservices" ai_state="F">
+				<doc>${Tag 1}
+</doc>
+				<eqn>MIN(monthlydrugrequirement, drugstockatfacilitylevel/deliverydelay)</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="equipmentuseforservices" ai_state="F">
+				<eqn>MIN(monthlyequipmentrequirement, equipmentstockatfacilitylevel/deliverydelay)</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="vaccineuseforimmunisation" ai_state="F">
+				<eqn>MIN(monthlyvaccinerequirement, viablevaccinedosesfacilitylevel/deliverydelay)</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="drugexpirywastage" ai_state="F">
+				<eqn>MAX(0, 0.02*drugstockatfacilitylevel/deliverydelay)</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="equipmentdamageorloss" ai_state="F">
+				<eqn>MAX(0, 0.01*equipmentstockatfacilitylevel/deliverydelay)</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<flow name="vaccinewastage" ai_state="F">
+				<eqn>MAX(0, MIN(1, 0.03 + (1-vaccineviabilityindex))*viablevaccinedosesfacilitylevel/deliverydelay)</eqn>
+				<non_negative/>
+				<units>CommodityUnits/Months</units>
+			</flow>
+			<aux name="targetdrugstock" ai_state="F">
+				<eqn>200</eqn>
+				<units>CommodityUnits</units>
+			</aux>
+			<aux name="targetequipmentstock" ai_state="F">
+				<eqn>160</eqn>
+				<units>CommodityUnits</units>
+			</aux>
+			<aux name="targetvaccinestock" ai_state="F">
+				<eqn>240</eqn>
+				<units>CommodityUnits</units>
+			</aux>
+			<aux name="monthlydrugrequirement" ai_state="F">
+				<eqn>100</eqn>
+				<units>CommodityUnits/Months</units>
+			</aux>
+			<aux name="monthlyequipmentrequirement" ai_state="F">
+				<eqn>80</eqn>
+				<units>CommodityUnits/Months</units>
+			</aux>
+			<aux name="monthlyvaccinerequirement" ai_state="F">
+				<eqn>120</eqn>
+				<units>CommodityUnits/Months</units>
+			</aux>
+			<aux name="ordergap" ai_state="F">
+				<eqn>MAX(0, targetdrugstock + targetequipmentstock + targetvaccinestock - drugstockatfacilitylevel - equipmentstockatfacilitylevel - viablevaccinedosesfacilitylevel)</eqn>
+				<units>CommodityUnits</units>
+			</aux>
+			<aux name="deliverydelay" ai_state="F">
+				<eqn>2</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="procurementcapacity" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="fundingavailability" ai_state="F">
+				<eqn>MIN(1, MAX(0, fundingadequacyindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="emergencybufferpolicy" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="supplydisruptionindex" ai_state="F">
+				<eqn>MIN(1, MAX(0, 1-roadaccessibility))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="costofrelayingdrugsandequipment" ai_state="F">
+				<eqn>MIN(1, MAX(0, supplydisruptionindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="coldchaininfrast\nructureprovision" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="coldchainintegrity 1" ai_state="F">
+				<eqn>MIN(1, MAX(0, coldchaininfrast_ructureprovision))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="vaccineviabilityindex" ai_state="F">
+				<eqn>MIN(1, MAX(0, ColdChainIntegrity/100))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="commodityavailabilityindex" ai_state="F">
+				<eqn>MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="inventorycoverageratio" ai_state="F">
+				<eqn>commodityavailabilityindex</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="stockoutpressure" ai_state="F">
+				<eqn>MAX(0, 1-commodityavailabilityindex)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="patientperceiveddrugstock" ai_state="F">
+				<eqn>MAX(0, MIN(1, 1-stockoutpressure))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<group name="4) Municipal and Facility\nHealth Commodities" run="false" ai_state="F">
+				<entity name="coldchaininfrast_ructureprovision"/>
+				<entity name="ColdChainIntegrity"/>
+				<entity name="coldchainintegrity_1"/>
+				<entity name="commodityavailabilityindex"/>
+				<entity name="commodityorderingrate"/>
+				<entity name="costofrelayingdrugsandequipment"/>
+				<entity name="dayspermonth"/>
+				<entity name="deliverydelay"/>
+				<entity name="drugdeliveryrate"/>
+				<entity name="drugexpirywastage"/>
+				<entity name="drugstockatfacilitylevel"/>
+				<entity name="druguseforservices"/>
+				<entity name="emergencybufferpolicy"/>
+				<entity name="equipmentdamageorloss"/>
+				<entity name="equipmentdeliveryrate"/>
+				<entity name="equipmentstockatfacilitylevel"/>
+				<entity name="equipmentuseforservices"/>
+				<entity name="expiredwastedcommodities"/>
+				<entity name="fundingadequacyindex"/>
+				<entity name="fundingavailability"/>
+				<entity name="inventorycoverageratio"/>
+				<entity name="monthlydrugrequirement"/>
+				<entity name="monthlyequipmentrequirement"/>
+				<entity name="monthlyvaccinerequirement"/>
+				<entity name="ordergap"/>
+				<entity name="ordersintransit"/>
+				<entity name="patientperceiveddrugstock"/>
+				<entity name="procurementcapacity"/>
+				<entity name="roadaccessibility"/>
+				<entity name="stockoutpressure"/>
+				<entity name="supplydisruptionindex"/>
+				<entity name="targetdrugstock"/>
+				<entity name="targetequipmentstock"/>
+				<entity name="targetvaccinestock"/>
+				<entity name="vaccinedeliveryrate"/>
+				<entity name="vaccineuseforimmunisation"/>
+				<entity name="vaccineviabilityindex"/>
+				<entity name="vaccinewastage"/>
+				<entity name="viablevaccinedosesfacilitylevel"/>
+			</group>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="3" isee:page_rows="3" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<stock label_side="center" x="1054.24" y="640.82" width="64.1538" height="30.5" name="ordersintransit"/>
+				<stock x="1246.91" y="418.07" width="45.5" height="41" name="drugstockatfacilitylevel"/>
+				<stock label_side="top" x="1078.91" y="807.09" name="equipmentstockatfacilitylevel"/>
+				<stock x="1078.91" y="526.77" name="viablevaccinedosesfacilitylevel"/>
+				<stock label_side="top" x="834.71" y="453.07" width="58.1429" height="27.8571" name="expiredwastedcommodities"/>
+				<flow x="996.325" y="656.07" name="commodityorderingrate">
+					<pts>
+						<pt x="938.41" y="656.07"/>
+						<pt x="1054.24" y="656.07"/>
+					</pts>
+				</flow>
+				<flow x="1193.9" y="656.07" name="drugdeliveryrate">
+					<pts>
+						<pt x="1118.39" y="656.07"/>
+						<pt x="1269.41" y="656.07"/>
+						<pt x="1269.41" y="459.07"/>
+					</pts>
+				</flow>
+				<flow x="1083.24" y="724.455" name="equipmentdeliveryrate">
+					<pts>
+						<pt x="1083.24" y="671.32"/>
+						<pt x="1083.24" y="789.59"/>
+					</pts>
+				</flow>
+				<flow x="1078.91" y="598.545" name="vaccinedeliveryrate">
+					<pts>
+						<pt x="1078.91" y="640.82"/>
+						<pt x="1078.91" y="544.27"/>
+					</pts>
+				</flow>
+				<connector uid="1" angle="19.7163">
+					<from>ordersintransit</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="2" angle="308.011">
+					<from>ordersintransit</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="3" angle="75.1607">
+					<from>ordersintransit</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<flow x="1347.16" y="438.57" name="druguseforservices">
+					<pts>
+						<pt x="1292.41" y="438.57"/>
+						<pt x="1425.91" y="438.57"/>
+					</pts>
+				</flow>
+				<flow x="1168.16" y="807.97" name="equipmentuseforservices">
+					<pts>
+						<pt x="1101.41" y="807.97"/>
+						<pt x="1258.91" y="807.97"/>
+					</pts>
+				</flow>
+				<flow x="1145.45" y="465.88" name="vaccineuseforimmunisation">
+					<pts>
+						<pt x="1078.91" y="509.27"/>
+						<pt x="1078.91" y="465.88"/>
+						<pt x="1235.99" y="465.88"/>
+					</pts>
+				</flow>
+				<connector uid="4" angle="18.2874">
+					<from>viablevaccinedosesfacilitylevel</from>
+					<to>vaccineuseforimmunisation</to>
+				</connector>
+				<flow x="1047.06" y="427.07" width="10" height="10" name="drugexpirywastage">
+					<pts>
+						<pt x="1246.91" y="432.07"/>
+						<pt x="857.21" y="432.07"/>
+						<pt x="857.21" y="453.07"/>
+					</pts>
+				</flow>
+				<flow x="950.185" y="805.42" name="equipmentdamageorloss">
+					<pts>
+						<pt x="1056.41" y="805.42"/>
+						<pt x="843.96" y="805.42"/>
+						<pt x="843.96" y="480.927"/>
+					</pts>
+				</flow>
+				<flow x="961.805" y="525.71" name="vaccinewastage">
+					<pts>
+						<pt x="1056.41" y="525.71"/>
+						<pt x="867.2" y="525.71"/>
+						<pt x="867.2" y="480.927"/>
+					</pts>
+				</flow>
+				<connector uid="5" angle="155.174">
+					<from>equipmentstockatfacilitylevel</from>
+					<to>equipmentdamageorloss</to>
+				</connector>
+				<connector uid="6" angle="159.927">
+					<from>viablevaccinedosesfacilitylevel</from>
+					<to>vaccinewastage</to>
+				</connector>
+				<connector uid="7" angle="20.6749">
+					<from>drugstockatfacilitylevel</from>
+					<to>druguseforservices</to>
+				</connector>
+				<connector uid="8" angle="149.162">
+					<from>drugstockatfacilitylevel</from>
+					<to>drugexpirywastage</to>
+				</connector>
+				<aux x="1407.44" y="470.57" name="targetdrugstock"/>
+				<aux x="1656.95" y="470.57" name="targetequipmentstock"/>
+				<aux x="1558.31" y="465.88" name="targetvaccinestock"/>
+				<aux x="1389.44" y="549.36" name="monthlydrugrequirement"/>
+				<aux x="1392.56" y="599.82" name="monthlyequipmentrequirement"/>
+				<aux label_side="right" label_angle="315" x="720.77" y="754.41" name="monthlyvaccinerequirement"/>
+				<aux x="1460.77" y="515.07" name="ordergap"/>
+				<aux x="1347.16" y="754.41" name="deliverydelay"/>
+				<aux x="857.04" y="706.45" name="procurementcapacity"/>
+				<aux color="#00AAFF" background="#00AAFF" font_color="#00AAFF" x="875.32" y="568.21" width="15.1429" height="15.1429" name="fundingavailability"/>
+				<aux x="988.69" y="592.36" name="emergencybufferpolicy"/>
+				<aux color="aqua" background="aqua" font_color="aqua" x="1218.36" y="581.82" name="supplydisruptionindex"/>
+				<aux color="aqua" background="#55FFFF" font_color="aqua" x="1392.56" y="638.07" name="costofrelayingdrugsandequipment"/>
+				<aux x="1389.44" y="811.61" name="coldchaininfrast\nructureprovision"/>
+				<aux x="1452.56" y="893.83" name="coldchainintegrity 1"/>
+				<aux color="aqua" background="aqua" font_color="aqua" x="1340.59" y="890.14" name="vaccineviabilityindex"/>
+				<aux x="1504.97" y="716.32" name="commodityavailabilityindex"/>
+				<aux label_side="top" x="1669.84" y="680.32" name="inventorycoverageratio"/>
+				<aux color="blue" background="white" x="1679.93" y="825.97" name="stockoutpressure"/>
+				<aux x="1396.12" y="386.77" name="patientperceiveddrugstock"/>
+				<connector uid="9" angle="147.805">
+					<from>
+						<alias uid="10"/>
+					</from>
+					<to>ordergap</to>
+				</connector>
+				<connector uid="11" angle="209.079">
+					<from>
+						<alias uid="12"/>
+					</from>
+					<to>ordergap</to>
+				</connector>
+				<connector uid="13" angle="155.158">
+					<from>
+						<alias uid="14"/>
+					</from>
+					<to>ordergap</to>
+				</connector>
+				<connector uid="15" angle="344.333">
+					<from>
+						<alias uid="16"/>
+					</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="17" angle="339.207">
+					<from>procurementcapacity</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="18" color="#00AAFF" font_color="#00AAFF" angle="358.766">
+					<from>fundingavailability</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="19" angle="329.736">
+					<from>emergencybufferpolicy</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="20" angle="8.06465">
+					<from>
+						<alias uid="21"/>
+					</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="22" angle="155.823">
+					<from>deliverydelay</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="23" angle="191.079">
+					<from>
+						<alias uid="24"/>
+					</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<connector uid="25" color="aqua" font_color="aqua" angle="296.589">
+					<from>supplydisruptionindex</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="26" angle="151.074">
+					<from>
+						<alias uid="27"/>
+					</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="28" angle="143.968">
+					<from>supplydisruptionindex</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<connector uid="29" color="aqua" font_color="aqua" angle="199.045">
+					<from>costofrelayingdrugsandequipment</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="30" angle="359.376">
+					<from>
+						<alias uid="31"/>
+					</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="32" angle="8.87943">
+					<from>coldchaininfrast_ructureprovision</from>
+					<to>coldchainintegrity_1</to>
+				</connector>
+				<connector uid="33" angle="51.2595">
+					<from>monthlydrugrequirement</from>
+					<to>druguseforservices</to>
+				</connector>
+				<connector uid="34" angle="323.595">
+					<from>
+						<alias uid="35"/>
+					</from>
+					<to>equipmentuseforservices</to>
+				</connector>
+				<connector uid="36" angle="195.838">
+					<from>
+						<alias uid="37"/>
+					</from>
+					<to>vaccineuseforimmunisation</to>
+				</connector>
+				<connector uid="38" angle="21.6347">
+					<from>equipmentstockatfacilitylevel</from>
+					<to>equipmentuseforservices</to>
+				</connector>
+				<connector uid="39" angle="6.19706">
+					<from>
+						<alias uid="40"/>
+					</from>
+					<to>commodityavailabilityindex</to>
+				</connector>
+				<connector uid="41" angle="162.94">
+					<from>
+						<alias uid="42"/>
+					</from>
+					<to>commodityavailabilityindex</to>
+				</connector>
+				<connector uid="43" angle="179.28">
+					<from>
+						<alias uid="44"/>
+					</from>
+					<to>commodityavailabilityindex</to>
+				</connector>
+				<connector uid="45" angle="1.95278">
+					<from>commodityavailabilityindex</from>
+					<to>inventorycoverageratio</to>
+				</connector>
+				<connector uid="46" angle="306.335">
+					<from>commodityavailabilityindex</from>
+					<to>stockoutpressure</to>
+				</connector>
+				<connector uid="47" angle="156.371">
+					<from>
+						<alias uid="48"/>
+					</from>
+					<to>patientperceiveddrugstock</to>
+				</connector>
+				<connector uid="49" angle="265.149">
+					<from>targetdrugstock</from>
+					<to>ordergap</to>
+				</connector>
+				<connector uid="50" angle="172.377">
+					<from>targetvaccinestock</from>
+					<to>ordergap</to>
+				</connector>
+				<connector uid="51" angle="217.178">
+					<from>targetequipmentstock</from>
+					<to>ordergap</to>
+				</connector>
+				<group locked="true" x="652.97" y="353.88" width="1297.28" height="569.5" name="4) Municipal and Facility\nHealth Commodities">
+					<item uid="10"/>
+					<item uid="12"/>
+					<item uid="14"/>
+					<item uid="16"/>
+					<item uid="21"/>
+					<item uid="24"/>
+					<item uid="27"/>
+					<item uid="31"/>
+					<item uid="35"/>
+					<item uid="37"/>
+					<item uid="40"/>
+					<item uid="42"/>
+					<item uid="44"/>
+					<item uid="48"/>
+					<item uid="52"/>
+					<item uid="53"/>
+					<item uid="54"/>
+					<item uid="55"/>
+					<item uid="56"/>
+					<item uid="57"/>
+					<item uid="58"/>
+					<item uid="59"/>
+					<item uid="60"/>
+					<item uid="61"/>
+					<item uid="62"/>
+					<item uid="63"/>
+					<item uid="64"/>
+					<item uid="65"/>
+					<item uid="66"/>
+				</group>
+				<connector uid="67" angle="114.904">
+					<from>
+						<alias uid="59"/>
+					</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<connector uid="68" angle="276.593">
+					<from>
+						<alias uid="64"/>
+					</from>
+					<to>vaccinewastage</to>
+				</connector>
+				<connector uid="69" angle="354.109">
+					<from>
+						<alias uid="61"/>
+					</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="70" angle="233.623">
+					<from>monthlydrugrequirement</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="71" angle="220.81">
+					<from>monthlyequipmentrequirement</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="72" angle="333.956">
+					<from>
+						<alias uid="37"/>
+					</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="73" angle="167.35">
+					<from>
+						<alias uid="66"/>
+					</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="74" angle="212.37">
+					<from>
+						<alias uid="35"/>
+					</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="75" angle="21.3477">
+					<from>
+						<alias uid="52"/>
+					</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="76" angle="282.943">
+					<from>
+						<alias uid="58"/>
+					</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<connector uid="77" angle="204.766">
+					<from>monthlyequipmentrequirement</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<connector uid="78" angle="243.978">
+					<from>
+						<alias uid="37"/>
+					</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<connector uid="79" angle="22.2799">
+					<from>
+						<alias uid="60"/>
+					</from>
+					<to>druguseforservices</to>
+				</connector>
+				<connector uid="80" angle="264.29">
+					<from>deliverydelay</from>
+					<to>equipmentuseforservices</to>
+				</connector>
+				<connector uid="81" angle="120.361">
+					<from>
+						<alias uid="24"/>
+					</from>
+					<to>vaccineuseforimmunisation</to>
+				</connector>
+				<connector uid="82" angle="30.8732">
+					<from>
+						<alias uid="56"/>
+					</from>
+					<to>drugexpirywastage</to>
+				</connector>
+				<connector uid="83" angle="0.0494519">
+					<from>
+						<alias uid="55"/>
+					</from>
+					<to>equipmentdamageorloss</to>
+				</connector>
+				<connector uid="84" angle="30.8158">
+					<from>
+						<alias uid="61"/>
+					</from>
+					<to>vaccinewastage</to>
+				</connector>
+				<connector uid="85" angle="312.05">
+					<from>
+						<alias uid="53"/>
+					</from>
+					<to>commodityavailabilityindex</to>
+				</connector>
+				<connector uid="86" angle="237.704">
+					<from>
+						<alias uid="63"/>
+					</from>
+					<to>commodityavailabilityindex</to>
+				</connector>
+				<connector uid="87" angle="263.833">
+					<from>
+						<alias uid="62"/>
+					</from>
+					<to>commodityavailabilityindex</to>
+				</connector>
+				<connector uid="88" angle="15.6194">
+					<from>
+						<alias uid="57"/>
+					</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="89" angle="18.3487">
+					<from>
+						<alias uid="54"/>
+					</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="90" angle="34.3853">
+					<from>monthlyvaccinerequirement</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="91" color="aqua" font_color="aqua" angle="152.119">
+					<from>roadaccessibility</from>
+					<to>supplydisruptionindex</to>
+				</connector>
+				<connector uid="92" angle="71.6213">
+					<from>
+						<alias uid="27"/>
+					</from>
+					<to>costofrelayingdrugsandequipment</to>
+				</connector>
+				<connector uid="93" angle="18.1065">
+					<from>ColdChainIntegrity</from>
+					<to>vaccineviabilityindex</to>
+				</connector>
+				<connector uid="94" color="#00AAFF" font_color="#00AAFF" angle="299.633">
+					<from>fundingadequacyindex</from>
+					<to>fundingavailability</to>
+				</connector>
+				<connector uid="95" angle="13.6421">
+					<from>dayspermonth</from>
+					<to>commodityorderingrate</to>
+				</connector>
+				<connector uid="96" angle="355.395">
+					<from>dayspermonth</from>
+					<to>drugdeliveryrate</to>
+				</connector>
+				<connector uid="97" angle="8.96025">
+					<from>dayspermonth</from>
+					<to>equipmentdeliveryrate</to>
+				</connector>
+				<connector uid="98" angle="27.8741">
+					<from>dayspermonth</from>
+					<to>vaccinedeliveryrate</to>
+				</connector>
+				<text_box font_weight="bold" font_color="#41F7F1" font_size="18pt" appearance="transparent" uid="65" x="1674.32" y="565.85" width="268.32" height="58">02) Infrastructure → 04) Commodities</text_box>
+				<aux color="aqua" background="aqua" font_color="aqua" x="1304.23" y="551.82" width="21" height="21" name="roadaccessibility"/>
+				<stock x="1225.4" y="897.5" name="ColdChainIntegrity"/>
+				<aux color="#00AAFF" background="#00AAFF" font_color="#00AAFF" x="708.77" y="459.5" name="fundingadequacyindex"/>
+				<aux label_side="bottom" x="709.75" y="617.07" name="dayspermonth"/>
+				<alias font_style="italic" label_side="bottom" uid="10" x="1558.67" y="403.73" width="33.8333" height="32.1111">
+					<of>drugstockatfacilitylevel</of>
+				</alias>
+				<alias font_style="italic" uid="12" x="1620.65" y="544.27" width="34.4444" height="29.4444">
+					<of>equipmentstockatfacilitylevel</of>
+				</alias>
+				<alias font_style="italic" uid="14" x="1483.19" y="602.63" width="32.2222" height="24.4444">
+					<of>viablevaccinedosesfacilitylevel</of>
+				</alias>
+				<alias font_style="italic" uid="16" x="886.71" y="534.71" width="18" height="18">
+					<of>ordergap</of>
+				</alias>
+				<alias font_style="italic" uid="24" x="1142.16" y="517.77" width="18" height="18">
+					<of>deliverydelay</of>
+				</alias>
+				<alias font_style="italic" uid="27" x="1260.66" y="759.13" width="18" height="18">
+					<of>supplydisruptionindex</of>
+				</alias>
+				<alias font_style="italic" uid="31" x="975.94" y="736.84" width="18" height="18">
+					<of>costofrelayingdrugsandequipment</of>
+				</alias>
+				<alias font_style="italic" uid="35" x="1160.16" y="736.84" width="18" height="18">
+					<of>monthlyequipmentrequirement</of>
+				</alias>
+				<alias font_style="italic" uid="37" x="1191.36" y="491.27" width="18" height="18">
+					<of>monthlyvaccinerequirement</of>
+				</alias>
+				<alias font_style="italic" uid="48" x="1689" y="398.75" width="18" height="18">
+					<of>stockoutpressure</of>
+				</alias>
+				<alias font_style="italic" uid="59" x="1147.16" y="601.36" width="18" height="18">
+					<of>vaccineviabilityindex</of>
+				</alias>
+				<alias font_style="italic" uid="64" x="970.8" y="443.57" width="18" height="18">
+					<of>vaccineviabilityindex</of>
+				</alias>
+				<alias font_style="italic" uid="61" x="735.48" y="565.36" width="18" height="18">
+					<of>deliverydelay</of>
+				</alias>
+				<alias font_style="italic" uid="44" x="1632.74" y="749.98" width="38.1818" height="27.7273">
+					<of>viablevaccinedosesfacilitylevel</of>
+				</alias>
+				<alias font_style="italic" uid="42" x="1554.27" y="871.99" width="39.5455" height="29.0909">
+					<of>equipmentstockatfacilitylevel</of>
+				</alias>
+				<alias font_style="italic" uid="40" x="1424.71" y="692.32" width="32.7727" height="28.2727">
+					<of>drugstockatfacilitylevel</of>
+				</alias>
+				<alias font_style="italic" uid="62" x="1536.27" y="623.85" width="18" height="18">
+					<of>targetvaccinestock</of>
+				</alias>
+				<alias font_style="italic" uid="63" x="1634.98" y="605.85" width="18" height="18">
+					<of>targetequipmentstock</of>
+				</alias>
+				<alias font_style="italic" uid="53" x="1477.97" y="653.32" width="18" height="18">
+					<of>targetdrugstock</of>
+				</alias>
+				<alias font_style="italic" uid="54" x="774.2" y="824.59" width="18" height="18">
+					<of>monthlyequipmentrequirement</of>
+				</alias>
+				<alias font_style="italic" uid="55" x="868.71" y="877.54" width="18" height="18">
+					<of>deliverydelay</of>
+				</alias>
+				<alias font_style="italic" uid="56" x="905.83" y="385.73" width="18" height="18">
+					<of>deliverydelay</of>
+				</alias>
+				<alias font_style="italic" uid="57" x="761.05" y="641.85" width="18" height="18">
+					<of>monthlydrugrequirement</of>
+				</alias>
+				<alias font_style="italic" uid="66" x="1328.59" y="697.45" width="18" height="18">
+					<of>monthlydrugrequirement</of>
+				</alias>
+				<alias font_style="italic" uid="52" x="993.94" y="693.64" width="18" height="18">
+					<of>monthlyvaccinerequirement</of>
+				</alias>
+				<alias font_style="italic" uid="58" x="1001.05" y="544.27" width="18" height="18">
+					<of>monthlydrugrequirement</of>
+				</alias>
+				<alias font_style="italic" uid="60" x="1303.2" y="499.77" width="18" height="18">
+					<of>deliverydelay</of>
+				</alias>
+				<alias font_style="italic" uid="21" x="1133.2" y="665.07" width="18" height="18">
+					<of>deliverydelay</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+

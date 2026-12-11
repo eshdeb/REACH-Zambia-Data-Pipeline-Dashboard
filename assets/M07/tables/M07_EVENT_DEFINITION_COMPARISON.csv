@@ -1,0 +1,6 @@
+district,variable,positive_days,catalogue_comparison
+Senanga,M01_imported heatwaveevent tx95 3day,323,Different event definitions; no equality assumed
+Senanga,M01_imported floodtrigger any,278,Different event definitions; no equality assumed
+Senanga,M01_imported compoundheatflood,0,Different event definitions; no equality assumed
+Senanga,catalogue_heat_rain_overlap,0,"coincident heat and rain proxy days, not verified compound flood events"
+Sinazongwe,catalogue_heat_rain_overlap,0,"coincident heat and rain proxy days, not verified compound flood events"

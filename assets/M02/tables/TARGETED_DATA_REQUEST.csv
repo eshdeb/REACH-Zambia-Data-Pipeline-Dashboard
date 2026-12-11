@@ -1,0 +1,55 @@
+district,variable,units,required_observation
+Senanga,recovery_funding_adequacy,%,M03 funding adequacy time series
+Senanga,power_susceptibility_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Senanga,power_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Senanga,backup_readiness_fraction,%,Operational backup kW and essential load kW plus storage duration
+Senanga,road_flood_susceptibility,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Senanga,road_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Senanga,water_power_dependency,%,Water systems and service share requiring electric pumps
+Senanga,water_vulnerability_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Senanga,water_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Senanga,cold_chain_heat_sensitivity,%,Temperature exposure and measured refrigerator failure responses
+Senanga,cold_chain_power_dependency,%,"Equipment service share dependent on interrupted electricity, independent solar separated"
+Senanga,cold_chain_disruption_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Senanga,cold_chain_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Senanga,communications_power_dependency,%,Network service share dependent on grid plus backup
+Senanga,communications_disruption_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Senanga,communications_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Senanga,Power_Service_Availability,%,District grid/primary electricity uptime before backup
+Senanga,Road_Bridge_Integrity,%,"District road condition survey, defined weighted integrity metric"
+Senanga,Clean_Water_Availability,%,Clean water service uptime and quality
+Senanga,Cold_Chain_Integrity,%,Working refrigeration capacity and uptime
+Senanga,Communications_Integrity,%,Network uptime or operational capacity
+Senanga,early_warning_infrastructure_protection,%,Intervention effect evidence or explicit scenario
+Senanga,Health_Facility_Structural_Integrity,%,Facility structural condition assessment
+Senanga,facility_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Senanga,facility_damage_susceptibility,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Senanga,referencefloodstress,% of reference stress,M01 normalisation documentation
+Senanga,referenceheatstress,% of reference stress,M01 normalisation documentation
+Sinazongwe,recovery_funding_adequacy,%,M03 funding adequacy time series
+Sinazongwe,power_susceptibility_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Sinazongwe,power_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Sinazongwe,backup_readiness_fraction,%,Operational backup kW and essential load kW plus storage duration
+Sinazongwe,road_flood_susceptibility,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Sinazongwe,road_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Sinazongwe,water_power_dependency,%,Water systems and service share requiring electric pumps
+Sinazongwe,water_vulnerability_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Sinazongwe,water_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Sinazongwe,cold_chain_heat_sensitivity,%,Temperature exposure and measured refrigerator failure responses
+Sinazongwe,cold_chain_power_dependency,%,"Equipment service share dependent on interrupted electricity, independent solar separated"
+Sinazongwe,cold_chain_disruption_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Sinazongwe,cold_chain_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Sinazongwe,communications_power_dependency,%,Network service share dependent on grid plus backup
+Sinazongwe,communications_disruption_factor,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Sinazongwe,communications_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Sinazongwe,Power_Service_Availability,%,District grid/primary electricity uptime before backup
+Sinazongwe,Road_Bridge_Integrity,%,"District road condition survey, defined weighted integrity metric"
+Sinazongwe,Clean_Water_Availability,%,Clean water service uptime and quality
+Sinazongwe,Cold_Chain_Integrity,%,Working refrigeration capacity and uptime
+Sinazongwe,Communications_Integrity,%,Network uptime or operational capacity
+Sinazongwe,early_warning_infrastructure_protection,%,Intervention effect evidence or explicit scenario
+Sinazongwe,Health_Facility_Structural_Integrity,%,Facility structural condition assessment
+Sinazongwe,facility_restoration_delay,Days,"Recovery duration and recovered share of initial deficit, funding adequacy, negligible concurrent damage"
+Sinazongwe,facility_damage_susceptibility,%/day,"Before/after matched stock integrity, date range, model-effective hazard integral, protection and negligible recovery evidence"
+Sinazongwe,referencefloodstress,% of reference stress,M01 normalisation documentation
+Sinazongwe,referenceheatstress,% of reference stress,M01 normalisation documentation

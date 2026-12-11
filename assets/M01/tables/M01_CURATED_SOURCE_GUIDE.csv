@@ -1,0 +1,6 @@
+﻿source,reference_or_file,use_in_module,scope_and_limitation
+CHIRPS v3 | Climate Hazards Center,https://www.chc.ucsb.edu/data/chirps3,Daily rainfall product; catalogue source label ERA5_LAND+CHIRPS_V3,Gridded precipitation estimate; not measured inundation. Exact extraction variant not established by catalogue.
+ERA5-Land | ECMWF / Copernicus,https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries,Hourly reanalysis aggregated to daily climate inputs; catalogue source label ERA5_LAND+CHIRPS_V3,"Reanalysis, not station measurements. Source product link checked; original extraction not rerun."
+Senanga original daily climate file,Senanga_M01_STELLA_EVENT_INPUT_1981_2023(1).csv,"15,705 daily rows: rainfall, temperature, RH, duration, triggers and severity",Day 1 = 1981-01-01 is an explicit mapping assumption.
+Two historical event catalogues,Senanga_observed_event_catalogue.csv; Sinazongwe_observed_event_catalogue.csv,"419 + 313 catalogue events, 1981–2025",Rain events are flood proxies; short heat events are not automatically heatwaves.
+Archived native hazard forcing,V05.zip / M01 historical forcing and QA,"15,705 daily native stress records per district, 1981–2023",Inherited V04 series; original acquisition provenance not independently verified. Sinazongwe original daily climate intensity file missing; future forcing not linked.

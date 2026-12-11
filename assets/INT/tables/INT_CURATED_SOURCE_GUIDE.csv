@@ -1,0 +1,4 @@
+﻿source,reference_or_file,use_in_module,scope_and_limitation
+Eight module evidence packages,REACH_ZAMBIA_MASTER_EVIDENCE.csv,Consolidated original source and limitation records,Do not equate evidence record count with approved model inputs.
+Integrated parameter selection,REACH_ZAMBIA_MASTER_INPUTS.csv,170 candidate numerical inputs,Working assumptions and proxies remain; native STELLA verification pending.
+Integrated scenario replay,INTEGRATED_SCENARIO_SUMMARY.csv; INTEGRATED_HISTORICAL_DAILY_2023.csv,"2023 daily scenarios, both districts","Conditional equation replay, not empirical intervention effects."

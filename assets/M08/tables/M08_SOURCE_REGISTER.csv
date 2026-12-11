@@ -1,0 +1,8 @@
+source_id,source,locator,limitation
+EWS,"REACH EWS V16 code, 2026-10-05",embedded ews.py,"Design functionality, not achieved forecast skill"
+ZRC,Zambia Red Cross flood activation 2023,https://www.anticipation-hub.org/news/zambia-activates-its-early-action-protocol-for-floods,7-day lead time; forecast 20-year return period; not effectiveness
+UN,Zambia National Anticipatory Action Framework 2026–2030,https://zambia.un.org/en/326761-zambia-launches-national-anticipatory-action-framework-2026%E2%80%932030-strengthen-preparedness,Policy context only
+WHO,Heat–health action plans second edition,https://www.who.int/europe/publications/i/item/9789289062930,"Implementation guidance, not district efficacy"
+M07,Original catalogues and survey,"embedded events.csv, windows.csv, survey.csv",Rainfall proxies not inundation; survey scenarios not observations
+M02,Historical forcing,embedded forcing.csv,Native hazard indices not forecasts
+MODEL,Original STELLA model,embedded model.stmx,Uncalibrated settings

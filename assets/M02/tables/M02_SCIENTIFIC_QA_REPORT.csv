@@ -1,0 +1,16 @@
+check,status,detail
+68 unique inputs,PASS,
+actual STELLA equations and integration,PASS,"59/59; ('Euler', '1', '15705', '1')"
+V05 climate checksum,PASS,
+native climate verified against original V01,PASS,
+historical completeness,PASS,
+Senanga daily sequence,PASS,
+Sinazongwe daily sequence,PASS,
+compound forcing nonzero,REVIEW,All-zero series preserved; requires M01 review
+62 numerical working inputs,PASS,
+proportions bounded,PASS,
+future forcing linked,REVIEW,{'UNRESOLVED': 4}
+simulated bounds,PASS,
+empirical approval,REVIEW,14 reference/definition/time series records; zero approved; 62 numerical working inputs
+figure files,PASS,8 figures; PNG 600 DPI
+no automatic import,PASS,

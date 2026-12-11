@@ -1,0 +1,38 @@
+module,latest_variable,type,latest_equation,latest_units,old_matching_variable,old_equation,comparison,equation_text_identical
+6,AdultsAbove50,stock,8709,People,,,not present by exact normalised name,False
+6,GrowAbove50,flow,ReproductiveAgeAdults/DurationAdultAbove50,People/Month,,,not present by exact normalised name,False
+6,DyingAbove50,flow,AdultsAbove50*Above50MortalityRate,People/Month,,,not present by exact normalised name,False
+6,DurationAdultAbove50,aux,35*12,Months,,,not present by exact normalised name,False
+6,Above50MortalityRate,aux,0.03716/12,People/Month,,,not present by exact normalised name,False
+6,ReproductiveAgeAdults,stock,28290,People,ReproductiveAgeAdults,InitialReproductiveAgeAdults,exact normalised name; equation comparison,False
+6,GrowtoReproductiveAge,flow,Children/DurationReprod,People/Month,GrowtoReproductiveAge,Children/DurationChildren,exact normalised name; equation comparison,False
+6,DyingReprodPeople,flow,ReproductiveAgeAdults*ReprodAgeMortalityRate,People/Month,,,not present by exact normalised name,False
+6,DurationReprod,aux,10*12,Months,DurationReprod,360,exact normalised name; equation comparison,False
+6,ReprodAgeMortalityRate,aux,0.00365/12,People/Month,ReprodAgeMortalityRate, IF UseProjectedInputs = 1 THEN ReprodAgeMortalityRateProjected ELSE ReprodAgeMortalityRateHistorical,exact normalised name; equation comparison,False
+6,Children,stock,12608,People,Children,InitialChildren,exact normalised name; equation comparison,False
+6,DyingChildren,flow,Children*ChildMortalityRate,People/Month,DyingChildren,Children*ChildrenMortalityRate,exact normalised name; equation comparison,False
+6,GrowToPreschool,flow,Infants/DurationPreschool,People/Month,,,not present by exact normalised name,False
+6,DurationPreschool,aux,11,Months,,,not present by exact normalised name,False
+6,ChildMortalityRate,aux,0.00221/12,People/Month,,,not present by exact normalised name,False
+6,Infants,stock,1092,People,Infants,InitialInfants,exact normalised name; equation comparison,False
+6,DyingInfants,flow,Infants*lMortalityRate_1y,People/Month,DyingInfants,Infants*InfantMortalityRate,exact normalised name; equation comparison,False
+6,GrowToInfant,flow,Neonates/DurationInfant,People/Month,GrowToInfant,Neonates/DurationNeonate,exact normalised name; equation comparison,False
+6,DurationInfant,aux,1,Months,DurationInfant,11,exact normalised name; equation comparison,False
+6,Neonates,stock,99,People,Neonates,InitialNeonates,exact normalised name; equation comparison,False
+6,NeonatesBeingBorn,flow,Number_of_newly_pregnant_women/12,People/Month,NeonatesBeingBorn, NumberOfNewlyPregnantWomen/dayspermonth,exact normalised name; equation comparison,False
+6,DyingNeonates,flow,Neonates*(NeonateMortalityRate_PE/12),People/Month,DyingNeonates,Neonates*NeonateMortalityRate,exact normalised name; equation comparison,False
+6,General fertility rate,aux,TFT/12,People/Month,GeneralFertilityRate,TFT/DurationReprod,exact normalised name; equation comparison,False
+6,NeonateMortalityRate,aux,0.026/12,People/Month,NeonateMortalityRate, IF UseProjectedInputs = 1 THEN NeonateMortalityRateProjected ELSE NeonateMortalityRateHistorical,exact normalised name; equation comparison,False
+6,Female reproductive adults,aux,ReproductiveAgeAdults*Fraction_of_reproductive_age_adults_female,People,FemaleReproductiveAdults,ReproductiveAgeAdults*FractionOfReproductiveAgeAdultsFemale,exact normalised name; equation comparison,False
+6,Fraction of reproductive age adults female,aux,0.5188,Unitless,FractionOfReproductiveAgeAdultsFemale,0.5,exact normalised name; equation comparison,False
+6,Number of newly pregnant women,aux,Female_reproductive_adults*General_fertility_rate,People,NumberOfNewlyPregnantWomen,FemaleReproductiveAdults * GeneralFertilityRate,exact normalised name; equation comparison,False
+6,Preschoolers,stock,3754,People,,,not present by exact normalised name,False
+6,DyingPreschoolers,flow,Preschoolers*FinalPreschoolerMortalyRate,People/Month,,,not present by exact normalised name,False
+6,GrowToChild,flow,Preschoolers/DurationChild,People/Month,,,not present by exact normalised name,False
+6,DurationChild,aux,4*12,Months,,,not present by exact normalised name,False
+6,fertilityRate2000 2024,aux,TIME,,,,not present by exact normalised name,False
+6,estimationFertilityRatePE,aux,TIME,,,,not present by exact normalised name,False
+6,lMortalityRate 1y,aux,0.04196,,,,not present by exact normalised name,False
+6,FinalPreschoolerMortalyRate,aux,0.00637/12,,,,not present by exact normalised name,False
+6,TFT,aux,TIME,,TFT,IF UseProjectedInputs = 1 THEN TFTProjected ELSE TFTHistorical,exact normalised name; equation comparison,False
+6,NeonateMortalityRate PE,aux,TIME,,,,not present by exact normalised name,False

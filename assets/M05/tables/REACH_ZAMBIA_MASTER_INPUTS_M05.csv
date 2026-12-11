@@ -1,0 +1,7 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,5,SEN_heat_absence_rate_pct_per_day,0.164271047227926,percent/Days,0.0,0.3285420944558521,"Original M05 heat coefficient 0.05 per process month; provisional reinterpretation, excludes duplicated dehydration/stress",provisional scenario,False
+Senanga,5,SEN_staff_return_days,7.0,Days,1.0,30.0,Analyst-selected temporary absence duration; no verified district absence series,provisional scenario,False
+Senanga,5,SEN_heat_productivity_loss_pct,20.0,percent,0.0,40.0,Original M05 heat productivity coefficient only; uncalibrated,provisional scenario,False
+Sinazongwe,5,SIN_heat_absence_rate_pct_per_day,0.164271047227926,percent/Days,0.0,0.3285420944558521,"Original M05 heat coefficient 0.05 per process month; provisional reinterpretation, excludes duplicated dehydration/stress",provisional scenario,False
+Sinazongwe,5,SIN_staff_return_days,7.0,Days,1.0,30.0,Analyst-selected temporary absence duration; no verified district absence series,provisional scenario,False
+Sinazongwe,5,SIN_heat_productivity_loss_pct,20.0,percent,0.0,40.0,Original M05 heat productivity coefficient only; uncalibrated,provisional scenario,False

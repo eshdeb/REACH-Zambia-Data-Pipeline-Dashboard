@@ -1,0 +1,13 @@
+district,variable,proxy_lower_pct,proxy_upper_pct,proxy_central_pct,source,limitation,classification
+Senanga,Power_Service_Availability,,,75.0,https://doi.org/10.1371/journal.pgph.0006090,Mean total electricity hours across 34 study facilities; not district/grid stock; use as effective service calibration target only,proxy / validation target; not approved
+Senanga,Communications_Integrity,,,95.0,https://www.unicef.org/zambia/media/686/file,"Mobile signal coverage, not temporal network reliability or climate damage",proxy / validation target; not approved
+Senanga,Clean_Water_Availability,,,83.0,Zambia National Health Compact (V04 benchmark),"Improved source coverage, not clean water uptime",proxy / validation target; not approved
+Senanga,Cold_Chain_Integrity,,,90.0,Zambia vaccine supply-chain assessment (V04 benchmark),Functional cold chain coverage proxy; not device integrity or uptime,proxy / validation target; not approved
+Sinazongwe,Power_Service_Availability,,,75.0,https://doi.org/10.1371/journal.pgph.0006090,Mean total electricity hours across 34 study facilities; not district/grid stock; use as effective service calibration target only,proxy / validation target; not approved
+Sinazongwe,Communications_Integrity,,,95.0,https://www.unicef.org/zambia/media/686/file,"Mobile signal coverage, not temporal network reliability or climate damage",proxy / validation target; not approved
+Sinazongwe,Clean_Water_Availability,,,83.0,Zambia National Health Compact (V04 benchmark),"Improved source coverage, not clean water uptime",proxy / validation target; not approved
+Sinazongwe,Cold_Chain_Integrity,,,90.0,Zambia vaccine supply-chain assessment (V04 benchmark),Functional cold chain coverage proxy; not device integrity or uptime,proxy / validation target; not approved
+Sinazongwe,Power_Service_Availability,46.666666666666664,86.66666666666667,,"DHO 2026–2028 plan, paragraph 368",Grid OR solar installation logical bounds; not operational uptime or backup capacity,proxy / validation target; not approved
+Sinazongwe,Clean_Water_Availability,,,100.0,Water sanitation and Energy.xlsx: 32/32,Reported functional/always available water; no quality or time-series evidence; survey not GIS denominator,proxy / validation target; not approved
+Sinazongwe,backup_readiness_fraction,,,70.533333,NSCA case mix proxy from V04,"Backup presence, not essential load fraction; not a direct input",proxy / validation target; not approved
+Sinazongwe,Cold_Chain_Integrity,,,76.766667,NSCA case mix proxy from V04,Cold storage present; fridge inventory conflict unresolved,proxy / validation target; not approved

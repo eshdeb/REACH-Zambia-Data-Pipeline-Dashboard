@@ -1,0 +1,53 @@
+district,variable,reference,unit,status,limitation,approved_for_import,decision
+Senanga,baselineallcauseattendance,18396.333333333332,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Senanga,monthlyANC1attendance,324.0,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Senanga,monthlyfacilitydeliveries,213.91666666666666,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Senanga,monthlyPNCattendance,198.58333333333334,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Senanga,monthlyunder1immunised,251.25,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,Penta3 activity proxy only; not full immunisation
+Senanga,anc1rate,96.9,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,coverage target not transition rate
+Senanga,anc3continuationratemonthly,83.4,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,ANC3+ coverage and ANC1+ descriptive; not longitudinal transition
+Senanga,facilitydeliveryratemonthly,80.6,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,replace with delivery location probability conditional on due births
+Senanga,pncratemonthly,73.5,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,PNC coverage target not monthly rate
+Senanga,ANC1,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,redefine as due cohort stock; no observed initial stock
+Senanga,ANC3,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,redefine as ANC continuation cohort; no observed initial stock
+Senanga,InstitutionalDeliveries,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"use flow of eligible births, not a stock of completed deliveries"
+Senanga,PNC,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,due postpartum cohort; no observed initial stock
+Senanga,FullyImmunizedUnder1,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer completion stock until joint histories available
+Senanga,FullyImmunizedUnder2,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer completion stock until joint histories available
+Senanga,timelinessofcareseeking,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,link to ABM measured delay; unresolved
+Senanga,willingnesstotravel,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,link to ABM; unresolved
+Senanga,perceivedimportanceofanctohouseholds,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Senanga,availabilityofoutreachhealthservices,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Senanga,perceivedimportanceofvaccinationtohouseholds,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Senanga,under1completionratemonthly,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Senanga,under2completionratemonthly,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Senanga,climatevisitperpersonmonth,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer unvalidated climate demand coefficient
+Senanga,homedeliverycomplicationrate,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer unvalidated complication pathway
+Senanga,effectivehealthworkerproductivity,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,link to M05 clinical FTE/capacity; unresolved
+Senanga,waitingtimesatfacility,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,ABM queue or matched demand and capacity; unresolved
+Sinazongwe,baselineallcauseattendance,16351.916666666666,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Sinazongwe,monthlyANC1attendance,546.4166666666666,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Sinazongwe,monthlyfacilitydeliveries,436.0833333333333,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Sinazongwe,monthlyPNCattendance,440.5833333333333,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,"retain evidence, review definition"
+Sinazongwe,monthlyunder1immunised,440.0833333333333,count/month,candidate observed activity only,Not latent demand; Penta3 not fully immunised; OPD not necessarily all-cause,False,Penta3 activity proxy only; not full immunisation
+Sinazongwe,anc1rate,98.4,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,coverage target not transition rate
+Sinazongwe,anc3continuationratemonthly,82.9,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,ANC3+ coverage and ANC1+ descriptive; not longitudinal transition
+Sinazongwe,facilitydeliveryratemonthly,91.4,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,replace with delivery location probability conditional on due births
+Sinazongwe,pncratemonthly,81.7,%,provincial contextual target only,Do not insert as transition rate; ANC3 vs ANC4 mismatch,False,PNC coverage target not monthly rate
+Sinazongwe,ANC1,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,redefine as due cohort stock; no observed initial stock
+Sinazongwe,ANC3,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,redefine as ANC continuation cohort; no observed initial stock
+Sinazongwe,InstitutionalDeliveries,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"use flow of eligible births, not a stock of completed deliveries"
+Sinazongwe,PNC,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,due postpartum cohort; no observed initial stock
+Sinazongwe,FullyImmunizedUnder1,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer completion stock until joint histories available
+Sinazongwe,FullyImmunizedUnder2,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer completion stock until joint histories available
+Sinazongwe,timelinessofcareseeking,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,link to ABM measured delay; unresolved
+Sinazongwe,willingnesstotravel,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,link to ABM; unresolved
+Sinazongwe,perceivedimportanceofanctohouseholds,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Sinazongwe,availabilityofoutreachhealthservices,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Sinazongwe,perceivedimportanceofvaccinationtohouseholds,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Sinazongwe,under1completionratemonthly,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Sinazongwe,under2completionratemonthly,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,"retain evidence, review definition"
+Sinazongwe,climatevisitperpersonmonth,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer unvalidated climate demand coefficient
+Sinazongwe,homedeliverycomplicationrate,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,defer unvalidated complication pathway
+Sinazongwe,effectivehealthworkerproductivity,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,link to M05 clinical FTE/capacity; unresolved
+Sinazongwe,waitingtimesatfacility,,review,unresolved,"Requires matching cohort, facility/ABM or M05 data; original default retained separately",False,ABM queue or matched demand and capacity; unresolved

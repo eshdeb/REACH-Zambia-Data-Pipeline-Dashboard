@@ -1,0 +1,26 @@
+url,locator,limitation,source_group
+https://thedocs.worldbank.org/en/doc/0273f33ab6ee48c5d842108b9b55c789-0140022025/related/National-Health-Compact-Zambia.pdf,p18,Access not uptime,V03 published benchmarks
+https://thedocs.worldbank.org/en/doc/0273f33ab6ee48c5d842108b9b55c789-0140022025/related/National-Health-Compact-Zambia.pdf,p18,Access not functionality,V03 published benchmarks
+https://thedocs.worldbank.org/en/doc/0273f33ab6ee48c5d842108b9b55c789-0140022025/related/National-Health-Compact-Zambia.pdf,p18,Not structural integrity,V03 published benchmarks
+https://www.unicef.org/zambia/media/686/file/Zambia-MDGi-baseline-health-facility-2015.pdf,executive summary,Cross-sectional functionality,V03 published benchmarks
+https://www.unicef.org/zambia/media/686/file/Zambia-MDGi-baseline-health-facility-2015.pdf,executive summary,Total downtime not individual repair duration,V03 published benchmarks
+https://www.unicef.org/zambia/media/686/file/Zambia-MDGi-baseline-health-facility-2015.pdf,executive summary,Coverage not uptime,V03 published benchmarks
+https://www.villagereach.org/wp-content/uploads/2018/02/ZambiaSupplyChainReport.pdf,p5,Facility readiness not equipment integrity,V03 published benchmarks
+https://www.ghsupplychain.net/sites/default/files/2024-12/Zambia%20NSCA%202024%20Report.pdf,"printed pp. 68–69, exhibits 68–69","Access, not time uptime",V03 published benchmarks
+https://www.ghsupplychain.net/sites/default/files/2024-12/Zambia%20NSCA%202024%20Report.pdf,"printed pp. 68–69, exhibits 68–69",Complement of reported absence; not load coverage,V03 published benchmarks
+https://www.ghsupplychain.net/sites/default/files/2024-12/Zambia%20NSCA%202024%20Report.pdf,"printed pp. 68–69, exhibits 68–69","Equipment access, not cold-chain integrity",V03 published benchmarks
+https://www.ghsupplychain.net/sites/default/files/2024-12/Zambia%20NSCA%202024%20Report.pdf,"printed pp. 68–69, exhibits 68–69","Storage monitoring, not climate-attributed failure",V03 published benchmarks
+https://www.ghsupplychain.net/sites/default/files/2024-12/Zambia%20NSCA%202024%20Report.pdf,"printed pp. 68–69, exhibits 68–69","Storage roof condition, not whole-facility structure",V03 published benchmarks
+https://documents1.worldbank.org/curated/en/495051559625589764/pdf/Zambia-Health-Sector-Public-Expenditure-Tracking-and-Quantitative-Service-Delivery-Survey.pdf,"printed p. 34, section 4.1.3",Not district uptime,V03 published benchmarks
+https://documents1.worldbank.org/curated/en/495051559625589764/pdf/Zambia-Health-Sector-Public-Expenditure-Tracking-and-Quantitative-Service-Delivery-Survey.pdf,"printed p. 34, section 4.1.3",Not backup load coverage,V03 published benchmarks
+https://documents1.worldbank.org/curated/en/495051559625589764/pdf/Zambia-Health-Sector-Public-Expenditure-Tracking-and-Quantitative-Service-Delivery-Survey.pdf,"printed p. 34, section 4.1.3",Conditional share,V03 published benchmarks
+https://publications.jrc.ec.europa.eu/repository/bitstream/JRC105688/global_flood_depth-damage_functions__10042017.pdf,Table 3-16,Not Zambia-specific; not structural integrity or functionality; residential buildings not hospitals,JRC transfer functions
+https://publications.jrc.ec.europa.eu/repository/bitstream/JRC105688/global_flood_depth-damage_functions__10042017.pdf,Table 3-1,Not Zambia-specific; not structural integrity or functionality; residential buildings not hospitals,JRC transfer functions
+https://transport-links.com/hvt-publications/final-report-decision-support-systems-for-resilient-strategic-transport-networks-in-low-income-countries/,paragraph on repair time in Kenya,Approximate share of assets; not fraction of stock deficit restored,Recovery literature
+https://transport-links.com/hvt-publications/final-report-decision-support-systems-for-resilient-strategic-transport-networks-in-low-income-countries/,same paragraph,Survey censoring and funding; no universal recovery time,Recovery literature
+https://doi.org/10.1111/jfr3.12746,searchable report text: less than one month,Category not mean or exact duration; full text retrieval blocked,Recovery literature
+https://doi.org/10.1016/j.trd.2017.06.020,Eq. 4; 300 mm closure rule,Vehicle speed not structural road integrity,Road functional disruption
+https://raw.githubusercontent.com/cloudtostreet/MODIS_GlobalFloodDatabase/main/data/gfd_qcdatabase_2019_08_01.csv,ID/Began/Ended for five events,"Regional event dates, not district duration",V05
+https://developers.google.com/earth-engine/datasets/catalog/GLOBAL_FLOOD_DB_MODIS_EVENTS_V1,Dataset description,Maximum extent / inundation duration distinct,V05
+https://www.unicef.org/zambia/media/686/file,Table 7 and text,Sample proxy; screenshot retrieval unavailable,V05
+https://doi.org/10.1371/journal.pgph.0006090,Results,"Published sample, search extract; not district-specific",V05

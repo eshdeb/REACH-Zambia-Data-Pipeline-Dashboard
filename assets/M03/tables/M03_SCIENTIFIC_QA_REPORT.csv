@@ -1,0 +1,16 @@
+check,status,detail
+model source resolved,PASS,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx
+60 model variables extracted,PASS,"{'aux': 46, 'flow': 11, 'stock': 3}"
+2024 archived council values match online table text,PASS,
+DHO grant narrative found,PASS,
+native hazard forcing preserved,PASS,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M02_V06_FINAL\M02_HISTORICAL_FORCING_NATIVE.csv
+compound driver nonzero,REVIEW,All zero requires M01 review
+unique master inputs,PASS,52
+all stocks nonnegative,PASS,
+adequacy bounded,PASS,
+financial balance residual,PASS,1.1641532182693481e-10
+zero shock creates no emergency need,PASS,
+unused model parameters,REVIEW,"referencecompoundstress, resultsbasedfinancingsupport, transportoroutreachsupport do not influence replay equations; review at integration"
+M02 linkage,REVIEW,M03 recovery funding adequacy generated separately; do not auto-import
+historical finance and emergency calibration,REVIEW,2024 budget fixed for exploratory historical forcing; no matched emergency disbursement series
+future forcing linkage,REVIEW,No verified future data supplied to this notebook

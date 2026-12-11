@@ -1,0 +1,13 @@
+district,event_class,overlap_HMIS_2014_2023,event_records
+Senanga,catalogue_heat_ge3d,False,34
+Senanga,catalogue_heat_ge3d,True,21
+Senanga,catalogue_short_heat,False,61
+Senanga,catalogue_short_heat,True,29
+Senanga,rainfall_proxy,False,200
+Senanga,rainfall_proxy,True,74
+Sinazongwe,catalogue_heat_ge3d,False,30
+Sinazongwe,catalogue_heat_ge3d,True,14
+Sinazongwe,catalogue_short_heat,False,51
+Sinazongwe,catalogue_short_heat,True,25
+Sinazongwe,rainfall_proxy,False,156
+Sinazongwe,rainfall_proxy,True,37

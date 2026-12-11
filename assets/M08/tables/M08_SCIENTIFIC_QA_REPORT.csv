@@ -1,0 +1,19 @@
+check,status,detail
+embedded checksums,PASS,12
+71 original variables,PASS,71
+26 constants mapped,PASS,26
+four survey facilities,PASS,4
+master keys unique,PASS,52
+historical records,PASS,31410
+issued forecasts,REVIEW,0 reviewed; not used in counterfactual simulation
+catalogue union Senanga,PASS,498 days
+preparedness bounds Senanga,PASS,
+catalogue union Sinazongwe,PASS,381 days
+preparedness bounds Sinazongwe,PASS,
+no warning zero preparedness,PASS,
+empirical intervention effects,REVIEW,No linked warning-action-health observations
+future SSP forcing,REVIEW,Not supplied
+physical flood and compound validation,REVIEW,Rainfall proxy; native compound zero requires review
+STELLA execution,REVIEW,Original model not run; daily alternative
+intervention costs,REVIEW,Not observed
+18 figure files,PASS,600 dpi requested

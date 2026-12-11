@@ -1,0 +1,13 @@
+district,indicator,train_n,holdout_n,rmse_baseline_log1p_daily,rmse_climate_log1p_daily,flood_days_coef,heat_days_coef,climate_improves_holdout,status
+Senanga,anc1,84,24,0.32016092426439674,0.3148341080415285,-0.007767262866166507,0.003944444115193287,True,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Senanga,anc4,84,24,0.5136160527126737,0.4938962618124172,-0.01989722264190142,0.014110577956438164,True,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Senanga,idelv,84,24,0.32124845976631194,0.3063169359231119,-0.010448721875225738,0.00875106020269854,True,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Senanga,opd_total,60,24,0.2726719760747894,0.2789547539378276,0.030735026298104765,-0.013928459359229478,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Senanga,penta3,84,24,0.4197117600299952,0.4108268265136405,-0.035826364575603904,0.012308475723876989,True,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Senanga,pnc48h,84,24,0.20077165184490942,0.20765931000983093,-0.031938671983743214,-0.002567360143588552,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Sinazongwe,anc1,96,24,0.27625156568185855,0.27978668879152924,0.006310426888034337,-0.003007627474277904,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Sinazongwe,anc4,96,24,0.6382973775521873,0.64599308441599,0.1219248546045827,0.008878842594142112,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Sinazongwe,idelv,96,24,0.29568548271808665,0.30055422138611815,0.0068521936054233845,-0.00479448524535055,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Sinazongwe,opd_total,72,24,0.20362502239381772,0.21566363514238113,0.0,0.011087255522080616,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Sinazongwe,penta3,96,24,0.28458430090963555,0.2892188022654723,0.018960147543849823,-0.002920550068368788,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"
+Sinazongwe,pnc48h,96,24,0.09635730702244842,0.09822693958915903,0.08621239418592866,-0.00413486452192912,False,"exploratory OLS association, no causal claim or calibration; >1 native index threshold diagnostic"

@@ -1,0 +1,632 @@
+module,latest_variable,type,latest_equation,latest_units,old_matching_variable,old_equation,comparison,equation_text_identical
+1,heatwave on,aux,1,dimensionless,heatwave on,1,exact normalised name; equation comparison,True
+1,flood on,aux,1,dimensionless,flood on,1,exact normalised name; equation comparison,True
+1,imported tmax c,aux,35,Celsius,imported tmax c,35,exact normalised name; equation comparison,True
+1,heatwaveintensity,aux,imported_heatseverity_tx95,dimensionless,heatwaveintensity,"MAX(0,(imported_tmax_c-ref_tmax_p95_obsbaseline)//MAX(ref_tmax_p95_obsbaseline,0.0001))",exact normalised name; equation comparison,False
+1,imported heattrigger tx95,aux,0,dimensionless,imported heattrigger tx95,0,exact normalised name; equation comparison,True
+1,increasestreak,flow,imported_heattrigger_tx95*heatwave_on,dimensionless,increasestreak,imported_heattrigger_tx95*heatwave_on,exact normalised name; equation comparison,True
+1,resetstreak,flow,(HeatwaveStreak/DT)*(1-imported_heattrigger_tx95*heatwave_on),dimensionless,resetstreak,HeatwaveStreak*(1-imported_heattrigger_tx95),exact normalised name; equation comparison,False
+1,imported heatwavestreak tx95 days,aux,0,days,imported heatwavestreak tx95 days,0,exact normalised name; equation comparison,True
+1,heatwaveduration,aux,imported_heatwavestreak_tx95_days*imported_heatwaveevent_tx95_3day*heatwave_on,days,heatwaveduration,"MAX(imported_heatwavestreak_tx95_days,HeatwaveStreak)",exact normalised name; equation comparison,False
+1,imported heatseverity tx95,aux,0,dimensionless,imported heatseverity tx95,0,exact normalised name; equation comparison,True
+1,heatwaveseverity,aux,heatwaveintensity,dimensionless,heatwaveseverity,"MAX(0,(imported_tmax_c-35)//35)",exact normalised name; equation comparison,False
+1,heatwaveaccumulation,flow,heatwaveseverity*imported_heatwaveevent_tx95_3day*heatwave_on*event_stress_rate,stress/Days,heatwaveaccumulation,heatwaveseverity*heatwave_on,exact normalised name; equation comparison,False
+1,heatwaverecovery,flow,HeatwaveStress*heatwaverecoveryrate*heat_recovery_modifier,stress/Days,heatwaverecovery,HeatwaveStress * heatwaverecoveryrate * heat_recovery_modifier,exact normalised name; equation comparison,False
+1,imported p mm day,aux,0,mm/day,imported p mm day,0,exact normalised name; equation comparison,True
+1,floodintensity,aux,imported_floodseverity_p95,dimensionless,floodintensity,"MAX(0,(imported_p_mm_day-ref_rain_p95_obsbaseline)/MAX(ref_rain_p95_obsbaseline,0.0001))",exact normalised name; equation comparison,False
+1,imported floodseverity combined,aux,0,dimensionless,imported floodseverity combined,0,exact normalised name; equation comparison,True
+1,floodseverity,aux,imported_floodseverity_combined,dimensionless,floodseverity," MAX(imported_floodseverity_combined,floodintensity)",exact normalised name; equation comparison,False
+1,imported floodtrigger any,aux,0,dimensionless,imported floodtrigger any,0,exact normalised name; equation comparison,True
+1,floodonset,flow,floodseverity*flood_on*imported_floodtrigger_any*event_stress_rate,stress/Days,floodonset,floodseverity * flood_on * imported_floodtrigger_any,exact normalised name; equation comparison,False
+1,floodrecoveryrate,aux,0.05,1/day,floodrecoveryrate,0.05,exact normalised name; equation comparison,True
+1,floodrecovery,flow,FloodStress*floodrecoveryrate*flood_recovery_modifier,stress/Days,floodrecovery,FloodStress * floodrecoveryrate * flood_recovery_modifier,exact normalised name; equation comparison,False
+1,imported compoundheatflood,aux,0,dimensionless,imported compoundheatflood,0,exact normalised name; equation comparison,True
+1,imported compoundseverity,aux,0,dimensionless,imported compoundseverity,0,exact normalised name; equation comparison,True
+1,compoundstressmultiplier,aux,1,dimensionless,compoundstressmultiplier,1+(imported_compoundseverity*compound_on),exact normalised name; equation comparison,False
+1,adjustedheatstress,aux,HeatwaveStress*compoundstressmultiplier,stress,adjustedheatstress,HeatwaveStress*compoundstressmultiplier,exact normalised name; equation comparison,True
+1,adjustedfloodstress,aux,FloodStress*compoundstressmultiplier,stress,adjustedfloodstress,FloodStress*compoundstressmultiplier,exact normalised name; equation comparison,True
+1,heat stress output,aux,adjustedheatstress,stress,heat stress output,adjustedheatstress,exact normalised name; equation comparison,True
+1,flood stress output,aux,adjustedfloodstress,stress,flood stress output,adjustedfloodstress,exact normalised name; equation comparison,True
+1,compound stress output,aux,imported_compoundseverity*compoundactive,dimensionless,compound stress output,imported_compoundseverity*compound_on,exact normalised name; equation comparison,False
+1,imported p 3day mm,aux,0,mm,imported p 3day mm,0,exact normalised name; equation comparison,True
+1,imported laggedrain 7d,aux,0,mm,imported laggedrain 7d,0,exact normalised name; equation comparison,True
+1,imported antecedentwetnessindex,aux,0.5,dimensionless,imported antecedentwetnessindex,0.5,exact normalised name; equation comparison,True
+1,imported heatwaveevent tx95 3day,aux,0,dimensionless,imported heatwaveevent tx95 3day,0,exact normalised name; equation comparison,True
+1,imported floodseverity p95,aux,0,dimensionless,imported floodseverity p95,0,exact normalised name; equation comparison,True
+1,imported floodseverity p3,aux,0,dimensionless,imported floodseverity p3,0,exact normalised name; equation comparison,True
+1,HeatwaveStreak,stock,0,days,HeatwaveStreak,0,exact normalised name; equation comparison,True
+1,HeatwaveStress,stock,0,stress,HeatwaveStress,0,exact normalised name; equation comparison,True
+1,FloodStress,stock,0,stress,FloodStress,0,exact normalised name; equation comparison,True
+1,isheatwaveactive,aux,imported_heatwaveevent_tx95_3day*heatwave_on,dimensionless,isheatwaveactive,IF (heatwaveduration > 0) THEN 1 ELSE 0,exact normalised name; equation comparison,False
+1,floodduration,aux,imported_flooddurationproxy_days*flood_on,days,floodduration,imported_flooddurationproxy_days,exact normalised name; equation comparison,False
+1,compoundactive,aux,imported_compoundheatflood*heatwave_on*flood_on*compound_on,dimensionless,compoundactive,imported_compoundheatflood*heatwave_on*flood_on*compound_on,exact normalised name; equation comparison,True
+1,display tmean c,aux,imported_tmean_c,Celsius,display tmean c,imported_tmean_c,exact normalised name; equation comparison,True
+1,display tmin c,aux,imported_tmin_c,Celsius,display tmin c,imported_tmin_c,exact normalised name; equation comparison,True
+1,display tmax c,aux,imported_tmax_c,Celsius,display tmax c,imported_tmax_c,exact normalised name; equation comparison,True
+1,display p mm day,aux,imported_p_mm_day,mm/day,display p mm day,imported_p_mm_day,exact normalised name; equation comparison,True
+1,display p 3day mm,aux,imported_p_3day_mm,mm,display p 3day mm,imported_p_3day_mm,exact normalised name; equation comparison,True
+1,display p 5day mm,aux,imported_p_5day_mm,mm,display p 5day mm,imported_p_5day_mm,exact normalised name; equation comparison,True
+1,display heatseverity,aux,heatwaveseverity,dimensionless,display heatseverity,heatwaveseverity,exact normalised name; equation comparison,True
+1,display floodseverity,aux,floodseverity,dimensionless,display floodseverity,floodseverity,exact normalised name; equation comparison,True
+1,display compoundseverity,aux,compound_stress_output,dimensionless,display compoundseverity,imported_compoundseverity,exact normalised name; equation comparison,False
+1,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dimensionless,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,True
+1,compoundhazardstressindex,aux,"MIN(1, MAX(0, compound_stress_output))",dimensionless,compoundhazardstressindex," MIN(1, MAX(0, compound_stress_output))",exact normalised name; equation comparison,False
+1,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dimensionless,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+1,referencefloodstress,aux,1,stress,referencefloodstress,1,exact normalised name; equation comparison,True
+1,referenceheatstress,aux,1,stress,referenceheatstress,1,exact normalised name; equation comparison,True
+1,monthlyfloodingstressindex,aux,"SMTH1(floodingstressindex, dayspermonth)",dimensionless,monthlyfloodingstressindex,"SMTH1(floodingstressindex, dayspermonth)",exact normalised name; equation comparison,True
+1,dayspermonth,aux,30.4375,Days,dayspermonth,30.4375,exact normalised name; equation comparison,True
+1,monthindex,aux,1+(TIME-1)/dayspermonth,dimensionless,monthindex,1 + (TIME - 1)/dayspermonth,exact normalised name; equation comparison,False
+1,monthlyheatwavestressindex,aux,"SMTH1(heatwavestressindex, dayspermonth)",dimensionless,monthlyheatwavestressindex,"SMTH1(heatwavestressindex, dayspermonth)",exact normalised name; equation comparison,True
+1,monthlycompoundhazardstressindex,aux,"SMTH1(compoundhazardstressindex, dayspermonth)",dimensionless,monthlycompoundhazardstressindex,"SMTH1(compoundhazardstressindex, dayspermonth)",exact normalised name; equation comparison,True
+1,event stress rate,aux,1,stress/Days,,,not present by exact normalised name,False
+1,ref baseline name,aux,1,dimensionless,ref baseline name,1,exact normalised name; equation comparison,True
+1,compound on,aux,1,dimensionless,compound on,1,exact normalised name; equation comparison,True
+1,imported floodtrigger p95,aux,0,dimensionless,imported floodtrigger p95,0,exact normalised name; equation comparison,True
+1,imported hotday 32c,aux,0,dimensionless,imported hotday 32c,0,exact normalised name; equation comparison,True
+1,imported heatwave cma extreme,aux,0,dimensionless,imported heatwave cma extreme,0,exact normalised name; equation comparison,True
+1,imported heatwaveevent\ntx95 5day,aux,0,dimensionless,imported heatwaveevent\ntx95 5day,0,exact normalised name; equation comparison,True
+1,ref rain p95 obsbaseline,aux,35,mm/day,ref rain p95 obsbaseline,35,exact normalised name; equation comparison,True
+1,imported floodtrigger severe,aux,0,dimensionless,imported floodtrigger severe,0,exact normalised name; equation comparison,True
+1,imported tmean c,aux,25,Celsius,imported tmean c,25,exact normalised name; equation comparison,True
+1,imported floodtrigger p5 95,aux,0,dimensionless,imported floodtrigger p5 95,0,exact normalised name; equation comparison,True
+1,imported heattrigger tx90,aux,0,dimensionless,imported heattrigger tx90,0,exact normalised name; equation comparison,True
+1,imported warmnight 20c,aux,0,dimensionless,imported warmnight 20c,0,exact normalised name; equation comparison,True
+1,imported p 5day mm,aux,0,mm,imported p 5day mm,0,exact normalised name; equation comparison,True
+1,imported floodtrigger p99,aux,0,dimensionless,imported floodtrigger p99,0,exact normalised name; equation comparison,True
+1,imported heatwave cma strong,aux,0,dimensionless,imported heatwave cma strong,0,exact normalised name; equation comparison,True
+1,imported hi c,aux,32,Celsius,imported hi c,32,exact normalised name; equation comparison,True
+1,imported dtr c,aux,10,Celsius,imported dtr c,10,exact normalised name; equation comparison,True
+1,heatwaverecoveryrate,aux,0.1,1/day,heatwaverecoveryrate,0.1,exact normalised name; equation comparison,True
+1,imported heattrigger tx99,aux,0,dimensionless,imported heattrigger tx99,0,exact normalised name; equation comparison,True
+1,imported laggedrain 14d,aux,0,mm,imported laggedrain 14d,0,exact normalised name; equation comparison,True
+1,imported rh percent,aux,50,percent,imported rh percent,50,exact normalised name; equation comparison,True
+1,heat recovery modifier,aux,1,dimensionless,heat recovery modifier,1,exact normalised name; equation comparison,True
+1,imported td c,aux,15,Celsius,imported td c,15,exact normalised name; equation comparison,True
+1,imported hotday 38c,aux,0,dimensionless,imported hotday 38c,0,exact normalised name; equation comparison,True
+1,imported tmin c,aux,20,Celsius,imported tmin c,20,exact normalised name; equation comparison,True
+1,flood recovery modifier,aux,1,dimensionless,flood recovery modifier,1,exact normalised name; equation comparison,True
+1,ref tmax p95 obsbaseline,aux,36.5,Celsius,ref tmax p95 obsbaseline,36.5,exact normalised name; equation comparison,True
+1,imported floodtrigger p3 95,aux,0,dimensionless,imported floodtrigger p3 95,0,exact normalised name; equation comparison,True
+1,imported p 14day mm,aux,0,mm,imported p 14day mm,0,exact normalised name; equation comparison,True
+1,imported p 7day mm,aux,0,mm,imported p 7day mm,0,exact normalised name; equation comparison,True
+1,imported hotday 35c,aux,0,dimensionless,imported hotday 35c,0,exact normalised name; equation comparison,True
+1,imported flooddurationproxy days,aux,0,days,imported flooddurationproxy days,0,exact normalised name; equation comparison,True
+1,selected district,aux,1,dimensionless,selected district,1,exact normalised name; equation comparison,True
+1,selected baseline,aux,1,dimensionless,selected baseline,1,exact normalised name; equation comparison,True
+1,selected climatemodel,aux,1,dimensionless,selected climatemodel,1,exact normalised name; equation comparison,True
+1,selected scenario,aux,1,dimensionless,selected scenario,1,exact normalised name; equation comparison,True
+2,flood stress output,aux,0,stress,flood stress output,adjustedfloodstress,exact normalised name; equation comparison,False
+2,heat stress output,aux,0,stress,heat stress output,adjustedheatstress,exact normalised name; equation comparison,False
+2,compound stress output,aux,0,dimensionless,compound stress output,imported_compoundseverity*compound_on,exact normalised name; equation comparison,False
+2,recovery funding adequacy,aux,1,dimensionless,,,not present by exact normalised name,False
+2,standard integrity baseline,aux,100,percent,,,not present by exact normalised name,False
+2,full power baseline,aux,1,dimensionless,,,not present by exact normalised name,False
+2,power susceptibility factor,aux,0.25,1/Days,,,not present by exact normalised name,False
+2,power service disruption rate,flow,"MAX(0, Power_Service_Availability * MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex)) * power_susceptibility_factor * (1 - early_warning_infrastructure_protection))",1/Days,,,not present by exact normalised name,False
+2,power restoration delay,aux,3,Days,,,not present by exact normalised name,False
+2,power service restoration rate,flow,"MAX(0, (full_power_baseline - Power_Service_Availability) * recovery_funding_adequacy // power_restoration_delay)",1/Days,,,not present by exact normalised name,False
+2,backup readiness fraction,aux,0,dimensionless,,,not present by exact normalised name,False
+2,effective electricity availability,aux,"MIN(1, MAX(0, Power_Service_Availability + (1 - Power_Service_Availability) * backup_readiness_fraction))",dimensionless,,,not present by exact normalised name,False
+2,road flood susceptibility,aux,0.00657077,1/Days,,,not present by exact normalised name,False
+2,road bridge damage rate,flow,"MAX(0, Road_Bridge_Integrity * floodingstressindex * road_flood_susceptibility * (1 - early_warning_infrastructure_protection))",percent/Days,,,not present by exact normalised name,False
+2,road restoration delay,aux,182.625,Days,,,not present by exact normalised name,False
+2,road bridge restoration rate,flow,"MAX(0, (standard_integrity_baseline - Road_Bridge_Integrity) * recovery_funding_adequacy // road_restoration_delay)",percent/Days,,,not present by exact normalised name,False
+2,water power dependency,aux,0.5,dimensionless,,,not present by exact normalised name,False
+2,water vulnerability factor,aux,0.0059137,1/Days,,,not present by exact normalised name,False
+2,water service disruption rate,flow,"MAX(0, Clean_Water_Availability * MIN(1, floodingstressindex + (1 - effective_electricity_availability) * water_power_dependency) * water_vulnerability_factor)",percent/Days,,,not present by exact normalised name,False
+2,water restoration delay,aux,182.625,Days,,,not present by exact normalised name,False
+2,water service restoration rate,flow,"MAX(0, (standard_integrity_baseline - Clean_Water_Availability) * recovery_funding_adequacy // water_restoration_delay)",percent/Days,,,not present by exact normalised name,False
+2,cold chain heat sensitivity,aux,0.4,dimensionless,,,not present by exact normalised name,False
+2,cold chain power dependency,aux,0.6,dimensionless,,,not present by exact normalised name,False
+2,cold chain disruption factor,aux,0.00492808,1/Days,,,not present by exact normalised name,False
+2,cold chain disruption rate,flow,"MAX(0, Cold_Chain_Integrity * MIN(1, heatwavestressindex * cold_chain_heat_sensitivity + (1 - effective_electricity_availability) * cold_chain_power_dependency) * cold_chain_disruption_factor)",percent/Days,,,not present by exact normalised name,False
+2,cold chain restoration delay,aux,121.75,Days,,,not present by exact normalised name,False
+2,cold chain restoration rate,flow,"MAX(0, (standard_integrity_baseline - Cold_Chain_Integrity) * recovery_funding_adequacy // cold_chain_restoration_delay)",percent/Days,,,not present by exact normalised name,False
+2,communications power dependency,aux,0.7,dimensionless,,,not present by exact normalised name,False
+2,communications disruption factor,aux,0.00328539,1/Days,,,not present by exact normalised name,False
+2,communications disruption rate,flow,"MAX(0, Communications_Integrity * MIN(1, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex)) * (1 - communications_power_dependency) + (1 - effective_electricity_availability) * communications_power_dependency) * communications_disruption_factor)",percent/Days,,,not present by exact normalised name,False
+2,communications restoration delay,aux,121.75,Days,,,not present by exact normalised name,False
+2,communications restoration rate,flow,"MAX(0, (standard_integrity_baseline - Communications_Integrity) * recovery_funding_adequacy // communications_restoration_delay)",percent/Days,,,not present by exact normalised name,False
+2,effective healthcare accessibility,aux,(Road_Bridge_Integrity // standard_integrity_baseline) * (Health_Facility_Structural_Integrity // standard_integrity_baseline),dimensionless,,,not present by exact normalised name,False
+2,healthcare operational capacity,aux,effective_healthcare_accessibility * (Clean_Water_Availability // standard_integrity_baseline) * (Cold_Chain_Integrity // standard_integrity_baseline) * effective_electricity_availability,dimensionless,,,not present by exact normalised name,False
+2,Power Service Availability,stock,1,dimensionless,,,not present by exact normalised name,False
+2,Road Bridge Integrity,stock,0,percent,RoadBridgeIntegrity,100,exact normalised name; equation comparison,False
+2,Clean Water Availability,stock,100,percent,CleanWaterAvailability,100,exact normalised name; equation comparison,True
+2,Cold Chain Integrity,stock,100,percent,ColdChainIntegrity,100,exact normalised name; equation comparison,True
+2,Communications Integrity,stock,100,percent,CommunicationsIntegrity,100,exact normalised name; equation comparison,True
+2,mapped road length,aux,2608.536,kilometres,,,not present by exact normalised name,False
+2,mapped facility count,aux,19,facilities,,,not present by exact normalised name,False
+2,road integrity weighted km,aux,mapped_road_length * Road_Bridge_Integrity // standard_integrity_baseline,kilometres,,,not present by exact normalised name,False
+2,facility integrity weighted count,aux,mapped_facility_count * Health_Facility_Structural_Integrity // standard_integrity_baseline,facilities,,,not present by exact normalised name,False
+2,early warning infrastructure protection,aux,0,dimensionless,earlywarninginfrastructureprotection,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,False
+2,road accessibility,aux,Road_Bridge_Integrity // standard_integrity_baseline,dimensionless,roadaccessibility,"MIN(1, MAX(0, RoadBridgeIntegrity/100))",exact normalised name; equation comparison,False
+2,ability to access facility,aux,effective_healthcare_accessibility,dimensionless,abilitytoaccessfacility,"MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))",exact normalised name; equation comparison,False
+2,medicines deliveries to facilities,aux,Road_Bridge_Integrity // standard_integrity_baseline,dimensionless,medicinesdeliveriestofacilities,"MIN(1, MAX(0, (RoadBridgeIntegrity + ColdChainIntegrity + CommunicationsIntegrity)/300))",exact normalised name; equation comparison,False
+2,clinic opening hours,aux,effective_electricity_availability,dimensionless,clinicopeninghours,"MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))",exact normalised name; equation comparison,False
+2,infrastructure availability access index,aux,healthcare_operational_capacity,dimensionless,,,not present by exact normalised name,False
+2,health facility restoration rate,flow,"MAX(0, (standard_integrity_baseline - Health_Facility_Structural_Integrity) * recovery_funding_adequacy // facility_restoration_delay)",percent/Days,,,not present by exact normalised name,False
+2,health facility damage rate,flow,"MAX(0, Health_Facility_Structural_Integrity * MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex)) * facility_damage_susceptibility * (1 - early_warning_infrastructure_protection))",percent/Days,,,not present by exact normalised name,False
+2,Health Facility Structural Integrity,stock,100,percent,HealthFacilityStructuralIntegrity,100,exact normalised name; equation comparison,True
+2,facility restoration delay,aux,273.9375,Days,,,not present by exact normalised name,False
+2,facility damage susceptibility,aux,0.00394246,1/Days,,,not present by exact normalised name,False
+2,referencefloodstress,aux,1,stress,referencefloodstress,1,exact normalised name; equation comparison,True
+2,referenceheatstress,aux,1,stress,referenceheatstress,1,exact normalised name; equation comparison,True
+2,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output // referencefloodstress))",dimensionless,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,False
+2,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output // referenceheatstress))",dimensionless,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,False
+2,compoundhazardstressindex,aux,"MIN(1, MAX(0, compound_stress_output))",dimensionless,compoundhazardstressindex," MIN(1, MAX(0, compound_stress_output))",exact normalised name; equation comparison,False
+3,flood stress output,aux,0,stress,flood stress output,adjustedfloodstress,exact normalised name; equation comparison,False
+3,heat stress output,aux,0,stress,heat stress output,adjustedheatstress,exact normalised name; equation comparison,False
+3,compound stress output,aux,0,dmnl,compound stress output,imported_compoundseverity*compound_on,exact normalised name; equation comparison,False
+3,referencefloodstress,aux,1,stress,referencefloodstress,1,exact normalised name; equation comparison,True
+3,referenceheatstress,aux,1,stress,referenceheatstress,1,exact normalised name; equation comparison,True
+3,referencecompoundstress,aux,1,dmnl,,,not present by exact normalised name,False
+3,floodingstressindex,aux,"MIN(1,MAX(0,flood_stress_output/referencefloodstress))",dmnl,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,False
+3,heatwavestressindex,aux,"MIN(1,MAX(0,heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,False
+3,compoundhazardstressindex,aux,"MIN(1,MAX(0,compound_stress_output))",dmnl,compoundhazardstressindex," MIN(1, MAX(0, compound_stress_output))",exact normalised name; equation comparison,False
+3,climateeventpressure,aux,"MAX(floodingstressindex,MAX(heatwavestressindex,compoundhazardstressindex))",dmnl,climateeventpressure,"MIN(1, MAX(0, MAX(floodingstressindex, compoundhazardstressindex)))",exact normalised name; equation comparison,False
+3,localneedsidentified,aux,climateeventpressure,dmnl,localneedsidentified,"MIN(1, MAX(0, climateeventpressure))",exact normalised name; equation comparison,False
+3,dmmuneedsassessmenttriggered,aux,localneedsidentified,dmnl,dmmuneedsassessmenttriggered,localneedsidentified,exact normalised name; equation comparison,True
+3,disasterdeclaration,aux,dmmuneedsassessmenttriggered,dmnl,disasterdeclaration,dmmuneedsassessmenttriggered,exact normalised name; equation comparison,True
+3,mohrequestforassistance,aux,disasterdeclaration,dmnl,mohrequestforassistance,disasterdeclaration,exact normalised name; equation comparison,True
+3,dayspermonth,aux,30.4375,Days/Month,dayspermonth,30.4375,exact normalised name; equation comparison,True
+3,funding release delay months,aux,2,Months,,,not present by exact normalised name,False
+3,fundingreleasedelay,aux,funding_release_delay_months*dayspermonth,Days,fundingreleasedelay,2,exact normalised name; equation comparison,False
+3,assessment time,aux,1,Days,,,not present by exact normalised name,False
+3,emergency assessment period,aux,dayspermonth*one_month,Days,,,not present by exact normalised name,False
+3,one month,aux,1,Months,,,not present by exact normalised name,False
+3,baselineemergencyfundingneed,aux,100000,ZMW,baselineemergencyfundingneed,100000,exact normalised name; equation comparison,True
+3,fundingmobilisationcapacity,aux,1,dmnl,fundingmobilisationcapacity,1,exact normalised name; equation comparison,True
+3,cd funding share,aux,0.2,dmnl,,,not present by exact normalised name,False
+3,ngo funding share,aux,0.3,dmnl,,,not present by exact normalised name,False
+3,government funding share,aux,1-cd_funding_share-ngo_funding_share,dmnl,,,not present by exact normalised name,False
+3,resultsbasedfinancingsupport,aux,0.2,dmnl,resultsbasedfinancingsupport,0.2,exact normalised name; equation comparison,True
+3,transportoroutreachsupport,aux,0.2,dmnl,transportoroutreachsupport,0.2,exact normalised name; equation comparison,True
+3,outreach spending fraction,aux,0.2,dmnl,,,not present by exact normalised name,False
+3,repairs spending fraction,aux,0.2,dmnl,,,not present by exact normalised name,False
+3,commodities spending fraction,aux,0.25,dmnl,,,not present by exact normalised name,False
+3,funding loss rate fraction,aux,0.05,dmnl,,,not present by exact normalised name,False
+3,facility operations spending fraction,aux,1-outreach_spending_fraction-repairs_spending_fraction-commodities_spending_fraction-funding_loss_rate_fraction,dmnl,,,not present by exact normalised name,False
+3,funding spending time,aux,fundingreleasedelay,Days,,,not present by exact normalised name,False
+3,routine annual health budget,aux,2577995,ZMW,,,not present by exact normalised name,False
+3,routine budget reference days,aux,366,Days,,,not present by exact normalised name,False
+3,routine budget release fraction,aux,1,dmnl,,,not present by exact normalised name,False
+3,routine funding demand,aux,routine_annual_health_budget/routine_budget_reference_days,ZMW/Day,,,not present by exact normalised name,False
+3,routine funding release,aux,"routine_funding_demand*MIN(1,MAX(0,routine_budget_release_fraction))",ZMW/Day,,,not present by exact normalised name,False
+3,routine funding adequacy,aux,"IF routine_funding_demand > 0 THEN MIN(1,MAX(0,routine_funding_release/routine_funding_demand)) ELSE 1",dmnl,,,not present by exact normalised name,False
+3,routine spending,aux,routine_funding_release,ZMW/Day,,,not present by exact normalised name,False
+3,outstanding emergency need,stock,0,ZMW,,,not present by exact normalised name,False
+3,approved funding pipeline,stock,0,ZMW,,,not present by exact normalised name,False
+3,availablemobilisedfunding,stock,0,ZMW,availablemobilisedfunding,0,exact normalised name; equation comparison,True
+3,new emergency need,flow,baselineemergencyfundingneed*mohrequestforassistance/emergency_assessment_period,ZMW/Day,,,not present by exact normalised name,False
+3,emergencyfundingneed,aux,outstanding_emergency_need,ZMW,emergencyfundingneed,"baselineemergencyfundingneed * localneedsidentified * MIN(1, MAX(0, 0.8*climateeventpressure + 0.2*heatwavestressindex))",exact normalised name; equation comparison,False
+3,funding gap,aux,"MAX(0,emergencyfundingneed/(1-funding_loss_rate_fraction)-availablemobilisedfunding-approved_funding_pipeline)",ZMW,,,not present by exact normalised name,False
+3,approved funding requests,flow,"funding_gap*MIN(1,MAX(0,fundingmobilisationcapacity))/assessment_time",ZMW/Day,,,not present by exact normalised name,False
+3,governmentfundingrelease,flow,approved_funding_pipeline*government_funding_share/fundingreleasedelay,ZMW/Day,governmentfundingrelease,"MAX(0, mohrequestforassistance*emergencyfundingneed*fundingmobilisationcapacity/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,cdfundingrelease,flow,approved_funding_pipeline*cd_funding_share/fundingreleasedelay,ZMW/Day,cdfundingrelease,"MAX(0, localneedsidentified*0.2*emergencyfundingneed/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,ngofundingrelease,flow,approved_funding_pipeline*ngo_funding_share/fundingreleasedelay,ZMW/Day,ngofundingrelease,"MAX(0, dmmuneedsassessmenttriggered*0.3*emergencyfundingneed/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,gross emergency withdrawal,aux,"MIN(availablemobilisedfunding,emergencyfundingneed/(1-funding_loss_rate_fraction))/funding_spending_time",ZMW/Day,,,not present by exact normalised name,False
+3,spendingonfacilityoperations,flow,gross_emergency_withdrawal*facility_operations_spending_fraction,ZMW/Day,spendingonfacilityoperations,"MAX(0, 0.30*fundingadequacyindex*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,spendingonoutreachsupport,flow,gross_emergency_withdrawal*outreach_spending_fraction,ZMW/Day,spendingonoutreachsupport,"MAX(0, 0.20*availablemobilisedfunding*((fundingadequacyindex+resultsbasedfinancingsupport+transportoroutreachsupport)/3)/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,spendingonrepairs,flow,gross_emergency_withdrawal*repairs_spending_fraction,ZMW/Day,spendingonrepairs,"MAX(0, 0.20*localneedsidentified*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,spendingoncommodities,flow,gross_emergency_withdrawal*commodities_spending_fraction,ZMW/Day,spendingoncommodities,"MAX(0, 0.25*fundingadequacyindex*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,fundinglossordelay,flow,gross_emergency_withdrawal*funding_loss_rate_fraction,ZMW/Day,fundinglossordelay,"MAX(0, 0.05*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,fulfilled emergency need,flow,spendingonfacilityoperations+spendingonoutreachsupport+spendingonrepairs+spendingoncommodities,ZMW/Day,,,not present by exact normalised name,False
+3,required emergency repair spending,aux,emergencyfundingneed*repairs_spending_fraction/((1-funding_loss_rate_fraction)*funding_spending_time),ZMW/Day,,,not present by exact normalised name,False
+3,fundingadequacyindex,aux,"IF required_emergency_repair_spending > 0 THEN MIN(1,MAX(0,spendingonrepairs/required_emergency_repair_spending)) ELSE routine_funding_adequacy",dmnl,fundingadequacyindex,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",exact normalised name; equation comparison,False
+3,recovery funding adequacy,aux,fundingadequacyindex,dmnl,,,not present by exact normalised name,False
+4,dayspermonth,aux,30.4375,Days/Month,dayspermonth,30.4375,exact normalised name; equation comparison,True
+4,roadaccessibility,aux,"MIN(1, MAX(0, RoadBridgeIntegrity/100))",dimensionless,roadaccessibility,"MIN(1, MAX(0, RoadBridgeIntegrity/100))",exact normalised name; equation comparison,True
+4,ColdChainIntegrity,stock,100,percent,ColdChainIntegrity,100,exact normalised name; equation comparison,True
+4,fundingadequacyindex,aux,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",dmnl,fundingadequacyindex,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",exact normalised name; equation comparison,True
+4,ordersintransit,stock,0,CommodityUnits,ordersintransit,0,exact normalised name; equation comparison,True
+4,drugstockatfacilitylevel,stock,200,CommodityUnits,drugstockatfacilitylevel,200,exact normalised name; equation comparison,True
+4,equipmentstockatfacilitylevel,stock,160,CommodityUnits,equipmentstockatfacilitylevel,160,exact normalised name; equation comparison,True
+4,viablevaccinedosesfacilitylevel,stock,240,CommodityUnits,viablevaccinedosesfacilitylevel,240,exact normalised name; equation comparison,True
+4,expiredwastedcommodities,stock,0,CommodityUnits,expiredwastedcommodities,0,exact normalised name; equation comparison,True
+4,commodityorderingrate,flow,"MAX(0, (((monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement)/dayspermonth) + ordergap/(deliverydelay*dayspermonth))*procurementcapacity*fundingavailability*emergencybufferpolicy)",CommodityUnits/Months,commodityorderingrate,"MAX(0, (((monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement)/dayspermonth) + ordergap/(deliverydelay*dayspermonth))*procurementcapacity*fundingavailability*emergencybufferpolicy)",exact normalised name; equation comparison,True
+4,drugdeliveryrate,flow,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlydrugrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0",CommodityUnits/Months,drugdeliveryrate,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlydrugrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0",exact normalised name; equation comparison,True
+4,equipmentdeliveryrate,flow,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyequipmentrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0",CommodityUnits/Months,equipmentdeliveryrate,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyequipmentrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0",exact normalised name; equation comparison,True
+4,vaccinedeliveryrate,flow,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyvaccinerequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*vaccineviabilityindex) ELSE 0",CommodityUnits/Months,vaccinedeliveryrate,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyvaccinerequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*vaccineviabilityindex) ELSE 0",exact normalised name; equation comparison,True
+4,druguseforservices,flow,"MIN(monthlydrugrequirement, drugstockatfacilitylevel/deliverydelay)",CommodityUnits/Months,druguseforservices,"MIN(monthlydrugrequirement, drugstockatfacilitylevel/deliverydelay)",exact normalised name; equation comparison,True
+4,equipmentuseforservices,flow,"MIN(monthlyequipmentrequirement, equipmentstockatfacilitylevel/deliverydelay)",CommodityUnits/Months,equipmentuseforservices,"MIN(monthlyequipmentrequirement, equipmentstockatfacilitylevel/deliverydelay)",exact normalised name; equation comparison,True
+4,vaccineuseforimmunisation,flow,"MIN(monthlyvaccinerequirement, viablevaccinedosesfacilitylevel/deliverydelay)",CommodityUnits/Months,vaccineuseforimmunisation,"MIN(monthlyvaccinerequirement, viablevaccinedosesfacilitylevel/deliverydelay)",exact normalised name; equation comparison,True
+4,drugexpirywastage,flow,"MAX(0, 0.02*drugstockatfacilitylevel/deliverydelay)",CommodityUnits/Months,drugexpirywastage,"MAX(0, 0.02*drugstockatfacilitylevel/deliverydelay)",exact normalised name; equation comparison,True
+4,equipmentdamageorloss,flow,"MAX(0, 0.01*equipmentstockatfacilitylevel/deliverydelay)",CommodityUnits/Months,equipmentdamageorloss,"MAX(0, 0.01*equipmentstockatfacilitylevel/deliverydelay)",exact normalised name; equation comparison,True
+4,vaccinewastage,flow,"MAX(0, MIN(1, 0.03 + (1-vaccineviabilityindex))*viablevaccinedosesfacilitylevel/deliverydelay)",CommodityUnits/Months,vaccinewastage,"MAX(0, MIN(1, 0.03 + (1-vaccineviabilityindex))*viablevaccinedosesfacilitylevel/deliverydelay)",exact normalised name; equation comparison,True
+4,targetdrugstock,aux,200,CommodityUnits,targetdrugstock,200,exact normalised name; equation comparison,True
+4,targetequipmentstock,aux,160,CommodityUnits,targetequipmentstock,160,exact normalised name; equation comparison,True
+4,targetvaccinestock,aux,240,CommodityUnits,targetvaccinestock,240,exact normalised name; equation comparison,True
+4,monthlydrugrequirement,aux,100,CommodityUnits/Months,monthlydrugrequirement,100,exact normalised name; equation comparison,True
+4,monthlyequipmentrequirement,aux,80,CommodityUnits/Months,monthlyequipmentrequirement,80,exact normalised name; equation comparison,True
+4,monthlyvaccinerequirement,aux,120,CommodityUnits/Months,monthlyvaccinerequirement,120,exact normalised name; equation comparison,True
+4,ordergap,aux,"MAX(0, targetdrugstock + targetequipmentstock + targetvaccinestock - drugstockatfacilitylevel - equipmentstockatfacilitylevel - viablevaccinedosesfacilitylevel)",CommodityUnits,ordergap,"MAX(0, targetdrugstock + targetequipmentstock + targetvaccinestock - drugstockatfacilitylevel - equipmentstockatfacilitylevel - viablevaccinedosesfacilitylevel)",exact normalised name; equation comparison,True
+4,deliverydelay,aux,2,Days,deliverydelay,2,exact normalised name; equation comparison,True
+4,procurementcapacity,aux,1,dmnl,procurementcapacity,1,exact normalised name; equation comparison,True
+4,fundingavailability,aux,"MIN(1, MAX(0, fundingadequacyindex))",dmnl,fundingavailability,"MIN(1, MAX(0, fundingadequacyindex))",exact normalised name; equation comparison,True
+4,emergencybufferpolicy,aux,1,dmnl,emergencybufferpolicy,1,exact normalised name; equation comparison,True
+4,supplydisruptionindex,aux,"MIN(1, MAX(0, 1-roadaccessibility))",dmnl,supplydisruptionindex,"MIN(1, MAX(0, 1-roadaccessibility))",exact normalised name; equation comparison,True
+4,costofrelayingdrugsandequipment,aux,"MIN(1, MAX(0, supplydisruptionindex))",dmnl,costofrelayingdrugsandequipment,"MIN(1, MAX(0, supplydisruptionindex))",exact normalised name; equation comparison,True
+4,coldchaininfrast\nructureprovision,aux,1,dmnl,coldchaininfrast\nructureprovision,1,exact normalised name; equation comparison,True
+4,coldchainintegrity 1,aux,"MIN(1, MAX(0, coldchaininfrast_ructureprovision))",dmnl,coldchainintegrity 1,"MIN(1, MAX(0, coldchaininfrast_ructureprovision))",exact normalised name; equation comparison,True
+4,vaccineviabilityindex,aux,"MIN(1, MAX(0, ColdChainIntegrity/100))",dmnl,vaccineviabilityindex,"MIN(1, MAX(0, ColdChainIntegrity/100))",exact normalised name; equation comparison,True
+4,commodityavailabilityindex,aux,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",dmnl,commodityavailabilityindex,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",exact normalised name; equation comparison,True
+4,inventorycoverageratio,aux,commodityavailabilityindex,dmnl,inventorycoverageratio,commodityavailabilityindex,exact normalised name; equation comparison,True
+4,stockoutpressure,aux,"MAX(0, 1-commodityavailabilityindex)",dmnl,stockoutpressure,"MAX(0, 1-commodityavailabilityindex)",exact normalised name; equation comparison,True
+4,patientperceiveddrugstock,aux,"MAX(0, MIN(1, 1-stockoutpressure))",dmnl,patientperceiveddrugstock,"MAX(0, MIN(1, 1-stockoutpressure))",exact normalised name; equation comparison,True
+5,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+5,dayspermonth,aux,30.4375,Days/Month,dayspermonth,30.4375,exact normalised name; equation comparison,True
+5,clinicopeninghours,aux,"MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))",dimensionless,clinicopeninghours,"MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))",exact normalised name; equation comparison,True
+5,fundingadequacyindex,aux,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",dmnl,fundingadequacyindex,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",exact normalised name; equation comparison,True
+5,availablehealthworkers,stock,20,HealthWorkers,availablehealthworkers,20,exact normalised name; equation comparison,True
+5,accumulatedworkstress,stock,0,dmnl,accumulatedworkstress,0,exact normalised name; equation comparison,True
+5,staffrecruitmentrate,flow,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",HealthWorkers/Months,staffrecruitmentrate,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",exact normalised name; equation comparison,True
+5,staffreturnrate,flow,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",HealthWorkers/Months,staffreturnrate,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",exact normalised name; equation comparison,True
+5,staffabsenteerate,flow,"MAX(0, availablehealthworkers*(0.01 + 0.05*heatwave + 0.04*dehydration + 0.04*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",HealthWorkers/Months,staffabsenteerate,"MAX(0, availablehealthworkers*(0.01 + 0.05*heatwave + 0.04*dehydration + 0.04*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",exact normalised name; equation comparison,True
+5,staffattritionrate,flow,"MAX(0, availablehealthworkers*(0.002 + 0.005*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",HealthWorkers/Months,staffattritionrate,"MAX(0, availablehealthworkers*(0.002 + 0.005*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",exact normalised name; equation comparison,True
+5,workstressaccumulationrate,flow,"MAX(0, (0.4*workloadpressure + 0.3*heatwave + 0.3*riskofdehydration)*(1-accumulatedworkstress)/(workstressrecoverytime*dayspermonth))",Per Month,workstressaccumulationrate,"MAX(0, (0.4*workloadpressure + 0.3*heatwave + 0.3*riskofdehydration)*(1-accumulatedworkstress)/(workstressrecoverytime*dayspermonth))",exact normalised name; equation comparison,True
+5,workstressrecoveryrate,flow,"MAX(0, accumulatedworkstress/(workstressrecoverytime*dayspermonth))",Per Month,workstressrecoveryrate,"MAX(0, accumulatedworkstress/(workstressrecoverytime*dayspermonth))",exact normalised name; equation comparison,True
+5,numberofhealthcareworkersatdistrictlevel,aux,20,HealthWorkers,numberofhealthcareworkersatdistrictlevel,20,exact normalised name; equation comparison,True
+5,healthfacilityattendancesallcause,aux,"MAX(0,
+backgroundattendance
++ mchservicedemandfrompopulation
++ climateextraattendances
++ monthlycomplicationreturnvisits)",Visits/Months,healthfacilityattendancesallcause,"MAX(0,
+backgroundattendance
++ mchservicedemandfrompopulation
++ climateextraattendances
++ monthlycomplicationreturnvisits)",exact normalised name; equation comparison,True
+5,heatwave,aux,"MIN(1, MAX(0, heatwavestressindex))",dmnl,heatwave,"MIN(1, MAX(0, heatwavestressindex))",exact normalised name; equation comparison,True
+5,dehydration,aux,riskofdehydration,dmnl,dehydration,riskofdehydration,exact normalised name; equation comparison,True
+5,riskofdehydration,aux,heatwave,dmnl,riskofdehydration,heatwave,exact normalised name; equation comparison,True
+5,fundingstaffsupport,aux,"MIN(1, MAX(0, fundingadequacyindex))",dmnl,fundingstaffsupport,"MIN(1, MAX(0, fundingadequacyindex))",exact normalised name; equation comparison,True
+5,healthworkerworkload,aux,IF availablehealthworkers*healthworkerproductivity > 0 THEN healthfacilityattendancesallcause/(availablehealthworkers*healthworkerproductivity) ELSE 999,dimensionless,healthworkerworkload,IF availablehealthworkers*healthworkerproductivity > 0 THEN healthfacilityattendancesallcause/(availablehealthworkers*healthworkerproductivity) ELSE 999,exact normalised name; equation comparison,True
+5,workloadpressure,aux,"MIN(1, healthworkerworkload/monthlyvisitsperworker)",dmnl,workloadpressure,"MIN(1, healthworkerworkload/monthlyvisitsperworker)",exact normalised name; equation comparison,True
+5,healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,healthworkerproductivity,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",exact normalised name; equation comparison,True
+5,effectiveconsultationcapacity,aux,availablehealthworkers*healthworkerproductivity*clinicopeninghours*monthlyvisitsperworker,Visits/Months,effectiveconsultationcapacity,availablehealthworkers*healthworkerproductivity*clinicopeninghours*monthlyvisitsperworker,exact normalised name; equation comparison,True
+5,waitingtimesatfacility,aux,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",dmnl,waitingtimesatfacility,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",exact normalised name; equation comparison,True
+5,absenteeismpressure,aux,"MIN(1, staffabsenteerate/MAX(1, availablehealthworkers))",dmnl,absenteeismpressure,"MIN(1, staffabsenteerate/MAX(1, availablehealthworkers))",exact normalised name; equation comparison,True
+5,patientperceivedhealthworkermotivation,aux,"MAX(0, MIN(1, staffmotivationindex*healthworkerproductivity*(1-0.5*accumulatedworkstress)))",dmnl,patientperceivedhealthworkermotivation,"MAX(0, MIN(1, staffmotivationindex*healthworkerproductivity*(1-0.5*accumulatedworkstress)))",exact normalised name; equation comparison,True
+5,staffmotivationindex,aux,1,dmnl,staffmotivationindex,1,exact normalised name; equation comparison,True
+5,workstressrecoverytime,aux,3,Months,workstressrecoverytime,3,exact normalised name; equation comparison,True
+5,staffadjustmenttime,aux,6,Months,staffadjustmenttime,6,exact normalised name; equation comparison,True
+5,staffprocesscycle,aux,1,Months,staffprocesscycle,1,exact normalised name; equation comparison,True
+5,monthlyvisitsperworker,aux,60,Visits/HealthWorkers/Months,monthlyvisitsperworker,60,exact normalised name; equation comparison,True
+5,baselineallcauseattendance,aux,800,,baselineallcauseattendance,800,exact normalised name; equation comparison,True
+5,backgroundattendance,aux,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",,backgroundattendance,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",exact normalised name; equation comparison,True
+5,climateextraattendances,aux,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,,climateextraattendances,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,exact normalised name; equation comparison,True
+5,initialscheduledmchattendance,aux,100,,initialscheduledmchattendance,100,exact normalised name; equation comparison,True
+5,baselinenonmchattendance,aux,"MAX(0, baselineallcauseattendance - initialscheduledmchattendance)",,baselinenonmchattendance,"MAX(0, baselineallcauseattendance - initialscheduledmchattendance)",exact normalised name; equation comparison,True
+5,mchservicedemandfrompopulation,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,mchservicedemandfrompopulation,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",exact normalised name; equation comparison,True
+5,monthlycomplicationreturnvisits,aux,0,,monthlycomplicationreturnvisits,0,exact normalised name; equation comparison,True
+6,AdultsAbove50,stock,8709,People,,,not present by exact normalised name,False
+6,GrowAbove50,flow,ReproductiveAgeAdults/DurationAdultAbove50,People/Month,,,not present by exact normalised name,False
+6,DyingAbove50,flow,AdultsAbove50*Above50MortalityRate,People/Month,,,not present by exact normalised name,False
+6,DurationAdultAbove50,aux,35*12,Months,,,not present by exact normalised name,False
+6,Above50MortalityRate,aux,0.03716/12,People/Month,,,not present by exact normalised name,False
+6,ReproductiveAgeAdults,stock,28290,People,ReproductiveAgeAdults,InitialReproductiveAgeAdults,exact normalised name; equation comparison,False
+6,GrowtoReproductiveAge,flow,Children/DurationReprod,People/Month,GrowtoReproductiveAge,Children/DurationChildren,exact normalised name; equation comparison,False
+6,DyingReprodPeople,flow,ReproductiveAgeAdults*ReprodAgeMortalityRate,People/Month,,,not present by exact normalised name,False
+6,DurationReprod,aux,10*12,Months,DurationReprod,360,exact normalised name; equation comparison,False
+6,ReprodAgeMortalityRate,aux,0.00365/12,People/Month,ReprodAgeMortalityRate, IF UseProjectedInputs = 1 THEN ReprodAgeMortalityRateProjected ELSE ReprodAgeMortalityRateHistorical,exact normalised name; equation comparison,False
+6,Children,stock,12608,People,Children,InitialChildren,exact normalised name; equation comparison,False
+6,DyingChildren,flow,Children*ChildMortalityRate,People/Month,DyingChildren,Children*ChildrenMortalityRate,exact normalised name; equation comparison,False
+6,GrowToPreschool,flow,Infants/DurationPreschool,People/Month,,,not present by exact normalised name,False
+6,DurationPreschool,aux,11,Months,,,not present by exact normalised name,False
+6,ChildMortalityRate,aux,0.00221/12,People/Month,,,not present by exact normalised name,False
+6,Infants,stock,1092,People,Infants,InitialInfants,exact normalised name; equation comparison,False
+6,DyingInfants,flow,Infants*lMortalityRate_1y,People/Month,DyingInfants,Infants*InfantMortalityRate,exact normalised name; equation comparison,False
+6,GrowToInfant,flow,Neonates/DurationInfant,People/Month,GrowToInfant,Neonates/DurationNeonate,exact normalised name; equation comparison,False
+6,DurationInfant,aux,1,Months,DurationInfant,11,exact normalised name; equation comparison,False
+6,Neonates,stock,99,People,Neonates,InitialNeonates,exact normalised name; equation comparison,False
+6,NeonatesBeingBorn,flow,Number_of_newly_pregnant_women/12,People/Month,NeonatesBeingBorn, NumberOfNewlyPregnantWomen/dayspermonth,exact normalised name; equation comparison,False
+6,DyingNeonates,flow,Neonates*(NeonateMortalityRate_PE/12),People/Month,DyingNeonates,Neonates*NeonateMortalityRate,exact normalised name; equation comparison,False
+6,General fertility rate,aux,TFT/12,People/Month,GeneralFertilityRate,TFT/DurationReprod,exact normalised name; equation comparison,False
+6,NeonateMortalityRate,aux,0.026/12,People/Month,NeonateMortalityRate, IF UseProjectedInputs = 1 THEN NeonateMortalityRateProjected ELSE NeonateMortalityRateHistorical,exact normalised name; equation comparison,False
+6,Female reproductive adults,aux,ReproductiveAgeAdults*Fraction_of_reproductive_age_adults_female,People,FemaleReproductiveAdults,ReproductiveAgeAdults*FractionOfReproductiveAgeAdultsFemale,exact normalised name; equation comparison,False
+6,Fraction of reproductive age adults female,aux,0.5188,Unitless,FractionOfReproductiveAgeAdultsFemale,0.5,exact normalised name; equation comparison,False
+6,Number of newly pregnant women,aux,Female_reproductive_adults*General_fertility_rate,People,NumberOfNewlyPregnantWomen,FemaleReproductiveAdults * GeneralFertilityRate,exact normalised name; equation comparison,False
+6,Preschoolers,stock,3754,People,,,not present by exact normalised name,False
+6,DyingPreschoolers,flow,Preschoolers*FinalPreschoolerMortalyRate,People/Month,,,not present by exact normalised name,False
+6,GrowToChild,flow,Preschoolers/DurationChild,People/Month,,,not present by exact normalised name,False
+6,DurationChild,aux,4*12,Months,,,not present by exact normalised name,False
+6,fertilityRate2000 2024,aux,TIME,,,,not present by exact normalised name,False
+6,estimationFertilityRatePE,aux,TIME,,,,not present by exact normalised name,False
+6,lMortalityRate 1y,aux,0.04196,,,,not present by exact normalised name,False
+6,FinalPreschoolerMortalyRate,aux,0.00637/12,,,,not present by exact normalised name,False
+6,TFT,aux,TIME,,TFT,IF UseProjectedInputs = 1 THEN TFTProjected ELSE TFTHistorical,exact normalised name; equation comparison,False
+6,NeonateMortalityRate PE,aux,TIME,,,,not present by exact normalised name,False
+7,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dmnl,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,True
+7,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+7,dayspermonth,aux,30.4375,Days/Month,dayspermonth,30.4375,exact normalised name; equation comparison,True
+7,abilitytoaccessfacility,aux,"MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))",dimensionless,abilitytoaccessfacility,"MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))",exact normalised name; equation comparison,True
+7,infrastructureavai\nlabilityaccessindex,aux,(abilitytoaccessfacility+clinicopeninghours+medicinesdeliveriestofacilities+ColdChainIntegrity/100+CleanWaterAvailability/100+CommunicationsIntegrity/100)/6,dimensionless,infrastructureavai\nlabilityaccessindex,(abilitytoaccessfacility+clinicopeninghours+medicinesdeliveriestofacilities+ColdChainIntegrity/100+CleanWaterAvailability/100+CommunicationsIntegrity/100)/6,exact normalised name; equation comparison,True
+7,vaccineviabilityindex,aux,"MIN(1, MAX(0, ColdChainIntegrity/100))",dmnl,vaccineviabilityindex,"MIN(1, MAX(0, ColdChainIntegrity/100))",exact normalised name; equation comparison,True
+7,commodityavailabilityindex,aux,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",dmnl,commodityavailabilityindex,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",exact normalised name; equation comparison,True
+7,healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,healthworkerproductivity,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",exact normalised name; equation comparison,True
+7,waitingtimesatfacility,aux,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",dmnl,waitingtimesatfacility,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",exact normalised name; equation comparison,True
+7,Infants,stock,InitialInfants,People,Infants,InitialInfants,exact normalised name; equation comparison,True
+7,NumberOfNewlyPregnantWomen,aux,FemaleReproductiveAdults * GeneralFertilityRate,People/Month,NumberOfNewlyPregnantWomen,FemaleReproductiveAdults * GeneralFertilityRate,exact normalised name; equation comparison,True
+7,Toddlers,stock,InitialToddlers,People,Toddlers,InitialToddlers,exact normalised name; equation comparison,True
+7,Above45MortalityRateProjected,aux,0.0039263435,,Above45MortalityRateProjected,0.0039263435,exact normalised name; equation comparison,True
+7,TotalPopulation,aux, ObservedTotalPopulation,People,TotalPopulation, ObservedTotalPopulation,exact normalised name; equation comparison,True
+7,pregnantwomeninput,aux,NumberOfNewlyPregnantWomen/dayspermonth,People/Days,pregnantwomeninput,NumberOfNewlyPregnantWomen/dayspermonth,exact normalised name; equation comparison,True
+7,timelinessofcareseeking,aux,0.60,dmnl,timelinessofcareseeking,0.60,exact normalised name; equation comparison,True
+7,willingnesstotravel,aux,0.65,dmnl,willingnesstotravel,0.65,exact normalised name; equation comparison,True
+7,healthfacilityoperationsinput,aux,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",dmnl,healthfacilityoperationsinput,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",exact normalised name; equation comparison,True
+7,perceivedimportanceofanctohouseholds,aux,0.75,dmnl,perceivedimportanceofanctohouseholds,0.75,exact normalised name; equation comparison,True
+7,attendanc1,flow,pregnantwomeninput*anc1rate*ancserviceuptakeindex,People/Month,attendanc1,pregnantwomeninput*anc1rate*ancserviceuptakeindex,exact normalised name; equation comparison,True
+7,continuetoanc3,flow,ANC1*anc3continuationrate*maternalserviceuptakeindex,People/Month,continuetoanc3,ANC1*anc3continuationrate*maternalserviceuptakeindex,exact normalised name; equation comparison,True
+7,dropoutafteranc1,flow,ANC1*anc1dropoutrate*(1-maternalserviceuptakeindex),People/Month,dropoutafteranc1,ANC1*anc1dropoutrate*(1-maternalserviceuptakeindex),exact normalised name; equation comparison,True
+7,institutionaldeliveryflow,flow,ANC3*facilitydeliveryrate*maternalserviceuptakeindex,People/Month,institutionaldeliveryflow,ANC3*facilitydeliveryrate*maternalserviceuptakeindex,exact normalised name; equation comparison,True
+7,homedeliveryflow,flow,ANC3*homedeliveryrate*(1-maternalserviceuptakeindex),People/Month,homedeliveryflow,ANC3*homedeliveryrate*(1-maternalserviceuptakeindex),exact normalised name; equation comparison,True
+7,postnatalcareflow,flow,InstitutionalDeliveries*pncrate*maternalserviceuptakeindex,People/Month,postnatalcareflow,InstitutionalDeliveries*pncrate*maternalserviceuptakeindex,exact normalised name; equation comparison,True
+7,leavewithoutpnc,flow,InstitutionalDeliveries*leavewithoutpncrate*(1-maternalserviceuptakeindex),People/Month,leavewithoutpnc,InstitutionalDeliveries*leavewithoutpncrate*(1-maternalserviceuptakeindex),exact normalised name; equation comparison,True
+7,completepnc,flow,PNC*pnccompletionrate,People/Month,completepnc,PNC*pnccompletionrate,exact normalised name; equation comparison,True
+7,ancserviceuptakeindex,aux,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.15*willingnesstotravel)+(0.20*perceivedimportanceofanctohouseholds)+(0.15*healthfacilityoperationsinput)))",dmnl,ancserviceuptakeindex,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.15*willingnesstotravel)+(0.20*perceivedimportanceofanctohouseholds)+(0.15*healthfacilityoperationsinput)))",exact normalised name; equation comparison,True
+7,maternalserviceuptakeindex,aux,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex)+(0.50*healthfacilityoperationsinput)))",dmnl,maternalserviceuptakeindex,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex)+(0.50*healthfacilityoperationsinput)))",exact normalised name; equation comparison,True
+7,homedeliveries,aux,homedeliveryflow,people/month,homedeliveries,homedeliveryflow,exact normalised name; equation comparison,True
+7,anc1rate,aux,1,dmnl,anc1rate,1,exact normalised name; equation comparison,True
+7,anc3continuationrate,aux,anc3continuationratemonthly/dayspermonth,1/Days,anc3continuationrate,anc3continuationratemonthly/dayspermonth,exact normalised name; equation comparison,True
+7,anc1dropoutrate,aux,0.007/dayspermonth,1/Days,anc1dropoutrate,0.007/dayspermonth,exact normalised name; equation comparison,True
+7,facilitydeliveryrate,aux,facilitydeliveryratemonthly/dayspermonth,1/Days,facilitydeliveryrate,facilitydeliveryratemonthly/dayspermonth,exact normalised name; equation comparison,True
+7,homedeliveryrate,aux,0.019/dayspermonth,1/Days,homedeliveryrate,0.019/dayspermonth,exact normalised name; equation comparison,True
+7,pncrate,aux,pncratemonthly/dayspermonth,1/Days,pncrate,pncratemonthly/dayspermonth,exact normalised name; equation comparison,True
+7,leavewithoutpncrate,aux, 0.009/dayspermonth,1/Days,leavewithoutpncrate, 0.009/dayspermonth,exact normalised name; equation comparison,True
+7,pnccompletionrate,aux, 0.10/dayspermonth,1/Days,pnccompletionrate, 0.10/dayspermonth,exact normalised name; equation comparison,True
+7,ANC1,stock,1074,people,ANC1,1074,exact normalised name; equation comparison,True
+7,ANC3,stock,2406,people,ANC3,2406,exact normalised name; equation comparison,True
+7,InstitutionalDeliveries,stock,1627,people,InstitutionalDeliveries,1627,exact normalised name; equation comparison,True
+7,PNC,stock,0,people,PNC,0,exact normalised name; equation comparison,True
+7,FullyImmunizedUnder1,stock,791,people,FullyImmunizedUnder1,791,exact normalised name; equation comparison,True
+7,immunizedbefore1,flow,vaccinationattendance*under1completionrate*viablevaccinedoses,People/Month,immunizedbefore1,vaccinationattendance*under1completionrate*viablevaccinedoses,exact normalised name; equation comparison,True
+7,agingoutofunder1,flow,FullyImmunizedUnder1/(under1retentiontime*dayspermonth),People/Month,agingoutofunder1,FullyImmunizedUnder1/(under1retentiontime*dayspermonth),exact normalised name; equation comparison,True
+7,FullyImmunizedUnder2,stock,692,people,FullyImmunizedUnder2,692,exact normalised name; equation comparison,True
+7,agingoutofunder2,flow,FullyImmunizedUnder2/(under2retentiontime*dayspermonth),People/Month,agingoutofunder2,FullyImmunizedUnder2/(under2retentiontime*dayspermonth),exact normalised name; equation comparison,True
+7,immunizedbefore2,flow,toddlercohortinput*under2completionrate*immunisationserviceuptakeindex*viablevaccinedoses,People/Month,immunizedbefore2,toddlercohortinput*under2completionrate*immunisationserviceuptakeindex*viablevaccinedoses,exact normalised name; equation comparison,True
+7,infantcohortinput,aux,Infants/dayspermonth,People/Days,infantcohortinput,Infants/dayspermonth,exact normalised name; equation comparison,True
+7,toddlercohortinput,aux,Toddlers/dayspermonth,People/Days,toddlercohortinput,Toddlers/dayspermonth,exact normalised name; equation comparison,True
+7,availabilityofoutr\neachhealthservices,aux,0.70,dmnl,availabilityofoutr\neachhealthservices,0.70,exact normalised name; equation comparison,True
+7,perceivedimportanceofv\naccinationtohouseholds,aux,0.75,dmnl,perceivedimportanceofv\naccinationtohouseholds,0.75,exact normalised name; equation comparison,True
+7,immunisationserviceuptakeindex,aux,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.20*availabilityofoutr_eachhealthservices)+(0.20*perceivedimportanceofv_accinationtohouseholds)+(0.15*healthfacilityoperationsinput)))",dmnl,immunisationserviceuptakeindex,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.20*availabilityofoutr_eachhealthservices)+(0.20*perceivedimportanceofv_accinationtohouseholds)+(0.15*healthfacilityoperationsinput)))",exact normalised name; equation comparison,True
+7,vaccinationattendance,aux,"infantcohortinput*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex)+(0.20*MIN(1,postnatalcareflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))+(0.15*MIN(1,institutionaldeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))-(0.10*MIN(1,homedeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))))",People/Days,vaccinationattendance,"infantcohortinput*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex)+(0.20*MIN(1,postnatalcareflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))+(0.15*MIN(1,institutionaldeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))-(0.10*MIN(1,homedeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))))",exact normalised name; equation comparison,True
+7,dtp3coverage,aux,"MIN(1,MAX(0,immunizedbefore1/MAX(1,infantcohortinput)))",dmnl,dtp3coverage,"MIN(1,MAX(0,immunizedbefore1/MAX(1,infantcohortinput)))",exact normalised name; equation comparison,True
+7,averagemonthlycoverage,aux,"MIN(1,MAX(0,(maternalserviceuptakeindex+ancserviceuptakeindex+immunisationserviceuptakeindex)/3))",dmnl,averagemonthlycoverage,"MIN(1,MAX(0,(maternalserviceuptakeindex+ancserviceuptakeindex+immunisationserviceuptakeindex)/3))",exact normalised name; equation comparison,True
+7,totalimmunisationcoverage,aux,"MIN(1,MAX(0,(immunizedbefore1+immunizedbefore2)/MAX(1,infantcohortinput+toddlercohortinput)))",dmnl,totalimmunisationcoverage,"MIN(1,MAX(0,(immunizedbefore1+immunizedbefore2)/MAX(1,infantcohortinput+toddlercohortinput)))",exact normalised name; equation comparison,True
+7,under1completionrate,aux,under1completionratemonthly,dmnl,under1completionrate,under1completionratemonthly,exact normalised name; equation comparison,True
+7,under2completionrate,aux,under2completionratemonthly,dmnl,under2completionrate,under2completionratemonthly,exact normalised name; equation comparison,True
+7,under1retentiontime,aux,12,Month,under1retentiontime,12,exact normalised name; equation comparison,True
+7,under2retentiontime,aux,12,Month,under2retentiontime,12,exact normalised name; equation comparison,True
+7,viablevaccinedoses,aux,"MIN(1, MAX(0, vaccineviabilityindex))",dmnl,viablevaccinedoses,"MIN(1, MAX(0, vaccineviabilityindex))",exact normalised name; equation comparison,True
+7,healthfacilityoperationalreadiness,aux,0,dmnl,healthfacilityoperationalreadiness,0,exact normalised name; equation comparison,True
+7,abilitytoaccessfacility 1,aux," MIN(1, MAX(0, abilitytoaccessfacility))",dmnl,abilitytoaccessfacility 1," MIN(1, MAX(0, abilitytoaccessfacility))",exact normalised name; equation comparison,True
+7,facilitydeliveryratemonthly,aux,0.06,1/Month,facilitydeliveryratemonthly,0.06,exact normalised name; equation comparison,True
+7,pncratemonthly,aux,0.08,1/Month,pncratemonthly,0.08,exact normalised name; equation comparison,True
+7,under1completionratemonthly,aux,0.60,dmnl,under1completionratemonthly,0.60,exact normalised name; equation comparison,True
+7,under2completionratemonthly,aux,0.50,dmnl,under2completionratemonthly,0.50,exact normalised name; equation comparison,True
+7,monthlyANC1attendance,aux,attendanc1*dayspermonth,People/Month,monthlyANC1attendance,attendanc1*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyfacilitydeliveries,aux,institutionaldeliveryflow*dayspermonth,People/Month,monthlyfacilitydeliveries,institutionaldeliveryflow*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyPNCattendance,aux,postnatalcareflow*dayspermonth,People/Month,monthlyPNCattendance,postnatalcareflow*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyunder1immunised,aux,immunizedbefore1*dayspermonth,People/Month,monthlyunder1immunised,immunizedbefore1*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyunder2immunised,aux,immunizedbefore2*dayspermonth,People/Month,monthlyunder2immunised,immunizedbefore2*dayspermonth,exact normalised name; equation comparison,True
+7,mchservicecontinuitylevel,aux,"MIN(1, MAX(0, (healthfacilityoperationsinput + ancserviceuptakeindex + maternalserviceuptakeindex + immunisationserviceuptakeindex)/4))",dmnl,mchservicecontinuitylevel,"MIN(1, MAX(0, (healthfacilityoperationsinput + ancserviceuptakeindex + maternalserviceuptakeindex + immunisationserviceuptakeindex)/4))",exact normalised name; equation comparison,True
+7,climatehazardpressure,aux," MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))",dmnl,climatehazardpressure," MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))",exact normalised name; equation comparison,True
+7,mchservicedisruptionlevel,aux,"MIN(1, MAX(0, 1-mchservicecontinuitylevel))",dmnl,mchservicedisruptionlevel,"MIN(1, MAX(0, 1-mchservicecontinuitylevel))",exact normalised name; equation comparison,True
+7,smoothedclimatehazardpressure,aux,"SMTH1(climatehazardpressure, 30)",dmnl,smoothedclimatehazardpressure,"SMTH1(climatehazardpressure, 30)",exact normalised name; equation comparison,True
+7,normalperformancelevel,aux,1,dmnl,normalperformancelevel,1,exact normalised name; equation comparison,True
+7,acceptableperformancelevel,aux,0.7,dmnl,acceptableperformancelevel,0.7,exact normalised name; equation comparison,True
+7,lowperformancelevel,aux,0.4,dmnl,lowperformancelevel,0.4,exact normalised name; equation comparison,True
+7,earlywarningservicesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",dmnl,earlywarningservicesupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",exact normalised name; equation comparison,True
+7,effectivecommodityavailabilityindex,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",dmnl,effectivecommodityavailabilityindex,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",exact normalised name; equation comparison,True
+7,effectivehealthworkerproductivity,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",dmnl,effectivehealthworkerproductivity,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",exact normalised name; equation comparison,True
+7,mchservicecontinuitypercent,aux,100* mchservicecontinuitylevel,Percent,mchservicecontinuitypercent,100* mchservicecontinuitylevel,exact normalised name; equation comparison,True
+7,mchservicedisruptionpercent,aux,100*mchservicedisruptionlevel,Percent,mchservicedisruptionpercent,100*mchservicedisruptionlevel,exact normalised name; equation comparison,True
+7,baselinepopulation,aux,ObservedTotalPopulation,,baselinepopulation,ObservedTotalPopulation,exact normalised name; equation comparison,True
+7,baselineallcauseattendance,aux,800,,baselineallcauseattendance,800,exact normalised name; equation comparison,True
+7,monthlyvaccinationattendance,aux,vaccinationattendance * dayspermonth,,monthlyvaccinationattendance,vaccinationattendance * dayspermonth,exact normalised name; equation comparison,True
+7,scheduledmchattendance,aux,"monthlyANC1attendance
++ monthlyfacilitydeliveries
++ monthlyPNCattendance
++ monthlyvaccinationattendance",,scheduledmchattendance,"monthlyANC1attendance
++ monthlyfacilitydeliveries
++ monthlyPNCattendance
++ monthlyvaccinationattendance",exact normalised name; equation comparison,True
+7,climatehealthpressure,aux,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",,climatehealthpressure,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",exact normalised name; equation comparison,True
+7,backgroundattendance,aux,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",,backgroundattendance,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",exact normalised name; equation comparison,True
+7,climatevisitperpersonmonth,aux,0.02,,climatevisitperpersonmonth,0.02,exact normalised name; equation comparison,True
+7,climateextraattendances,aux,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,,climateextraattendances,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,exact normalised name; equation comparison,True
+7,homedeliverycomplicationrate,aux,0.10,,homedeliverycomplicationrate,0.10,exact normalised name; equation comparison,True
+7,maternalcomplicationattendances,aux,homedeliveryflow * dayspermonth * homedeliverycomplicationrate * (1 + climatehealthpressure),,maternalcomplicationattendances,homedeliveryflow * dayspermonth * homedeliverycomplicationrate * (1 + climatehealthpressure),exact normalised name; equation comparison,True
+7,serviceaccessindex,aux,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_1
++ 0.3*willingnesstotravel
++ 0.2*healthfacilityoperationsinput))",,serviceaccessindex,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_1
++ 0.3*willingnesstotravel
++ 0.2*healthfacilityoperationsinput))",exact normalised name; equation comparison,True
+7,initialscheduledmchattendance,aux,100,,initialscheduledmchattendance,100,exact normalised name; equation comparison,True
+7,delayedscheduledmchattendance,aux,"DELAY(scheduledmchattendance, dayspermonth, initialscheduledmchattendance)",,delayedscheduledmchattendance,"DELAY(scheduledmchattendance, dayspermonth, initialscheduledmchattendance)",exact normalised name; equation comparison,True
+7,Input,aux,scheduledmchattendance,,Input,scheduledmchattendance,exact normalised name; equation comparison,True
+7,Delay time,aux,dayspermonth,,Delay time,dayspermonth,exact normalised name; equation comparison,True
+7,Initial value,aux,initialscheduledmchattendance,,Initial value,initialscheduledmchattendance,exact normalised name; equation comparison,True
+7,delayedmaternalcomplicationattendances,aux,"DELAY(maternalcomplicationattendances, 2*dayspermonth, 0)",,delayedmaternalcomplicationattendances,"DELAY(maternalcomplicationattendances, 2*dayspermonth, 0)",exact normalised name; equation comparison,True
+7,mchservicedemandfrompopulation,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,mchservicedemandfrompopulation,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",exact normalised name; equation comparison,True
+7,monthlycomplicationreturnvisits,aux,0,,monthlycomplicationreturnvisits,0,exact normalised name; equation comparison,True
+7,anc3continuationratemonthly,aux,0.08,1/Month,anc3continuationratemonthly,0.08,exact normalised name; equation comparison,True
+7,pregnantwomeninput 1,aux,NumberOfNewlyPregnantWomen/dayspermonth,People/Days,,,not present by exact normalised name,False
+7,timelinessofcareseeking 1,aux,0.60,dmnl,,,not present by exact normalised name,False
+7,willingnesstotravel 1,aux,0.65,dmnl,,,not present by exact normalised name,False
+7,healthfacilityoperationsinput 1,aux,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",dmnl,,,not present by exact normalised name,False
+7,perceivedimportanceofanctohouseholds 1,aux,0.75,dmnl,,,not present by exact normalised name,False
+7,attendanc1 1,flow,pregnantwomeninput_1*anc1rate_1*ancserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,continuetoanc3 1,flow,ANC1_1*anc3continuationrate_1*maternalserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,dropoutafteranc1 1,flow,ANC1_1*anc1dropoutrate_1*(1-maternalserviceuptakeindex_1),People/Month,,,not present by exact normalised name,False
+7,institutionaldeliveryflow 1,flow,ANC3_1*facilitydeliveryrate_1*maternalserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,homedeliveryflow 1,flow,ANC3_1*homedeliveryrate_1*(1-maternalserviceuptakeindex_1),People/Month,,,not present by exact normalised name,False
+7,postnatalcareflow 1,flow,InstitutionalDeliveries_1*pncrate_1*maternalserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,leavewithoutpnc 1,flow,InstitutionalDeliveries_1*leavewithoutpncrate_1*(1-maternalserviceuptakeindex_1),People/Month,,,not present by exact normalised name,False
+7,completepnc 1,flow,PNC_1*pnccompletionrate_1,People/Month,,,not present by exact normalised name,False
+7,ancserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.15*willingnesstotravel_1)+(0.20*perceivedimportanceofanctohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))",dmnl,,,not present by exact normalised name,False
+7,maternalserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex_1)+(0.50*healthfacilityoperationsinput_1)))",dmnl,,,not present by exact normalised name,False
+7,homedeliveries 1,aux,homedeliveryflow_1,people/month,,,not present by exact normalised name,False
+7,anc1rate 1,aux,1,dmnl,,,not present by exact normalised name,False
+7,anc3continuationrate 1,aux,anc3continuationratemonthly_1/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,anc1dropoutrate 1,aux,0.007/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,facilitydeliveryrate 1,aux,facilitydeliveryratemonthly_1/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,homedeliveryrate 1,aux,0.019/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,pncrate 1,aux,pncratemonthly_1/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,leavewithoutpncrate 1,aux, 0.009/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,pnccompletionrate 1,aux, 0.10/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,ANC1 1,stock,1074,people,,,not present by exact normalised name,False
+7,ANC3 1,stock,2406,people,,,not present by exact normalised name,False
+7,InstitutionalDeliveries 1,stock,1627,people,,,not present by exact normalised name,False
+7,PNC 1,stock,0,people,,,not present by exact normalised name,False
+7,FullyImmunizedUnder1 1,stock,791,people,,,not present by exact normalised name,False
+7,immunizedbefore1 1,flow,vaccinationattendance_1*under1completionrate_1*viablevaccinedoses_1,People/Month,,,not present by exact normalised name,False
+7,agingoutofunder1 1,flow,FullyImmunizedUnder1_1/(under1retentiontime_1*dayspermonth),People/Month,,,not present by exact normalised name,False
+7,FullyImmunizedUnder2 1,stock,692,people,,,not present by exact normalised name,False
+7,agingoutofunder2 1,flow,FullyImmunizedUnder2_1/(under2retentiontime_1*dayspermonth),People/Month,,,not present by exact normalised name,False
+7,immunizedbefore2 1,flow,toddlercohortinput_1*under2completionrate_1*immunisationserviceuptakeindex_1*viablevaccinedoses_1,People/Month,,,not present by exact normalised name,False
+7,infantcohortinput 1,aux,Infants/dayspermonth,People/Days,,,not present by exact normalised name,False
+7,toddlercohortinput 1,aux,Toddlers/dayspermonth,People/Days,,,not present by exact normalised name,False
+7,availabilityofoutr\neachhealthservices 1,aux,0.70,dmnl,,,not present by exact normalised name,False
+7,perceivedimportanceofv\naccinationtohouseholds 1,aux,0.75,dmnl,,,not present by exact normalised name,False
+7,immunisationserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.20*availabilityofoutr_eachhealthservices_1)+(0.20*perceivedimportanceofv_accinationtohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))",dmnl,,,not present by exact normalised name,False
+7,vaccinationattendance 1,aux,"infantcohortinput_1*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex_1)+(0.20*MIN(1,postnatalcareflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))+(0.15*MIN(1,institutionaldeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))-(0.10*MIN(1,homedeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))))",People/Days,,,not present by exact normalised name,False
+7,dtp3coverage 1,aux,"MIN(1,MAX(0,immunizedbefore1_1/MAX(1,infantcohortinput_1)))",dmnl,,,not present by exact normalised name,False
+7,averagemonthlycoverage 1,aux,"MIN(1,MAX(0,(maternalserviceuptakeindex_1+ancserviceuptakeindex_1+immunisationserviceuptakeindex_1)/3))",dmnl,,,not present by exact normalised name,False
+7,totalimmunisationcoverage 1,aux,"MIN(1,MAX(0,(immunizedbefore1_1+immunizedbefore2_1)/MAX(1,infantcohortinput_1+toddlercohortinput_1)))",dmnl,,,not present by exact normalised name,False
+7,under1completionrate 1,aux,under1completionratemonthly_1,dmnl,,,not present by exact normalised name,False
+7,under2completionrate 1,aux,under2completionratemonthly_1,dmnl,,,not present by exact normalised name,False
+7,under1retentiontime 1,aux,12,Month,,,not present by exact normalised name,False
+7,under2retentiontime 1,aux,12,Month,,,not present by exact normalised name,False
+7,viablevaccinedoses 1,aux,"MIN(1, MAX(0, vaccineviabilityindex))",dmnl,,,not present by exact normalised name,False
+7,healthfacilityoperationalreadiness 1,aux,0,dmnl,,,not present by exact normalised name,False
+7,abilitytoaccessfacility 2,aux," MIN(1, MAX(0, abilitytoaccessfacility))",dmnl,,,not present by exact normalised name,False
+7,facilitydeliveryratemonthly 1,aux,0.06,1/Month,,,not present by exact normalised name,False
+7,pncratemonthly 1,aux,0.08,1/Month,,,not present by exact normalised name,False
+7,under1completionratemonthly 1,aux,0.60,dmnl,,,not present by exact normalised name,False
+7,under2completionratemonthly 1,aux,0.50,dmnl,,,not present by exact normalised name,False
+7,monthlyANC1attendance 1,aux,attendanc1_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyfacilitydeliveries 1,aux,institutionaldeliveryflow_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyPNCattendance 1,aux,postnatalcareflow_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyunder1immunised 1,aux,immunizedbefore1_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyunder2immunised 1,aux,immunizedbefore2_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,mchservicecontinuitylevel 1,aux,"MIN(1, MAX(0, (healthfacilityoperationsinput_1 + ancserviceuptakeindex_1 + maternalserviceuptakeindex_1 + immunisationserviceuptakeindex_1)/4))",dmnl,,,not present by exact normalised name,False
+7,mchservicedisruptionlevel 1,aux,"MIN(1, MAX(0, 1-mchservicecontinuitylevel_1))",dmnl,,,not present by exact normalised name,False
+7,smoothedclimatehazardpressure 1,aux,"SMTH1(climatehazardpressure, 30)",dmnl,,,not present by exact normalised name,False
+7,normalperformancelevel 1,aux,1,dmnl,,,not present by exact normalised name,False
+7,acceptableperformancelevel 1,aux,0.7,dmnl,,,not present by exact normalised name,False
+7,lowperformancelevel 1,aux,0.4,dmnl,,,not present by exact normalised name,False
+7,mchservicecontinuitypercent 1,aux,100* mchservicecontinuitylevel_1,Percent,,,not present by exact normalised name,False
+7,mchservicedisruptionpercent 1,aux,100*mchservicedisruptionlevel_1,Percent,,,not present by exact normalised name,False
+7,baselineallcauseattendance 1,aux,800,,,,not present by exact normalised name,False
+7,monthlyvaccinationattendance 1,aux,vaccinationattendance_1 * dayspermonth,,,,not present by exact normalised name,False
+7,scheduledmchattendance 1,aux,"monthlyANC1attendance_1
++ monthlyfacilitydeliveries_1
++ monthlyPNCattendance_1
++ monthlyvaccinationattendance_1",,,,not present by exact normalised name,False
+7,climatehealthpressure 1,aux,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",,,,not present by exact normalised name,False
+7,backgroundattendance 1,aux,"baselineallcauseattendance_1 * (TotalPopulation / MAX(1, baselinepopulation))",,,,not present by exact normalised name,False
+7,climatevisitperpersonmonth 1,aux,0.02,,,,not present by exact normalised name,False
+7,climateextraattendances 1,aux,TotalPopulation * climatevisitperpersonmonth_1 * climatehealthpressure_1,,,,not present by exact normalised name,False
+7,homedeliverycomplicationrate 1,aux,0.10,,,,not present by exact normalised name,False
+7,maternalcomplicationattendances 1,aux,homedeliveryflow_1 * dayspermonth * homedeliverycomplicationrate_1 * (1 + climatehealthpressure_1),,,,not present by exact normalised name,False
+7,serviceaccessindex 1,aux,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_2
++ 0.3*willingnesstotravel_1
++ 0.2*healthfacilityoperationsinput_1))",,,,not present by exact normalised name,False
+7,delayedscheduledmchattendance 1,aux,"DELAY(scheduledmchattendance_1, dayspermonth, initialscheduledmchattendance)",,,,not present by exact normalised name,False
+7,Input 1,aux,scheduledmchattendance_1,,,,not present by exact normalised name,False
+7,Delay time 1,aux,dayspermonth,,,,not present by exact normalised name,False
+7,Initial value 1,aux,initialscheduledmchattendance,,,,not present by exact normalised name,False
+7,delayedmaternalcomplicationattendances 1,aux,"DELAY(maternalcomplicationattendances_1, 2*dayspermonth, 0)",,,,not present by exact normalised name,False
+7,mchservicedemandfrompopulation 1,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,,,not present by exact normalised name,False
+7,monthlycomplicationreturnvisits 1,aux,0,,,,not present by exact normalised name,False
+7,anc3continuationratemonthly 1,aux,0.08,1/Month,,,not present by exact normalised name,False
+8,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dmnl,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,True
+8,compoundhazardstressindex,aux," MIN(1, MAX(0, compound_stress_output))",dmnl,compoundhazardstressindex," MIN(1, MAX(0, compound_stress_output))",exact normalised name; equation comparison,True
+8,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+8,commodityavailabilityindex,aux,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",dmnl,commodityavailabilityindex,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",exact normalised name; equation comparison,True
+8,healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,healthworkerproductivity,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",exact normalised name; equation comparison,True
+8,earlywarningon,aux,1,dmnl,earlywarningon,1,exact normalised name; equation comparison,True
+8,heatwarningthreshold,aux,0.5,dmnl,heatwarningthreshold,0.5,exact normalised name; equation comparison,True
+8,floodwarningthreshold,aux,0.5,,floodwarningthreshold,0.5,exact normalised name; equation comparison,True
+8,compoundwarningthreshold,aux,0.4,dmnl,compoundwarningthreshold,0.4,exact normalised name; equation comparison,True
+8,generalwarningthreshold,aux,0.5,dmnl,generalwarningthreshold,0.5,exact normalised name; equation comparison,True
+8,heatwarningtrigger,aux,IF earlywarningon = 1 THEN IF heatwavestressindex >= heatwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,heatwarningtrigger,IF earlywarningon = 1 THEN IF heatwavestressindex >= heatwarningthreshold THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,floodwarningtrigger,aux,IF earlywarningon = 1 THEN IF floodingstressindex >= floodwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,floodwarningtrigger,IF earlywarningon = 1 THEN IF floodingstressindex >= floodwarningthreshold THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,compoundwarningtrigger,aux,IF earlywarningon = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold THEN 1 ELSE 0 ELSE 0,dmnl,compoundwarningtrigger,IF earlywarningon = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,earlywarningtrigger,aux,IF earlywarningon = 1 THEN IF earlywarningclass >= 3 THEN 1 ELSE 0 ELSE 0,dmnl,earlywarningtrigger,IF earlywarningon = 1 THEN IF earlywarningclass >= 3 THEN 1 ELSE 0 ELSE 0,exact normalised name; equation comparison,True
+8,EarlyWarningPreparednessLevel,stock,0,dmnl,EarlyWarningPreparednessLevel,0,exact normalised name; equation comparison,True
+8,preparednessbuild,flow,earlywarningtrigger * (1 - EarlyWarningPreparednessLevel) / warningbuildtime,Per Month,preparednessbuild,earlywarningtrigger * (1 - EarlyWarningPreparednessLevel) / warningbuildtime,exact normalised name; equation comparison,True
+8,warningbuildtime,aux,7,Days,warningbuildtime,7,exact normalised name; equation comparison,True
+8,preparednessdecay,flow,(1-earlywarningtrigger)*EarlyWarningPreparednessLevel/warningdecaytime,Per Month,preparednessdecay,(1-earlywarningtrigger)*EarlyWarningPreparednessLevel/warningdecaytime,exact normalised name; equation comparison,True
+8,warningdecaytime,aux,30,Days,warningdecaytime,30,exact normalised name; equation comparison,True
+8,earlywarningeffectiveness,aux,0.4,dmnl,earlywarningeffectiveness,0.4,exact normalised name; equation comparison,True
+8,earlywarninginfrastructureprotection,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,earlywarninginfrastructureprotection,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningresponsesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",,earlywarningresponsesupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningcommoditysupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,earlywarningcommoditysupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningstaffreadinesssupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",dmnl,earlywarningstaffreadinesssupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",exact normalised name; equation comparison,True
+8,earlywarningservicesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",dmnl,earlywarningservicesupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",exact normalised name; equation comparison,True
+8,effectivecommodityavailabilityindex,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",dmnl,effectivecommodityavailabilityindex,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",exact normalised name; equation comparison,True
+8,effectivehealthworkerproductivity,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",dmnl,effectivehealthworkerproductivity,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",exact normalised name; equation comparison,True
+8,smoothedwarningindex,aux,"SMTH1(climatewarningindex, warningmemorytime)",dmnl,smoothedwarningindex,"SMTH1(climatewarningindex, warningmemorytime)",exact normalised name; equation comparison,True
+8,climatewarningindex,aux,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",dmnl,climatewarningindex,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",exact normalised name; equation comparison,True
+8,earlywarningclass,aux,IF smoothedwarningindex < 0.25 THEN 1 ELSE IF smoothedwarningindex < 0.5 THEN 2 ELSE IF smoothedwarningindex < 0.75 THEN 3 ELSE 4,dmnl,earlywarningclass,IF smoothedwarningindex < 0.25 THEN 1 ELSE IF smoothedwarningindex < 0.5 THEN 2 ELSE IF smoothedwarningindex < 0.75 THEN 3 ELSE 4,exact normalised name; equation comparison,True
+8,warningclassresponsemultiplier,aux,IF earlywarningclass = 1 THEN 0 ELSE IF earlywarningclass = 2 THEN 0.25 ELSE IF earlywarningclass = 3 THEN 0.75 ELSE 1,dmnl,warningclassresponsemultiplier,IF earlywarningclass = 1 THEN 0 ELSE IF earlywarningclass = 2 THEN 0.25 ELSE IF earlywarningclass = 3 THEN 0.75 ELSE 1,exact normalised name; equation comparison,True
+8,warningmemorytime,aux,14,Days,warningmemorytime,14,exact normalised name; equation comparison,True
+8,heatwavewarningsignal,aux, heatwavestressindex,dmnl,heatwavewarningsignal, heatwavestressindex,exact normalised name; equation comparison,True
+8,floodwarningsignal,aux, floodingstressindex,dmnl,floodwarningsignal, floodingstressindex,exact normalised name; equation comparison,True
+8,compoundwarningsignal,aux, compoundhazardstressindex,dmnl,compoundwarningsignal, compoundhazardstressindex,exact normalised name; equation comparison,True
+8,watchminorlevel,aux,0.25,dmnl,watchminorlevel,0.25,exact normalised name; equation comparison,True
+8,warningmajorlevel,aux,0.5,dmnl,warningmajorlevel,0.5,exact normalised name; equation comparison,True
+8,severeextremelevel,aux,0.75,dmnl,severeextremelevel,0.75,exact normalised name; equation comparison,True
+8,earlywarningon 1,aux,1,dmnl,,,not present by exact normalised name,False
+8,heatwarningthreshold 1,aux,0.5,dmnl,,,not present by exact normalised name,False
+8,floodwarningthreshold 1,aux,0.5,,,,not present by exact normalised name,False
+8,compoundwarningthreshold 1,aux,0.4,dmnl,,,not present by exact normalised name,False
+8,generalwarningthreshold 1,aux,0.5,dmnl,,,not present by exact normalised name,False
+8,heatwarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF heatwavestressindex >= heatwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,floodwarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF floodingstressindex >= floodwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,compoundwarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold_1 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,earlywarningtrigger 1,aux,IF earlywarningon_1 = 1 THEN IF earlywarningclass_1 >= 3 THEN 1 ELSE 0 ELSE 0,dmnl,,,not present by exact normalised name,False
+8,EarlyWarningPreparednessLevel 1,stock,0,dmnl,,,not present by exact normalised name,False
+8,preparednessbuild 1,flow,earlywarningtrigger_1 * (1 - EarlyWarningPreparednessLevel_1) / warningbuildtime_1,Per Month,,,not present by exact normalised name,False
+8,warningbuildtime 1,aux,7,Days,,,not present by exact normalised name,False
+8,preparednessdecay 1,flow,(1-earlywarningtrigger_1)*EarlyWarningPreparednessLevel_1/warningdecaytime_1,Per Month,,,not present by exact normalised name,False
+8,warningdecaytime 1,aux,30,Days,,,not present by exact normalised name,False
+8,earlywarningeffectiveness 1,aux,0.4,dmnl,,,not present by exact normalised name,False
+8,earlywarninginfrastructureprotection 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,,,not present by exact normalised name,False
+8,earlywarningresponsesupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",,,,not present by exact normalised name,False
+8,earlywarningcommoditysupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,,,not present by exact normalised name,False
+8,earlywarningstaffreadinesssupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)",dmnl,,,not present by exact normalised name,False
+8,earlywarningservicesupport 1,aux,"MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1*warningclassresponsemultiplier_1)",dmnl,,,not present by exact normalised name,False
+8,effectivecommodityavailabilityindex 1,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport_1))",dmnl,,,not present by exact normalised name,False
+8,effectivehealthworkerproductivity 1,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport_1))",dmnl,,,not present by exact normalised name,False
+8,smoothedwarningindex 1,aux,"SMTH1(climatewarningindex_1, warningmemorytime_1)",dmnl,,,not present by exact normalised name,False
+8,climatewarningindex 1,aux,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",dmnl,,,not present by exact normalised name,False
+8,earlywarningclass 1,aux,IF smoothedwarningindex_1 < 0.25 THEN 1 ELSE IF smoothedwarningindex_1 < 0.5 THEN 2 ELSE IF smoothedwarningindex_1 < 0.75 THEN 3 ELSE 4,dmnl,,,not present by exact normalised name,False
+8,warningclassresponsemultiplier 1,aux,IF earlywarningclass_1 = 1 THEN 0 ELSE IF earlywarningclass_1 = 2 THEN 0.25 ELSE IF earlywarningclass_1 = 3 THEN 0.75 ELSE 1,dmnl,,,not present by exact normalised name,False
+8,warningmemorytime 1,aux,14,Days,,,not present by exact normalised name,False
+8,heatwavewarningsignal 1,aux, heatwavestressindex,dmnl,,,not present by exact normalised name,False
+8,floodwarningsignal 1,aux, floodingstressindex,dmnl,,,not present by exact normalised name,False
+8,compoundwarningsignal 1,aux, compoundhazardstressindex,dmnl,,,not present by exact normalised name,False
+8,watchminorlevel 1,aux,0.25,dmnl,,,not present by exact normalised name,False
+8,warningmajorlevel 1,aux,0.5,dmnl,,,not present by exact normalised name,False
+8,severeextremelevel 1,aux,0.75,dmnl,,,not present by exact normalised name,False

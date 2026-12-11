@@ -1,0 +1,13 @@
+variable,type,equation,original_unit,action,reason,approved_for_import,numeric_default
+dayspermonth,aux,30.4375,Days/Month,RETAIN,Shared time conversion; harmonise all integrated flows to day.,False,30.4375
+availablehealthworkers,stock,20,HealthWorkers,REVISE,Replace single stock by facility/cadre employed workforce and temporary absence separately or derive available FTE; no arbitrary 20.,False,20.0
+accumulatedworkstress,stock,0,dmnl,DEFER,Use workload ratio as observed proxy first; retain stress stock only if delayed burnout/recovery is essential and identifiable.,False,0.0
+numberofhealthcareworkersatdistrictlevel,aux,20,HealthWorkers,DERIVE,"District total is sum of facility assignments plus unique district-only staff, not facility recruitment target.",False,20.0
+staffmotivationindex,aux,1,dmnl,DEFER,Constant 1 and unmeasured; no independent multiplier in core model.,False,1.0
+workstressrecoverytime,aux,3,Months,DEFER,"Unobserved recovery time, not needed in reduced model.",False,3.0
+staffadjustmenttime,aux,6,Months,RETAIN CONDITIONAL,Only if vacancy-driven recruitment policy is modelled; otherwise use dated hires.,False,6.0
+staffprocesscycle,aux,1,Months,MERGE,Unnecessary extra conversion when explicit per-day/per-year rates are defined.,False,1.0
+monthlyvisitsperworker,aux,60,Visits/HealthWorkers/Months,REVISE,Use matched service counts per clinical FTE or WISN service standards; observed throughput is not maximum capacity.,False,60.0
+baselineallcauseattendance,aux,800,,REVISE,Replace 800 with matched non-MCH/all-cause activity if available; avoid adding MCH twice.,False,800.0
+initialscheduledmchattendance,aux,100,,REVISE,"Use observed MCH activity or M07 demand interface, not placeholder 100; omit if direct non-MCH series.",False,100.0
+monthlycomplicationreturnvisits,aux,0,,LINK CONDITIONAL,Use M07 complication return visits only once; zero placeholder not evidence.,False,0.0

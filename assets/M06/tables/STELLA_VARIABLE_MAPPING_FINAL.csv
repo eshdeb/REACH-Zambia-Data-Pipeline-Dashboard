@@ -1,0 +1,38 @@
+variable,kind,equation,original_units,xml_name,external_input_candidate,action
+AdultsAbove50,stock,8709,People,AdultsAbove50,True,Review candidate input and units
+GrowAbove50,flow,ReproductiveAgeAdults/DurationAdultAbove50,People/Month,GrowAbove50,False,Retain model calculation; no external data needed
+DyingAbove50,flow,AdultsAbove50*Above50MortalityRate,People/Month,DyingAbove50,False,Retain model calculation; no external data needed
+DurationAdultAbove50,aux,35*12,Months,DurationAdultAbove50,True,Review candidate input and units
+Above50MortalityRate,aux,0.03716/12,People/Month,Above50MortalityRate,True,Review candidate input and units
+ReproductiveAgeAdults,stock,28290,People,ReproductiveAgeAdults,True,Review candidate input and units
+GrowtoReproductiveAge,flow,Children/DurationReprod,People/Month,GrowtoReproductiveAge,False,Retain model calculation; no external data needed
+DyingReprodPeople,flow,ReproductiveAgeAdults*ReprodAgeMortalityRate,People/Month,DyingReprodPeople,False,Retain model calculation; no external data needed
+DurationReprod,aux,10*12,Months,DurationReprod,True,Review candidate input and units
+ReprodAgeMortalityRate,aux,0.00365/12,People/Month,ReprodAgeMortalityRate,True,Review candidate input and units
+Children,stock,12608,People,Children,True,Review candidate input and units
+DyingChildren,flow,Children*ChildMortalityRate,People/Month,DyingChildren,False,Retain model calculation; no external data needed
+GrowToPreschool,flow,Infants/DurationPreschool,People/Month,GrowToPreschool,False,Retain model calculation; no external data needed
+DurationPreschool,aux,11,Months,DurationPreschool,True,Review candidate input and units
+ChildMortalityRate,aux,0.00221/12,People/Month,ChildMortalityRate,True,Review candidate input and units
+Infants,stock,1092,People,Infants,True,Review candidate input and units
+DyingInfants,flow,Infants*lMortalityRate_1y,People/Month,DyingInfants,False,Retain model calculation; no external data needed
+GrowToInfant,flow,Neonates/DurationInfant,People/Month,GrowToInfant,False,Retain model calculation; no external data needed
+DurationInfant,aux,1,Months,DurationInfant,True,Review candidate input and units
+Neonates,stock,99,People,Neonates,True,Review candidate input and units
+NeonatesBeingBorn,flow,Number_of_newly_pregnant_women/12,People/Month,NeonatesBeingBorn,False,Retain model calculation; no external data needed
+DyingNeonates,flow,Neonates*(NeonateMortalityRate_PE/12),People/Month,DyingNeonates,False,Retain model calculation; no external data needed
+General_fertility_rate,aux,TFT/12,People/Month,General fertility rate,True,Review candidate input and units
+NeonateMortalityRate,aux,0.026/12,People/Month,NeonateMortalityRate,True,Review candidate input and units
+Female_reproductive_adults,aux,ReproductiveAgeAdults*Fraction_of_reproductive_age_adults_female,People,Female reproductive adults,False,Retain model calculation; no external data needed
+Fraction_of_reproductive_age_adults_female,aux,0.5188,Unitless,Fraction of reproductive age adults female,True,Review candidate input and units
+Number_of_newly_pregnant_women,aux,Female_reproductive_adults*General_fertility_rate,People,Number of newly pregnant women,False,Retain model calculation; no external data needed
+Preschoolers,stock,3754,People,Preschoolers,True,Review candidate input and units
+DyingPreschoolers,flow,Preschoolers*FinalPreschoolerMortalyRate,People/Month,DyingPreschoolers,False,Retain model calculation; no external data needed
+GrowToChild,flow,Preschoolers/DurationChild,People/Month,GrowToChild,False,Retain model calculation; no external data needed
+DurationChild,aux,4*12,Months,DurationChild,True,Review candidate input and units
+fertilityRate2000_2024,aux,TIME,,fertilityRate2000 2024,True,Review candidate input and units
+estimationFertilityRatePE,aux,TIME,,estimationFertilityRatePE,True,Review candidate input and units
+lMortalityRate_1y,aux,0.04196,,lMortalityRate 1y,True,Review candidate input and units
+FinalPreschoolerMortalyRate,aux,0.00637/12,,FinalPreschoolerMortalyRate,True,Review candidate input and units
+TFT,aux,TIME,,TFT,True,Review candidate input and units
+NeonateMortalityRate_PE,aux,TIME,,NeonateMortalityRate PE,True,Review candidate input and units

@@ -1,0 +1,98 @@
+module,latest_variable,type,latest_equation,latest_units,old_matching_variable,old_equation,comparison,equation_text_identical
+1,heatwave on,aux,1,dimensionless,heatwave on,1,exact normalised name; equation comparison,True
+1,flood on,aux,1,dimensionless,flood on,1,exact normalised name; equation comparison,True
+1,imported tmax c,aux,35,Celsius,imported tmax c,35,exact normalised name; equation comparison,True
+1,heatwaveintensity,aux,imported_heatseverity_tx95,dimensionless,heatwaveintensity,"MAX(0,(imported_tmax_c-ref_tmax_p95_obsbaseline)//MAX(ref_tmax_p95_obsbaseline,0.0001))",exact normalised name; equation comparison,False
+1,imported heattrigger tx95,aux,0,dimensionless,imported heattrigger tx95,0,exact normalised name; equation comparison,True
+1,increasestreak,flow,imported_heattrigger_tx95*heatwave_on,dimensionless,increasestreak,imported_heattrigger_tx95*heatwave_on,exact normalised name; equation comparison,True
+1,resetstreak,flow,(HeatwaveStreak/DT)*(1-imported_heattrigger_tx95*heatwave_on),dimensionless,resetstreak,HeatwaveStreak*(1-imported_heattrigger_tx95),exact normalised name; equation comparison,False
+1,imported heatwavestreak tx95 days,aux,0,days,imported heatwavestreak tx95 days,0,exact normalised name; equation comparison,True
+1,heatwaveduration,aux,imported_heatwavestreak_tx95_days*imported_heatwaveevent_tx95_3day*heatwave_on,days,heatwaveduration,"MAX(imported_heatwavestreak_tx95_days,HeatwaveStreak)",exact normalised name; equation comparison,False
+1,imported heatseverity tx95,aux,0,dimensionless,imported heatseverity tx95,0,exact normalised name; equation comparison,True
+1,heatwaveseverity,aux,heatwaveintensity,dimensionless,heatwaveseverity,"MAX(0,(imported_tmax_c-35)//35)",exact normalised name; equation comparison,False
+1,heatwaveaccumulation,flow,heatwaveseverity*imported_heatwaveevent_tx95_3day*heatwave_on*event_stress_rate,stress/Days,heatwaveaccumulation,heatwaveseverity*heatwave_on,exact normalised name; equation comparison,False
+1,heatwaverecovery,flow,HeatwaveStress*heatwaverecoveryrate*heat_recovery_modifier,stress/Days,heatwaverecovery,HeatwaveStress * heatwaverecoveryrate * heat_recovery_modifier,exact normalised name; equation comparison,False
+1,imported p mm day,aux,0,mm/day,imported p mm day,0,exact normalised name; equation comparison,True
+1,floodintensity,aux,imported_floodseverity_p95,dimensionless,floodintensity,"MAX(0,(imported_p_mm_day-ref_rain_p95_obsbaseline)/MAX(ref_rain_p95_obsbaseline,0.0001))",exact normalised name; equation comparison,False
+1,imported floodseverity combined,aux,0,dimensionless,imported floodseverity combined,0,exact normalised name; equation comparison,True
+1,floodseverity,aux,imported_floodseverity_combined,dimensionless,floodseverity," MAX(imported_floodseverity_combined,floodintensity)",exact normalised name; equation comparison,False
+1,imported floodtrigger any,aux,0,dimensionless,imported floodtrigger any,0,exact normalised name; equation comparison,True
+1,floodonset,flow,floodseverity*flood_on*imported_floodtrigger_any*event_stress_rate,stress/Days,floodonset,floodseverity * flood_on * imported_floodtrigger_any,exact normalised name; equation comparison,False
+1,floodrecoveryrate,aux,0.05,1/day,floodrecoveryrate,0.05,exact normalised name; equation comparison,True
+1,floodrecovery,flow,FloodStress*floodrecoveryrate*flood_recovery_modifier,stress/Days,floodrecovery,FloodStress * floodrecoveryrate * flood_recovery_modifier,exact normalised name; equation comparison,False
+1,imported compoundheatflood,aux,0,dimensionless,imported compoundheatflood,0,exact normalised name; equation comparison,True
+1,imported compoundseverity,aux,0,dimensionless,imported compoundseverity,0,exact normalised name; equation comparison,True
+1,compoundstressmultiplier,aux,1,dimensionless,compoundstressmultiplier,1+(imported_compoundseverity*compound_on),exact normalised name; equation comparison,False
+1,adjustedheatstress,aux,HeatwaveStress*compoundstressmultiplier,stress,adjustedheatstress,HeatwaveStress*compoundstressmultiplier,exact normalised name; equation comparison,True
+1,adjustedfloodstress,aux,FloodStress*compoundstressmultiplier,stress,adjustedfloodstress,FloodStress*compoundstressmultiplier,exact normalised name; equation comparison,True
+1,heat stress output,aux,adjustedheatstress,stress,heat stress output,adjustedheatstress,exact normalised name; equation comparison,True
+1,flood stress output,aux,adjustedfloodstress,stress,flood stress output,adjustedfloodstress,exact normalised name; equation comparison,True
+1,compound stress output,aux,imported_compoundseverity*compoundactive,dimensionless,compound stress output,imported_compoundseverity*compound_on,exact normalised name; equation comparison,False
+1,imported p 3day mm,aux,0,mm,imported p 3day mm,0,exact normalised name; equation comparison,True
+1,imported laggedrain 7d,aux,0,mm,imported laggedrain 7d,0,exact normalised name; equation comparison,True
+1,imported antecedentwetnessindex,aux,0.5,dimensionless,imported antecedentwetnessindex,0.5,exact normalised name; equation comparison,True
+1,imported heatwaveevent tx95 3day,aux,0,dimensionless,imported heatwaveevent tx95 3day,0,exact normalised name; equation comparison,True
+1,imported floodseverity p95,aux,0,dimensionless,imported floodseverity p95,0,exact normalised name; equation comparison,True
+1,imported floodseverity p3,aux,0,dimensionless,imported floodseverity p3,0,exact normalised name; equation comparison,True
+1,HeatwaveStreak,stock,0,days,HeatwaveStreak,0,exact normalised name; equation comparison,True
+1,HeatwaveStress,stock,0,stress,HeatwaveStress,0,exact normalised name; equation comparison,True
+1,FloodStress,stock,0,stress,FloodStress,0,exact normalised name; equation comparison,True
+1,isheatwaveactive,aux,imported_heatwaveevent_tx95_3day*heatwave_on,dimensionless,isheatwaveactive,IF (heatwaveduration > 0) THEN 1 ELSE 0,exact normalised name; equation comparison,False
+1,floodduration,aux,imported_flooddurationproxy_days*flood_on,days,floodduration,imported_flooddurationproxy_days,exact normalised name; equation comparison,False
+1,compoundactive,aux,imported_compoundheatflood*heatwave_on*flood_on*compound_on,dimensionless,compoundactive,imported_compoundheatflood*heatwave_on*flood_on*compound_on,exact normalised name; equation comparison,True
+1,display tmean c,aux,imported_tmean_c,Celsius,display tmean c,imported_tmean_c,exact normalised name; equation comparison,True
+1,display tmin c,aux,imported_tmin_c,Celsius,display tmin c,imported_tmin_c,exact normalised name; equation comparison,True
+1,display tmax c,aux,imported_tmax_c,Celsius,display tmax c,imported_tmax_c,exact normalised name; equation comparison,True
+1,display p mm day,aux,imported_p_mm_day,mm/day,display p mm day,imported_p_mm_day,exact normalised name; equation comparison,True
+1,display p 3day mm,aux,imported_p_3day_mm,mm,display p 3day mm,imported_p_3day_mm,exact normalised name; equation comparison,True
+1,display p 5day mm,aux,imported_p_5day_mm,mm,display p 5day mm,imported_p_5day_mm,exact normalised name; equation comparison,True
+1,display heatseverity,aux,heatwaveseverity,dimensionless,display heatseverity,heatwaveseverity,exact normalised name; equation comparison,True
+1,display floodseverity,aux,floodseverity,dimensionless,display floodseverity,floodseverity,exact normalised name; equation comparison,True
+1,display compoundseverity,aux,compound_stress_output,dimensionless,display compoundseverity,imported_compoundseverity,exact normalised name; equation comparison,False
+1,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dimensionless,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,True
+1,compoundhazardstressindex,aux,"MIN(1, MAX(0, compound_stress_output))",dimensionless,compoundhazardstressindex," MIN(1, MAX(0, compound_stress_output))",exact normalised name; equation comparison,False
+1,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dimensionless,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+1,referencefloodstress,aux,1,stress,referencefloodstress,1,exact normalised name; equation comparison,True
+1,referenceheatstress,aux,1,stress,referenceheatstress,1,exact normalised name; equation comparison,True
+1,monthlyfloodingstressindex,aux,"SMTH1(floodingstressindex, dayspermonth)",dimensionless,monthlyfloodingstressindex,"SMTH1(floodingstressindex, dayspermonth)",exact normalised name; equation comparison,True
+1,dayspermonth,aux,30.4375,Days,dayspermonth,30.4375,exact normalised name; equation comparison,True
+1,monthindex,aux,1+(TIME-1)/dayspermonth,dimensionless,monthindex,1 + (TIME - 1)/dayspermonth,exact normalised name; equation comparison,False
+1,monthlyheatwavestressindex,aux,"SMTH1(heatwavestressindex, dayspermonth)",dimensionless,monthlyheatwavestressindex,"SMTH1(heatwavestressindex, dayspermonth)",exact normalised name; equation comparison,True
+1,monthlycompoundhazardstressindex,aux,"SMTH1(compoundhazardstressindex, dayspermonth)",dimensionless,monthlycompoundhazardstressindex,"SMTH1(compoundhazardstressindex, dayspermonth)",exact normalised name; equation comparison,True
+1,event stress rate,aux,1,stress/Days,,,not present by exact normalised name,False
+1,ref baseline name,aux,1,dimensionless,ref baseline name,1,exact normalised name; equation comparison,True
+1,compound on,aux,1,dimensionless,compound on,1,exact normalised name; equation comparison,True
+1,imported floodtrigger p95,aux,0,dimensionless,imported floodtrigger p95,0,exact normalised name; equation comparison,True
+1,imported hotday 32c,aux,0,dimensionless,imported hotday 32c,0,exact normalised name; equation comparison,True
+1,imported heatwave cma extreme,aux,0,dimensionless,imported heatwave cma extreme,0,exact normalised name; equation comparison,True
+1,imported heatwaveevent\ntx95 5day,aux,0,dimensionless,imported heatwaveevent\ntx95 5day,0,exact normalised name; equation comparison,True
+1,ref rain p95 obsbaseline,aux,35,mm/day,ref rain p95 obsbaseline,35,exact normalised name; equation comparison,True
+1,imported floodtrigger severe,aux,0,dimensionless,imported floodtrigger severe,0,exact normalised name; equation comparison,True
+1,imported tmean c,aux,25,Celsius,imported tmean c,25,exact normalised name; equation comparison,True
+1,imported floodtrigger p5 95,aux,0,dimensionless,imported floodtrigger p5 95,0,exact normalised name; equation comparison,True
+1,imported heattrigger tx90,aux,0,dimensionless,imported heattrigger tx90,0,exact normalised name; equation comparison,True
+1,imported warmnight 20c,aux,0,dimensionless,imported warmnight 20c,0,exact normalised name; equation comparison,True
+1,imported p 5day mm,aux,0,mm,imported p 5day mm,0,exact normalised name; equation comparison,True
+1,imported floodtrigger p99,aux,0,dimensionless,imported floodtrigger p99,0,exact normalised name; equation comparison,True
+1,imported heatwave cma strong,aux,0,dimensionless,imported heatwave cma strong,0,exact normalised name; equation comparison,True
+1,imported hi c,aux,32,Celsius,imported hi c,32,exact normalised name; equation comparison,True
+1,imported dtr c,aux,10,Celsius,imported dtr c,10,exact normalised name; equation comparison,True
+1,heatwaverecoveryrate,aux,0.1,1/day,heatwaverecoveryrate,0.1,exact normalised name; equation comparison,True
+1,imported heattrigger tx99,aux,0,dimensionless,imported heattrigger tx99,0,exact normalised name; equation comparison,True
+1,imported laggedrain 14d,aux,0,mm,imported laggedrain 14d,0,exact normalised name; equation comparison,True
+1,imported rh percent,aux,50,percent,imported rh percent,50,exact normalised name; equation comparison,True
+1,heat recovery modifier,aux,1,dimensionless,heat recovery modifier,1,exact normalised name; equation comparison,True
+1,imported td c,aux,15,Celsius,imported td c,15,exact normalised name; equation comparison,True
+1,imported hotday 38c,aux,0,dimensionless,imported hotday 38c,0,exact normalised name; equation comparison,True
+1,imported tmin c,aux,20,Celsius,imported tmin c,20,exact normalised name; equation comparison,True
+1,flood recovery modifier,aux,1,dimensionless,flood recovery modifier,1,exact normalised name; equation comparison,True
+1,ref tmax p95 obsbaseline,aux,36.5,Celsius,ref tmax p95 obsbaseline,36.5,exact normalised name; equation comparison,True
+1,imported floodtrigger p3 95,aux,0,dimensionless,imported floodtrigger p3 95,0,exact normalised name; equation comparison,True
+1,imported p 14day mm,aux,0,mm,imported p 14day mm,0,exact normalised name; equation comparison,True
+1,imported p 7day mm,aux,0,mm,imported p 7day mm,0,exact normalised name; equation comparison,True
+1,imported hotday 35c,aux,0,dimensionless,imported hotday 35c,0,exact normalised name; equation comparison,True
+1,imported flooddurationproxy days,aux,0,days,imported flooddurationproxy days,0,exact normalised name; equation comparison,True
+1,selected district,aux,1,dimensionless,selected district,1,exact normalised name; equation comparison,True
+1,selected baseline,aux,1,dimensionless,selected baseline,1,exact normalised name; equation comparison,True
+1,selected climatemodel,aux,1,dimensionless,selected climatemodel,1,exact normalised name; equation comparison,True
+1,selected scenario,aux,1,dimensionless,selected scenario,1,exact normalised name; equation comparison,True

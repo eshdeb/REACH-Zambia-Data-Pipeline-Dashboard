@@ -1,0 +1,61 @@
+module,latest_variable,type,latest_equation,latest_units,old_matching_variable,old_equation,comparison,equation_text_identical
+3,flood stress output,aux,0,stress,flood stress output,adjustedfloodstress,exact normalised name; equation comparison,False
+3,heat stress output,aux,0,stress,heat stress output,adjustedheatstress,exact normalised name; equation comparison,False
+3,compound stress output,aux,0,dmnl,compound stress output,imported_compoundseverity*compound_on,exact normalised name; equation comparison,False
+3,referencefloodstress,aux,1,stress,referencefloodstress,1,exact normalised name; equation comparison,True
+3,referenceheatstress,aux,1,stress,referenceheatstress,1,exact normalised name; equation comparison,True
+3,referencecompoundstress,aux,1,dmnl,,,not present by exact normalised name,False
+3,floodingstressindex,aux,"MIN(1,MAX(0,flood_stress_output/referencefloodstress))",dmnl,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,False
+3,heatwavestressindex,aux,"MIN(1,MAX(0,heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,False
+3,compoundhazardstressindex,aux,"MIN(1,MAX(0,compound_stress_output))",dmnl,compoundhazardstressindex," MIN(1, MAX(0, compound_stress_output))",exact normalised name; equation comparison,False
+3,climateeventpressure,aux,"MAX(floodingstressindex,MAX(heatwavestressindex,compoundhazardstressindex))",dmnl,climateeventpressure,"MIN(1, MAX(0, MAX(floodingstressindex, compoundhazardstressindex)))",exact normalised name; equation comparison,False
+3,localneedsidentified,aux,climateeventpressure,dmnl,localneedsidentified,"MIN(1, MAX(0, climateeventpressure))",exact normalised name; equation comparison,False
+3,dmmuneedsassessmenttriggered,aux,localneedsidentified,dmnl,dmmuneedsassessmenttriggered,localneedsidentified,exact normalised name; equation comparison,True
+3,disasterdeclaration,aux,dmmuneedsassessmenttriggered,dmnl,disasterdeclaration,dmmuneedsassessmenttriggered,exact normalised name; equation comparison,True
+3,mohrequestforassistance,aux,disasterdeclaration,dmnl,mohrequestforassistance,disasterdeclaration,exact normalised name; equation comparison,True
+3,dayspermonth,aux,30.4375,Days/Month,dayspermonth,30.4375,exact normalised name; equation comparison,True
+3,funding release delay months,aux,2,Months,,,not present by exact normalised name,False
+3,fundingreleasedelay,aux,funding_release_delay_months*dayspermonth,Days,fundingreleasedelay,2,exact normalised name; equation comparison,False
+3,assessment time,aux,1,Days,,,not present by exact normalised name,False
+3,emergency assessment period,aux,dayspermonth*one_month,Days,,,not present by exact normalised name,False
+3,one month,aux,1,Months,,,not present by exact normalised name,False
+3,baselineemergencyfundingneed,aux,100000,ZMW,baselineemergencyfundingneed,100000,exact normalised name; equation comparison,True
+3,fundingmobilisationcapacity,aux,1,dmnl,fundingmobilisationcapacity,1,exact normalised name; equation comparison,True
+3,cd funding share,aux,0.2,dmnl,,,not present by exact normalised name,False
+3,ngo funding share,aux,0.3,dmnl,,,not present by exact normalised name,False
+3,government funding share,aux,1-cd_funding_share-ngo_funding_share,dmnl,,,not present by exact normalised name,False
+3,resultsbasedfinancingsupport,aux,0.2,dmnl,resultsbasedfinancingsupport,0.2,exact normalised name; equation comparison,True
+3,transportoroutreachsupport,aux,0.2,dmnl,transportoroutreachsupport,0.2,exact normalised name; equation comparison,True
+3,outreach spending fraction,aux,0.2,dmnl,,,not present by exact normalised name,False
+3,repairs spending fraction,aux,0.2,dmnl,,,not present by exact normalised name,False
+3,commodities spending fraction,aux,0.25,dmnl,,,not present by exact normalised name,False
+3,funding loss rate fraction,aux,0.05,dmnl,,,not present by exact normalised name,False
+3,facility operations spending fraction,aux,1-outreach_spending_fraction-repairs_spending_fraction-commodities_spending_fraction-funding_loss_rate_fraction,dmnl,,,not present by exact normalised name,False
+3,funding spending time,aux,fundingreleasedelay,Days,,,not present by exact normalised name,False
+3,routine annual health budget,aux,2577995,ZMW,,,not present by exact normalised name,False
+3,routine budget reference days,aux,366,Days,,,not present by exact normalised name,False
+3,routine budget release fraction,aux,1,dmnl,,,not present by exact normalised name,False
+3,routine funding demand,aux,routine_annual_health_budget/routine_budget_reference_days,ZMW/Day,,,not present by exact normalised name,False
+3,routine funding release,aux,"routine_funding_demand*MIN(1,MAX(0,routine_budget_release_fraction))",ZMW/Day,,,not present by exact normalised name,False
+3,routine funding adequacy,aux,"IF routine_funding_demand > 0 THEN MIN(1,MAX(0,routine_funding_release/routine_funding_demand)) ELSE 1",dmnl,,,not present by exact normalised name,False
+3,routine spending,aux,routine_funding_release,ZMW/Day,,,not present by exact normalised name,False
+3,outstanding emergency need,stock,0,ZMW,,,not present by exact normalised name,False
+3,approved funding pipeline,stock,0,ZMW,,,not present by exact normalised name,False
+3,availablemobilisedfunding,stock,0,ZMW,availablemobilisedfunding,0,exact normalised name; equation comparison,True
+3,new emergency need,flow,baselineemergencyfundingneed*mohrequestforassistance/emergency_assessment_period,ZMW/Day,,,not present by exact normalised name,False
+3,emergencyfundingneed,aux,outstanding_emergency_need,ZMW,emergencyfundingneed,"baselineemergencyfundingneed * localneedsidentified * MIN(1, MAX(0, 0.8*climateeventpressure + 0.2*heatwavestressindex))",exact normalised name; equation comparison,False
+3,funding gap,aux,"MAX(0,emergencyfundingneed/(1-funding_loss_rate_fraction)-availablemobilisedfunding-approved_funding_pipeline)",ZMW,,,not present by exact normalised name,False
+3,approved funding requests,flow,"funding_gap*MIN(1,MAX(0,fundingmobilisationcapacity))/assessment_time",ZMW/Day,,,not present by exact normalised name,False
+3,governmentfundingrelease,flow,approved_funding_pipeline*government_funding_share/fundingreleasedelay,ZMW/Day,governmentfundingrelease,"MAX(0, mohrequestforassistance*emergencyfundingneed*fundingmobilisationcapacity/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,cdfundingrelease,flow,approved_funding_pipeline*cd_funding_share/fundingreleasedelay,ZMW/Day,cdfundingrelease,"MAX(0, localneedsidentified*0.2*emergencyfundingneed/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,ngofundingrelease,flow,approved_funding_pipeline*ngo_funding_share/fundingreleasedelay,ZMW/Day,ngofundingrelease,"MAX(0, dmmuneedsassessmenttriggered*0.3*emergencyfundingneed/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,gross emergency withdrawal,aux,"MIN(availablemobilisedfunding,emergencyfundingneed/(1-funding_loss_rate_fraction))/funding_spending_time",ZMW/Day,,,not present by exact normalised name,False
+3,spendingonfacilityoperations,flow,gross_emergency_withdrawal*facility_operations_spending_fraction,ZMW/Day,spendingonfacilityoperations,"MAX(0, 0.30*fundingadequacyindex*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,spendingonoutreachsupport,flow,gross_emergency_withdrawal*outreach_spending_fraction,ZMW/Day,spendingonoutreachsupport,"MAX(0, 0.20*availablemobilisedfunding*((fundingadequacyindex+resultsbasedfinancingsupport+transportoroutreachsupport)/3)/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,spendingonrepairs,flow,gross_emergency_withdrawal*repairs_spending_fraction,ZMW/Day,spendingonrepairs,"MAX(0, 0.20*localneedsidentified*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,spendingoncommodities,flow,gross_emergency_withdrawal*commodities_spending_fraction,ZMW/Day,spendingoncommodities,"MAX(0, 0.25*fundingadequacyindex*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,fundinglossordelay,flow,gross_emergency_withdrawal*funding_loss_rate_fraction,ZMW/Day,fundinglossordelay,"MAX(0, 0.05*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",exact normalised name; equation comparison,False
+3,fulfilled emergency need,flow,spendingonfacilityoperations+spendingonoutreachsupport+spendingonrepairs+spendingoncommodities,ZMW/Day,,,not present by exact normalised name,False
+3,required emergency repair spending,aux,emergencyfundingneed*repairs_spending_fraction/((1-funding_loss_rate_fraction)*funding_spending_time),ZMW/Day,,,not present by exact normalised name,False
+3,fundingadequacyindex,aux,"IF required_emergency_repair_spending > 0 THEN MIN(1,MAX(0,spendingonrepairs/required_emergency_repair_spending)) ELSE routine_funding_adequacy",dmnl,fundingadequacyindex,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",exact normalised name; equation comparison,False
+3,recovery funding adequacy,aux,fundingadequacyindex,dmnl,,,not present by exact normalised name,False

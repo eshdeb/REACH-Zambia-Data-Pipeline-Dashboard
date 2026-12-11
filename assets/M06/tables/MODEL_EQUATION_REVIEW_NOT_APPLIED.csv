@@ -1,0 +1,7 @@
+variable,existing_equation_or_issue,recommended_review,reason
+General_fertility_rate,TFT/12,Supply monthly GFR (births per woman per month),"TFR is lifetime births/woman, not annual GFR"
+NeonatesBeingBorn,Number_of_newly_pregnant_women/12,Female_reproductive_adults*General_fertility_rate,Do not divide an already-monthly rate by 12; pregnancies are not live births
+DyingNeonates,Neonates*(NeonateMortalityRate_PE/12),Neonates*NeonateMortalityRate_PE,Master contains monthly competing-risk intensity; no additional /12
+TIME,0 to 12 months,CalendarYear = SimulationStartYear + TIME/12,Graphical lookups use calendar years; initial stocks are start-year references
+Mortality rate units,Some People/Month or undefined,1/Month,Death flow = stock times per-person intensity
+Migration,No explicit migration flow,Review whether separate migration flows are needed,Official population/SSP references include migration; not a direct forcing input

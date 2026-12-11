@@ -1,0 +1,45 @@
+variable,type,equation,original_unit,action,reason,approved_for_import
+heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,LINK,Use bounded M01 interface; preserve native hazard index and documented reference.,False
+dayspermonth,aux,30.4375,Days/Month,RETAIN,Shared time conversion; harmonise all integrated flows to day.,False
+clinicopeninghours,aux,"MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))",dimensionless,REVISE,"Current expression is a readiness fraction, not hours; use M02 readiness or actual staffed hours; avoid double counting M02 capacity.",False
+fundingadequacyindex,aux,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",dmnl,REVISE,Emergency financial adequacy is not routine salary or recruitment budget. Separate recruitment support from M03 emergency support.,False
+availablehealthworkers,stock,20,HealthWorkers,REVISE,Replace single stock by facility/cadre employed workforce and temporary absence separately or derive available FTE; no arbitrary 20.,False
+accumulatedworkstress,stock,0,dmnl,DEFER,Use workload ratio as observed proxy first; retain stress stock only if delayed burnout/recovery is essential and identifiable.,False
+staffrecruitmentrate,flow,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",HealthWorkers/Months,REVISE,Use observed recruitments or funded vacancies divided by recruitment time; not temporary absence gap.,False
+staffreturnrate,flow,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",HealthWorkers/Months,REVISE,Return from absent stock only; in reduced FTE formulation omit both return and absence flows from employed stock.,False
+staffabsenteerate,flow,"MAX(0, availablehealthworkers*(0.01 + 0.05*heatwave + 0.04*dehydration + 0.04*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",HealthWorkers/Months,REVISE,"Use measured absence fraction in reduced formulation; if dynamic, transfer employed on-duty staff to absent stock; not attrition.",False
+staffattritionrate,flow,"MAX(0, availablehealthworkers*(0.002 + 0.005*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",HealthWorkers/Months,RETAIN CONDITIONAL,"True exits from employed stock; use records or sensitivity only, not estimated from staffing gap.",False
+workstressaccumulationrate,flow,"MAX(0, (0.4*workloadpressure + 0.3*heatwave + 0.3*riskofdehydration)*(1-accumulatedworkstress)/(workstressrecoverytime*dayspermonth))",Per Month,DEFER,Remove from core if stress stock deferred; current arbitrary weights duplicate heat.,False
+workstressrecoveryrate,flow,"MAX(0, accumulatedworkstress/(workstressrecoverytime*dayspermonth))",Per Month,DEFER,Remove from core if stress stock deferred.,False
+numberofhealthcareworkersatdistrictlevel,aux,20,HealthWorkers,DERIVE,"District total is sum of facility assignments plus unique district-only staff, not facility recruitment target.",False
+healthfacilityattendancesallcause,aux,"MAX(0,
+backgroundattendance
++ mchservicedemandfrompopulation
++ climateextraattendances
++ monthlycomplicationreturnvisits)",Visits/Months,LINK,Use demand interface M07 plus non-MCH if not already included; separate demand from completed visits.,False
+heatwave,aux,"MIN(1, MAX(0, heatwavestressindex))",dmnl,MERGE,Alias of already bounded heatwavestressindex; retain public alias only if downstream requires.,False
+dehydration,aux,riskofdehydration,dmnl,MERGE,Identical to riskofdehydration; no independently measured hydration exposure.,False
+riskofdehydration,aux,heatwave,dmnl,MERGE,Identical to heatwave; absorb into one heat response until hydration data available.,False
+fundingstaffsupport,aux,"MIN(1, MAX(0, fundingadequacyindex))",dmnl,MERGE,Clipped duplicate of funding index; keep interface alias only if necessary; no empirical payroll funding multiplier.,False
+healthworkerworkload,aux,IF availablehealthworkers*healthworkerproductivity > 0 THEN healthfacilityattendancesallcause/(availablehealthworkers*healthworkerproductivity) ELSE 999,dimensionless,REVISE,"Demand / actual capacity in same period; report visits per worker separately; zero capacity flagged, not arbitrary 999.",False
+workloadpressure,aux,"MIN(1, healthworkerworkload/monthlyvisitsperworker)",dmnl,REVISE,"Use demand/capacity ratio, not capped at one if measuring excess workload.",False
+healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,REVISE,One heat-related productivity response for present staff; separate absence and infrastructure. No fitted coefficient available.,False
+effectiveconsultationcapacity,aux,availablehealthworkers*healthworkerproductivity*clinicopeninghours*monthlyvisitsperworker,Visits/Months,RETAIN,Sum by facility/cadre of available clinical FTE times service-specific productivity and operating readiness.,False
+waitingtimesatfacility,aux,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",dmnl,REVISE,Rename pressure proxy; waiting time requires queue/service time data (M07/ABM).,False
+absenteeismpressure,aux,"MIN(1, staffabsenteerate/MAX(1, availablehealthworkers))",dmnl,REVISE,"Use absent/rostered FTE (percentage), not a rate divided by stock (1/time).",False
+patientperceivedhealthworkermotivation,aux,"MAX(0, MIN(1, staffmotivationindex*healthworkerproductivity*(1-0.5*accumulatedworkstress)))",dmnl,DEFER,Unvalidated compound proxy; retain only if patient survey and downstream behaviour require it.,False
+staffmotivationindex,aux,1,dmnl,DEFER,Constant 1 and unmeasured; no independent multiplier in core model.,False
+workstressrecoverytime,aux,3,Months,DEFER,"Unobserved recovery time, not needed in reduced model.",False
+staffadjustmenttime,aux,6,Months,RETAIN CONDITIONAL,Only if vacancy-driven recruitment policy is modelled; otherwise use dated hires.,False
+staffprocesscycle,aux,1,Months,MERGE,Unnecessary extra conversion when explicit per-day/per-year rates are defined.,False
+monthlyvisitsperworker,aux,60,Visits/HealthWorkers/Months,REVISE,Use matched service counts per clinical FTE or WISN service standards; observed throughput is not maximum capacity.,False
+baselineallcauseattendance,aux,800,,REVISE,Replace 800 with matched non-MCH/all-cause activity if available; avoid adding MCH twice.,False
+backgroundattendance,aux,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",,REVISE,Use non-MCH activity with consistent population denominator; not all-cause plus MCH.,False
+climateextraattendances,aux,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,,LINK CONDITIONAL,Demand-side M07; only add climate excess not already included; no coefficient inferred from staff counts.,False
+initialscheduledmchattendance,aux,100,,REVISE,"Use observed MCH activity or M07 demand interface, not placeholder 100; omit if direct non-MCH series.",False
+baselinenonmchattendance,aux,"MAX(0, baselineallcauseattendance - initialscheduledmchattendance)",,DERIVE,"Only subtract MCH from all-cause if same scope, mutually exclusive encounters; currently unused.",False
+mchservicedemandfrompopulation,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,LINK,"Use M06/M07 age/service demand; avoid arbitrary 0.10, 0.02 and double counting.",False
+monthlycomplicationreturnvisits,aux,0,,LINK CONDITIONAL,Use M07 complication return visits only once; zero placeholder not evidence.,False

@@ -1,0 +1,35 @@
+variable,original_stella_units,units,export_multiplier,import_rule
+flood_stress_output,stress,dimensionless index,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+heat_stress_output,stress,dimensionless index,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+compound_stress_output,dimensionless,dimensionless index,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+recovery_funding_adequacy,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+standard_integrity_baseline,percent,%,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+full_power_baseline,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+power_susceptibility_factor,1/Days,%/day,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+power_restoration_delay,Days,Days,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+backup_readiness_fraction,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+road_flood_susceptibility,1/Days,%/day,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+road_restoration_delay,Days,Days,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+water_power_dependency,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+water_vulnerability_factor,1/Days,%/day,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+water_restoration_delay,Days,Days,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+cold_chain_heat_sensitivity,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+cold_chain_power_dependency,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+cold_chain_disruption_factor,1/Days,%/day,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+cold_chain_restoration_delay,Days,Days,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+communications_power_dependency,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+communications_disruption_factor,1/Days,%/day,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+communications_restoration_delay,Days,Days,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+Power_Service_Availability,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+Road_Bridge_Integrity,percent,%,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+Clean_Water_Availability,percent,%,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+Cold_Chain_Integrity,percent,%,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+Communications_Integrity,percent,%,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+mapped_road_length,kilometres,kilometres,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+mapped_facility_count,facilities,facilities,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+early_warning_infrastructure_protection,dimensionless,%,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+Health_Facility_Structural_Integrity,percent,%,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+facility_restoration_delay,Days,Days,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+facility_damage_susceptibility,1/Days,%/day,100.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+referencefloodstress,stress,dimensionless index,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations
+referenceheatstress,stress,dimensionless index,1.0,Divide exported numeric value by export_multiplier before using unchanged STELLA equations

@@ -1,0 +1,53 @@
+district,variable,status,source,limitation,approved_for_import
+Senanga,flood stress output,historical time series,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M02_V06_FINAL\M02_HISTORICAL_FORCING_NATIVE.csv,"Native stress index, daily 1981–2023",False
+Senanga,heat stress output,historical time series,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M02_V06_FINAL\M02_HISTORICAL_FORCING_NATIVE.csv,"Native stress index, daily 1981–2023",False
+Senanga,compound stress output,historical time series,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M02_V06_FINAL\M02_HISTORICAL_FORCING_NATIVE.csv,"Native stress index, daily 1981–2023",False
+Senanga,referencefloodstress,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Senanga,referenceheatstress,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Senanga,referencecompoundstress,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Senanga,dayspermonth,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Senanga,funding release delay months,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,assessment time,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,one month,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Senanga,baselineemergencyfundingneed,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,fundingmobilisationcapacity,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,cd funding share,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,ngo funding share,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,resultsbasedfinancingsupport,provisional model default,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Not observed or calibrated,False
+Senanga,transportoroutreachsupport,provisional model default,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Not observed or calibrated,False
+Senanga,outreach spending fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,repairs spending fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,commodities spending fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,funding loss rate fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,routine annual health budget,documented council allocation proxy,https://www.senangacouncil.gov.zm/wp-content/uploads/2025/06/SENANGA-TOWN-BUDGET-REPORT-2025.pdf#page=38,"2024 nominal ZMW; constant reference-year experiment, not historical financial series",False
+Senanga,routine budget reference days,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Senanga,routine budget release fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Senanga,outstanding emergency need,initial condition assumption,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Zero emergency balances assumed at start, not verified",False
+Senanga,approved funding pipeline,initial condition assumption,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Zero emergency balances assumed at start, not verified",False
+Senanga,availablemobilisedfunding,initial condition assumption,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Zero emergency balances assumed at start, not verified",False
+Sinazongwe,flood stress output,historical time series,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M02_V06_FINAL\M02_HISTORICAL_FORCING_NATIVE.csv,"Native stress index, daily 1981–2023",False
+Sinazongwe,heat stress output,historical time series,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M02_V06_FINAL\M02_HISTORICAL_FORCING_NATIVE.csv,"Native stress index, daily 1981–2023",False
+Sinazongwe,compound stress output,historical time series,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M02_V06_FINAL\M02_HISTORICAL_FORCING_NATIVE.csv,"Native stress index, daily 1981–2023",False
+Sinazongwe,referencefloodstress,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Sinazongwe,referenceheatstress,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Sinazongwe,referencecompoundstress,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Sinazongwe,dayspermonth,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Sinazongwe,funding release delay months,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,assessment time,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,one month,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Sinazongwe,baselineemergencyfundingneed,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,fundingmobilisationcapacity,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,cd funding share,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,ngo funding share,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,resultsbasedfinancingsupport,provisional model default,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Not observed or calibrated,False
+Sinazongwe,transportoroutreachsupport,provisional model default,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Not observed or calibrated,False
+Sinazongwe,outreach spending fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,repairs spending fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,commodities spending fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,funding loss rate fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,routine annual health budget,documented council allocation proxy,https://www.sinazongwecouncil.gov.zm/wp-content/uploads/2025/01/2025-BUDGET.pdf#page=35,"2024 nominal ZMW; constant reference-year experiment, not historical financial series",False
+Sinazongwe,routine budget reference days,model definition,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Reference-year day count or model convention, not observation",False
+Sinazongwe,routine budget release fraction,provisional scenario,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,Analyst-selected range; not confidence interval,False
+Sinazongwe,outstanding emergency need,initial condition assumption,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Zero emergency balances assumed at start, not verified",False
+Sinazongwe,approved funding pipeline,initial condition assumption,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Zero emergency balances assumed at start, not verified",False
+Sinazongwe,availablemobilisedfunding,initial condition assumption,D:\SDM_Final_Model\Final_Stella_Data\Module 03\Senanga_Module03_STANDALONE_V03.stmx,"Zero emergency balances assumed at start, not verified",False

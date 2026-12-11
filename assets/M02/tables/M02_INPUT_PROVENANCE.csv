@@ -1,0 +1,69 @@
+district,variable,working_class,source,limitation,approved_for_import
+Senanga,flood_stress_output,Historical time series,M02_HISTORICAL_FORCING_NATIVE.csv,Original V01 native forcing verified against inverse conversion,False
+Senanga,heat_stress_output,Historical time series,M02_HISTORICAL_FORCING_NATIVE.csv,Original V01 native forcing verified against inverse conversion,False
+Senanga,compound_stress_output,Historical time series,M02_HISTORICAL_FORCING_NATIVE.csv,Original V01 native forcing verified against inverse conversion,False
+Senanga,recovery_funding_adequacy,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False
+Senanga,standard_integrity_baseline,Reference or reviewed candidate (not approved),attached STELLA,"Normalisation constant, not observation",False
+Senanga,full_power_baseline,Reference or reviewed candidate (not approved),attached STELLA,"Normalisation constant, not observation",False
+Senanga,power_susceptibility_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,power_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,backup_readiness_fraction,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,road_flood_susceptibility,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling; envelope includes conditional economic-loss transfer, not structural calibration",False
+Senanga,road_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,water_power_dependency,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,water_vulnerability_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,water_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,cold_chain_heat_sensitivity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,cold_chain_power_dependency,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,cold_chain_disruption_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,cold_chain_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,communications_power_dependency,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,communications_disruption_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,communications_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,Power_Service_Availability,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,Road_Bridge_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,Clean_Water_Availability,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,Cold_Chain_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,Communications_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,mapped_road_length,Reference or reviewed candidate (not approved),V04 existing GIS constants,"Fixed mapped inventory, not historical inventory or functionality",False
+Senanga,mapped_facility_count,Reference or reviewed candidate (not approved),V04 existing GIS constants,"Fixed mapped inventory, not historical inventory or functionality",False
+Senanga,early_warning_infrastructure_protection,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False
+Senanga,Health_Facility_Structural_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,facility_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,facility_damage_susceptibility,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Senanga,referencefloodstress,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False
+Senanga,referenceheatstress,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False
+Sinazongwe,flood_stress_output,Historical time series,M02_HISTORICAL_FORCING_NATIVE.csv,Original V01 native forcing verified against inverse conversion,False
+Sinazongwe,heat_stress_output,Historical time series,M02_HISTORICAL_FORCING_NATIVE.csv,Original V01 native forcing verified against inverse conversion,False
+Sinazongwe,compound_stress_output,Historical time series,M02_HISTORICAL_FORCING_NATIVE.csv,Original V01 native forcing verified against inverse conversion,False
+Sinazongwe,recovery_funding_adequacy,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False
+Sinazongwe,standard_integrity_baseline,Reference or reviewed candidate (not approved),attached STELLA,"Normalisation constant, not observation",False
+Sinazongwe,full_power_baseline,Reference or reviewed candidate (not approved),attached STELLA,"Normalisation constant, not observation",False
+Sinazongwe,power_susceptibility_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,power_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,backup_readiness_fraction,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,road_flood_susceptibility,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling; envelope includes conditional economic-loss transfer, not structural calibration",False
+Sinazongwe,road_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,water_power_dependency,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,water_vulnerability_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,water_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,cold_chain_heat_sensitivity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,cold_chain_power_dependency,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,cold_chain_disruption_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,cold_chain_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,communications_power_dependency,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,communications_disruption_factor,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,communications_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,Power_Service_Availability,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,Road_Bridge_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,Clean_Water_Availability,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,Cold_Chain_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,Communications_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,mapped_road_length,Reference or reviewed candidate (not approved),V04 existing GIS constants,"Fixed mapped inventory, not historical inventory or functionality",False
+Sinazongwe,mapped_facility_count,Reference or reviewed candidate (not approved),V04 existing GIS constants,"Fixed mapped inventory, not historical inventory or functionality",False
+Sinazongwe,early_warning_infrastructure_protection,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False
+Sinazongwe,Health_Facility_Structural_Integrity,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,facility_restoration_delay,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,facility_damage_susceptibility,Provisional scenario,V05 analyst-selected sensitivity ranges,"Not measured, not fitted; independent triangular scenario sampling",False
+Sinazongwe,referencefloodstress,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False
+Sinazongwe,referenceheatstress,Fixed boundary assumption,Original STELLA default,Fixed until cross-module or policy review,False

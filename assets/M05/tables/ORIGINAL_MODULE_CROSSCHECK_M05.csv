@@ -1,0 +1,52 @@
+module,latest_variable,type,latest_equation,latest_units,old_matching_variable,old_equation,comparison,equation_text_identical
+5,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+5,dayspermonth,aux,30.4375,Days/Month,dayspermonth,30.4375,exact normalised name; equation comparison,True
+5,clinicopeninghours,aux,"MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))",dimensionless,clinicopeninghours,"MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))",exact normalised name; equation comparison,True
+5,fundingadequacyindex,aux,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",dmnl,fundingadequacyindex,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",exact normalised name; equation comparison,True
+5,availablehealthworkers,stock,20,HealthWorkers,availablehealthworkers,20,exact normalised name; equation comparison,True
+5,accumulatedworkstress,stock,0,dmnl,accumulatedworkstress,0,exact normalised name; equation comparison,True
+5,staffrecruitmentrate,flow,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",HealthWorkers/Months,staffrecruitmentrate,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",exact normalised name; equation comparison,True
+5,staffreturnrate,flow,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",HealthWorkers/Months,staffreturnrate,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",exact normalised name; equation comparison,True
+5,staffabsenteerate,flow,"MAX(0, availablehealthworkers*(0.01 + 0.05*heatwave + 0.04*dehydration + 0.04*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",HealthWorkers/Months,staffabsenteerate,"MAX(0, availablehealthworkers*(0.01 + 0.05*heatwave + 0.04*dehydration + 0.04*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",exact normalised name; equation comparison,True
+5,staffattritionrate,flow,"MAX(0, availablehealthworkers*(0.002 + 0.005*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",HealthWorkers/Months,staffattritionrate,"MAX(0, availablehealthworkers*(0.002 + 0.005*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",exact normalised name; equation comparison,True
+5,workstressaccumulationrate,flow,"MAX(0, (0.4*workloadpressure + 0.3*heatwave + 0.3*riskofdehydration)*(1-accumulatedworkstress)/(workstressrecoverytime*dayspermonth))",Per Month,workstressaccumulationrate,"MAX(0, (0.4*workloadpressure + 0.3*heatwave + 0.3*riskofdehydration)*(1-accumulatedworkstress)/(workstressrecoverytime*dayspermonth))",exact normalised name; equation comparison,True
+5,workstressrecoveryrate,flow,"MAX(0, accumulatedworkstress/(workstressrecoverytime*dayspermonth))",Per Month,workstressrecoveryrate,"MAX(0, accumulatedworkstress/(workstressrecoverytime*dayspermonth))",exact normalised name; equation comparison,True
+5,numberofhealthcareworkersatdistrictlevel,aux,20,HealthWorkers,numberofhealthcareworkersatdistrictlevel,20,exact normalised name; equation comparison,True
+5,healthfacilityattendancesallcause,aux,"MAX(0,
+backgroundattendance
++ mchservicedemandfrompopulation
++ climateextraattendances
++ monthlycomplicationreturnvisits)",Visits/Months,healthfacilityattendancesallcause,"MAX(0,
+backgroundattendance
++ mchservicedemandfrompopulation
++ climateextraattendances
++ monthlycomplicationreturnvisits)",exact normalised name; equation comparison,True
+5,heatwave,aux,"MIN(1, MAX(0, heatwavestressindex))",dmnl,heatwave,"MIN(1, MAX(0, heatwavestressindex))",exact normalised name; equation comparison,True
+5,dehydration,aux,riskofdehydration,dmnl,dehydration,riskofdehydration,exact normalised name; equation comparison,True
+5,riskofdehydration,aux,heatwave,dmnl,riskofdehydration,heatwave,exact normalised name; equation comparison,True
+5,fundingstaffsupport,aux,"MIN(1, MAX(0, fundingadequacyindex))",dmnl,fundingstaffsupport,"MIN(1, MAX(0, fundingadequacyindex))",exact normalised name; equation comparison,True
+5,healthworkerworkload,aux,IF availablehealthworkers*healthworkerproductivity > 0 THEN healthfacilityattendancesallcause/(availablehealthworkers*healthworkerproductivity) ELSE 999,dimensionless,healthworkerworkload,IF availablehealthworkers*healthworkerproductivity > 0 THEN healthfacilityattendancesallcause/(availablehealthworkers*healthworkerproductivity) ELSE 999,exact normalised name; equation comparison,True
+5,workloadpressure,aux,"MIN(1, healthworkerworkload/monthlyvisitsperworker)",dmnl,workloadpressure,"MIN(1, healthworkerworkload/monthlyvisitsperworker)",exact normalised name; equation comparison,True
+5,healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,healthworkerproductivity,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",exact normalised name; equation comparison,True
+5,effectiveconsultationcapacity,aux,availablehealthworkers*healthworkerproductivity*clinicopeninghours*monthlyvisitsperworker,Visits/Months,effectiveconsultationcapacity,availablehealthworkers*healthworkerproductivity*clinicopeninghours*monthlyvisitsperworker,exact normalised name; equation comparison,True
+5,waitingtimesatfacility,aux,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",dmnl,waitingtimesatfacility,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",exact normalised name; equation comparison,True
+5,absenteeismpressure,aux,"MIN(1, staffabsenteerate/MAX(1, availablehealthworkers))",dmnl,absenteeismpressure,"MIN(1, staffabsenteerate/MAX(1, availablehealthworkers))",exact normalised name; equation comparison,True
+5,patientperceivedhealthworkermotivation,aux,"MAX(0, MIN(1, staffmotivationindex*healthworkerproductivity*(1-0.5*accumulatedworkstress)))",dmnl,patientperceivedhealthworkermotivation,"MAX(0, MIN(1, staffmotivationindex*healthworkerproductivity*(1-0.5*accumulatedworkstress)))",exact normalised name; equation comparison,True
+5,staffmotivationindex,aux,1,dmnl,staffmotivationindex,1,exact normalised name; equation comparison,True
+5,workstressrecoverytime,aux,3,Months,workstressrecoverytime,3,exact normalised name; equation comparison,True
+5,staffadjustmenttime,aux,6,Months,staffadjustmenttime,6,exact normalised name; equation comparison,True
+5,staffprocesscycle,aux,1,Months,staffprocesscycle,1,exact normalised name; equation comparison,True
+5,monthlyvisitsperworker,aux,60,Visits/HealthWorkers/Months,monthlyvisitsperworker,60,exact normalised name; equation comparison,True
+5,baselineallcauseattendance,aux,800,,baselineallcauseattendance,800,exact normalised name; equation comparison,True
+5,backgroundattendance,aux,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",,backgroundattendance,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",exact normalised name; equation comparison,True
+5,climateextraattendances,aux,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,,climateextraattendances,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,exact normalised name; equation comparison,True
+5,initialscheduledmchattendance,aux,100,,initialscheduledmchattendance,100,exact normalised name; equation comparison,True
+5,baselinenonmchattendance,aux,"MAX(0, baselineallcauseattendance - initialscheduledmchattendance)",,baselinenonmchattendance,"MAX(0, baselineallcauseattendance - initialscheduledmchattendance)",exact normalised name; equation comparison,True
+5,mchservicedemandfrompopulation,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,mchservicedemandfrompopulation,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",exact normalised name; equation comparison,True
+5,monthlycomplicationreturnvisits,aux,0,,monthlycomplicationreturnvisits,0,exact normalised name; equation comparison,True

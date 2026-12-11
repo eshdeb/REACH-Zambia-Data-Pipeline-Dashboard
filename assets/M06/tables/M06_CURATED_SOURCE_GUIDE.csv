@@ -1,0 +1,6 @@
+﻿source,reference_or_file,use_in_module,scope_and_limitation
+ZamStats census and projections,https://www.zamstats.gov.zm/wp-content/uploads/2023/12/2000-Census-of-population-and-housing-summary-report.pdf#page=23,District historical census anchors; district age-sex tables,Between-census series reconstructed.
+UN World Population Prospects 2024,https://population.un.org/wpp/,"National age-sex shares, fertility and mortality proxies","National proxies, not district observations."
+WorldPop,https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2023/ZMB/v1/100m/constrained/zmb_pop_2023_CN_100m_R2025A_v1.tif,Gridded population comparison,Modelled spatial estimates.
+DHS and World Bank indicators,M06_INPUT_PROVENANCE_FINAL.csv,Provincial and national mortality/fertility reference series,Rates transferred with limitations.
+SSP-anchored demographic scenarios,M06_ALL_INPUTS_MASTER_FINAL.csv,"480 annual district–scenario rows, 1981–2100","Future projections, not observations; historical gaps retained."

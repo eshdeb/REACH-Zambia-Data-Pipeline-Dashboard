@@ -1,0 +1,4351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee"/>
+		<name>Module 07</name>
+		<uuid>873ce6ac-3597-4d97-b663-4852d3e933f6</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.1.2" isee:build_number="3810" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="false" trusted="false" tampered="true" uses="true" analyzed="false" log_truncated="true" timestamp="1796134048" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="1" signature="CPFd4r1hlz4EM/OQT72ub+SyFlId9Nfhs0iO8ZkrPzlNM+HMgWJLCNx2DJ2iApAYgG15lQaybRt++LlK9NJSDw=="/>
+		<settings>
+			<isee:setting key="problemStatement" value="Estou tendo que desenha o workload de trabalho em decorrência de eventos climáticos, como ondas e calor e enchentes. Em ondas de calor, os acs trabalham menos horas do dia devido ao calor. 
+Já em relação as enchentes, parte da equipe médica não consegue comparecer nas UBS e existe tb demanda nos shelters. Aumento a carga de trabalho desses momentos. Outro ponto importante é que a população não consegue chegar as UBS para as consuptas e acompanhamentos"/>
+			<isee:setting key="quantitative/backgroundKnowledge" value="estou modelando o impacto das mudanças climáticas na saúde e preciso modelar esses mecanismos"/>
+			<isee:setting key="quantitative/problemStatement" value="workload health facility"/>
+		</settings>
+	</ai_information>
+	<sim_specs isee:sim_duration="1.5" isee:run_prefix="Run" isee:simulation_delay="0.125" isee:restore_on_start="false" method="Euler" time_units="Months" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>0</start>
+		<stop>12</stop>
+		<dt reciprocal="true">4</dt>
+	</sim_specs>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+			<isee:tag_style tag="Tag 1"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="People">
+			<eqn/>
+			<alias>person</alias>
+			<alias>persons</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+		<unit name="Months">
+			<eqn/>
+			<alias>mo</alias>
+			<alias>month</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<aux name="floodingstressindex" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing floodingstressindex.
+
+2) Equation used:
+MIN(1, MAX(0, flood_stress_output/referencefloodstress))
+
+3) How calculated:
+The model calculates this variable using: MIN(1, MAX(0, flood_stress_output/referencefloodstress)). The calculation uses flood stress output, referencefloodstress.
+
+4) Why this equation is used:
+MIN and MAX are used to keep the result within a feasible range, commonly a proportion from 0 to 1 or a non-negative value.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the bounded scale is appropriate for this variable and that values outside the bound should be clipped.
+
+6) Variables used:
+flood stress output, referencefloodstress
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyfloodingstressindex Cross-module use by: climateinfrastructureshock (2) Infrastructure Module), climatewaterstress (2) Infrastructure Module), climateeventpressure (3) Mobilisation of \nFunding Zambia), climatehazardpressure (2) Infrastructure Module), floodwarningtrigger (08) Intervention module), climatewarningindex (08) Intervention module), floodwarningsignal (08) Intervention module)
+</doc>
+				<eqn>MIN(1, MAX(0, flood_stress_output/referencefloodstress))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="heatwavestressindex" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing heatwavestressindex.
+
+2) Equation used:
+MIN(1, MAX(0, heat_stress_output/referenceheatstress))
+
+3) How calculated:
+The model calculates this variable using: MIN(1, MAX(0, heat_stress_output/referenceheatstress)). The calculation uses heat stress output, referenceheatstress.
+
+4) Why this equation is used:
+MIN and MAX are used to keep the result within a feasible range, commonly a proportion from 0 to 1 or a non-negative value.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the bounded scale is appropriate for this variable and that values outside the bound should be clipped.
+
+6) Variables used:
+heat stress output, referenceheatstress
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyheatwavestressindex Cross-module use by: emergencyfundingneed (3) Mobilisation of \nFunding Zambia), heatwave (5) Staff Availability\nand Workloads module), climatewaterstress (2) Infrastructure Module), coldchainclimatestress (2) Infrastructure Module), climatehazardpressure (2) Infrastructure Module), heatwarningtrigger (08) Intervention module), climatewarningindex (08) Intervention module), heatwavewarningsignal (08) Intervention module)
+
+</doc>
+				<eqn>MIN(1, MAX(0, heat_stress_output/referenceheatstress))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="dayspermonth" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing dayspermonth.
+
+2) Equation used: 30.4375
+
+3) How calculated:
+This is a fixed value in the current model. It is set to 30.4375.
+
+4) Why this equation is used:
+The fixed value provides the current model setting or placeholder parameter needed for the model to run.
+
+5) Unit and assumption:
+Unit: Days/Month.
+Assumption: Assumes the current fixed value is acceptable for Version 1 until it is replaced or confirmed with final data or team judgement.
+
+6) Variables used:
+None detected from the current equation.
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyfloodingstressindex, monthindex, monthlyheatwavestressindex, monthlycompoundhazardstressindex Cross-module use by: roaddamagerate (2) Infrastructure Module), facilitydamagerate (2) Infrastructure Module), waterdamagerate (2) Infrastructure Module), coldchaindamagerate (2) Infrastructure Module), communicationsdamagerate (2) Infrastructure Module), roadrepairrate (2) Infrastructure Module), facilityrepairrate (2) Infrastructure Module), waterrepairrate (2) Infrastructure Module), coldchainrepairrate (2) Infrastructure Module), communicationsrepairrate (2) Infrastructure Module), governmentfundingrelease (3) Mobilisation of \nFunding Zambia), cdfundingrelease (3) Mobilisation of \nFunding Zambia), ngofundingrelease (3) Mobilisation of \nFunding Zambia), spendingonfacilityoperations (3) Mobilisation of \nFunding Zambia), spendingonoutreachsupport (3) Mobilisation of \nFunding Zambia), spendingonrepairs (3) Mobilisation of \nFunding Zambia), spendingoncommodities (3) Mobilisation of \nFunding Zambia), fundinglossordelay (3) Mobilisation of \nFunding Zambia), commodityorderingrate (4) Municipal and Facility\nHealth Commodities), drugdeliveryrate (4) Municipal and Facility\nHealth Commodities) ...
+
+</doc>
+				<eqn>30.4375</eqn>
+				<units>Days/Month</units>
+			</aux>
+			<aux name="abilitytoaccessfacility" ai_state="G">
+				<doc>The physical capacity of the population to receive care.</doc>
+				<eqn>MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="infrastructureavai\nlabilityaccessindex" ai_state="G">
+				<doc>Overall index.</doc>
+				<eqn>(abilitytoaccessfacility+clinicopeninghours+medicinesdeliveriestofacilities+ColdChainIntegrity/100+CleanWaterAvailability/100+CommunicationsIntegrity/100)/6</eqn>
+				<units>dimensionless</units>
+			</aux>
+			<aux name="vaccineviabilityindex" ai_state="F">
+				<eqn>MIN(1, MAX(0, ColdChainIntegrity/100))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="commodityavailabilityindex" ai_state="F">
+				<eqn>MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="healthworkerproductivity" ai_state="F">
+				<eqn>MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="waitingtimesatfacility" ai_state="F">
+				<eqn>MIN(1, IF effectiveconsultationcapacity &gt; 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<stock name="Infants" ai_state="H">
+				<doc>Children aged 1 month to 1 year.</doc>
+				<eqn>InitialInfants</eqn>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<aux name="NumberOfNewlyPregnantWomen" ai_state="H">
+				<doc>New pregnancies per month.</doc>
+				<eqn>FemaleReproductiveAdults * GeneralFertilityRate</eqn>
+				<units>People/Month</units>
+			</aux>
+			<stock name="Toddlers" ai_state="H">
+				<doc>Children aged 1 year to 5 years.</doc>
+				<eqn>InitialToddlers</eqn>
+				<non_negative/>
+				<units>People</units>
+			</stock>
+			<aux name="Above45MortalityRateProjected" ai_state="F">
+				<eqn>0.0039263435</eqn>
+			</aux>
+			<aux name="TotalPopulation" ai_state="H">
+				<doc>Sum of all age-based population stocks.</doc>
+				<eqn> ObservedTotalPopulation</eqn>
+				<units>People</units>
+			</aux>
+			<aux name="pregnantwomeninput" ai_state="G">
+				<doc>Number of pregnant women entering the care pathway monthly.</doc>
+				<eqn>NumberOfNewlyPregnantWomen/dayspermonth</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="timelinessofcareseeking" ai_state="G">
+				<doc>The speed with which care is sought upon need.</doc>
+				<eqn>0.60</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="willingnesstotravel" ai_state="G">
+				<doc>User willingness to travel distances for services.</doc>
+				<eqn>0.65</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="healthfacilityoperationsinput" ai_state="G">
+				<doc>Operational status and readiness of the facility.</doc>
+				<eqn>MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="perceivedimportanceofanctohouseholds" ai_state="G">
+				<doc>Social value attributed to antenatal care.</doc>
+				<eqn>0.75</eqn>
+				<units>dmnl</units>
+			</aux>
+			<flow name="attendanc1" ai_state="G">
+				<doc>The rate at which pregnant women attend their first ANC visit.</doc>
+				<eqn>pregnantwomeninput*anc1rate*ancserviceuptakeindex</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="continuetoanc3" ai_state="G">
+				<doc>The rate at which women transition from ANC1 to ANC3.</doc>
+				<eqn>ANC1*anc3continuationrate*maternalserviceuptakeindex</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="dropoutafteranc1" ai_state="G">
+				<doc>The rate at which women stop attending ANC after the first visit.</doc>
+				<eqn>ANC1*anc1dropoutrate*(1-maternalserviceuptakeindex)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="institutionaldeliveryflow" ai_state="G">
+				<doc>The rate of women delivering in health facilities.</doc>
+				<eqn>ANC3*facilitydeliveryrate*maternalserviceuptakeindex</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="homedeliveryflow" ai_state="G">
+				<doc>The rate of women delivering at home after ANC visits.</doc>
+				<eqn>ANC3*homedeliveryrate*(1-maternalserviceuptakeindex)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="postnatalcareflow" ai_state="G">
+				<doc>The rate of transitioning from institutional delivery to PNC.</doc>
+				<eqn>InstitutionalDeliveries*pncrate*maternalserviceuptakeindex</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="leavewithoutpnc" ai_state="G">
+				<doc>The rate of women leaving the facility after delivery without receiving PNC.</doc>
+				<eqn>InstitutionalDeliveries*leavewithoutpncrate*(1-maternalserviceuptakeindex)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="completepnc" ai_state="G">
+				<doc>The rate at which women complete the PNC phase.</doc>
+				<eqn>PNC*pnccompletionrate</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="ancserviceuptakeindex" ai_state="G">
+				<doc>Standardized index for ANC participation drivers.</doc>
+				<eqn>MIN(1,MAX(0,(0.30*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.15*willingnesstotravel)+(0.20*perceivedimportanceofanctohouseholds)+(0.15*healthfacilityoperationsinput)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="maternalserviceuptakeindex" ai_state="G">
+				<doc>Standardized index for overall maternal health service usage.</doc>
+				<eqn>MIN(1,MAX(0,(0.50*ancserviceuptakeindex)+(0.50*healthfacilityoperationsinput)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="homedeliveries" ai_state="G">
+				<doc>The calculated volume of births occurring at home.</doc>
+				<eqn>homedeliveryflow</eqn>
+				<units>people/month</units>
+			</aux>
+			<aux name="anc1rate" ai_state="G">
+				<doc>The baseline rate of first ANC visit attendance.</doc>
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="anc3continuationrate" ai_state="G">
+				<doc>The fractional rate of continuation to the third visit.</doc>
+				<eqn>anc3continuationratemonthly/dayspermonth</eqn>
+				<gf>
+					<yscale min="0" max="100"/>
+					<xpts>0,12,24,36,48,60,72,84,96,108,120</xpts>
+					<ypts>0.08425,0.08025,0.07408,0.07742,0.082,0.08333,0.073,0.06942,0.05258,0.053,0.053</ypts>
+				</gf>
+				<units>1/Days</units>
+			</aux>
+			<aux name="anc1dropoutrate" ai_state="G">
+				<doc>The fractional rate of dropout after the first visit.</doc>
+				<eqn>0.007/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="facilitydeliveryrate" ai_state="G">
+				<doc>The fractional rate of facility-based births.</doc>
+				<eqn>facilitydeliveryratemonthly/dayspermonth</eqn>
+				<gf>
+					<yscale min="0" max="2"/>
+					<xpts>0,12,24,36,48,60,72,84,96,108,120</xpts>
+					<ypts>0.05883,0.05075,0.04792,0.04867,0.06233,0.06908,0.04808,0.04925,0.03692,0.03583,0.03583</ypts>
+				</gf>
+				<units>1/Days</units>
+			</aux>
+			<aux name="homedeliveryrate" ai_state="G">
+				<doc>The fractional rate of home-based births.</doc>
+				<eqn>0.019/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="pncrate" ai_state="G">
+				<doc>The fractional rate of postnatal care uptake.</doc>
+				<eqn>pncratemonthly/dayspermonth</eqn>
+				<gf>
+					<xscale min="0" max="120"/>
+					<yscale min="0" max="100"/>
+					<ypts>0.04392,0.03542,0.03883,0.04108,0.02708,0.0445,0.04808,0.04908,0.03692,0.03333,0.03333</ypts>
+				</gf>
+				<units>1/Days</units>
+			</aux>
+			<aux name="leavewithoutpncrate" ai_state="G">
+				<doc>The fractional rate of discharge without PNC.</doc>
+				<eqn> 0.009/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="pnccompletionrate" ai_state="G">
+				<doc>The fractional rate of PNC completion.</doc>
+				<eqn> 0.10/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<stock name="ANC1" ai_state="G">
+				<doc>Women who have completed their first antenatal care visit.</doc>
+				<eqn>1074</eqn>
+				<inflow>attendanc1</inflow>
+				<outflow>continuetoanc3</outflow>
+				<outflow>dropoutafteranc1</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="ANC3" ai_state="G">
+				<doc>Women who have progressed to at least three antenatal care visits.</doc>
+				<eqn>2406</eqn>
+				<inflow>continuetoanc3</inflow>
+				<outflow>institutionaldeliveryflow</outflow>
+				<outflow>homedeliveryflow</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="InstitutionalDeliveries" ai_state="G">
+				<doc>Women who have given birth in a health facility.</doc>
+				<eqn>1627</eqn>
+				<inflow>institutionaldeliveryflow</inflow>
+				<outflow>postnatalcareflow</outflow>
+				<outflow>leavewithoutpnc</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="PNC" ai_state="G">
+				<doc>Women receiving postnatal care services.</doc>
+				<eqn>0</eqn>
+				<inflow>postnatalcareflow</inflow>
+				<outflow>completepnc</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="FullyImmunizedUnder1" ai_state="H">
+				<doc>Infants under 1 year who have completed the full immunization schedule.</doc>
+				<eqn>791</eqn>
+				<inflow>immunizedbefore1</inflow>
+				<outflow>agingoutofunder1</outflow>
+				<non_negative/>
+				<units>people</units>
+			</stock>
+			<flow name="immunizedbefore1" ai_state="H">
+				<doc>The rate at which infants complete their full schedule before age 1.</doc>
+				<eqn>vaccinationattendance*under1completionrate*viablevaccinedoses</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="agingoutofunder1" ai_state="H">
+				<doc>Rate at which fully immunized infants transition to the next age cohort.</doc>
+				<eqn>FullyImmunizedUnder1/(under1retentiontime*dayspermonth)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<stock name="FullyImmunizedUnder2" ai_state="H">
+				<doc>Toddlers between 1-2 years who have completed their required vaccinations.</doc>
+				<eqn>692</eqn>
+				<inflow>immunizedbefore2</inflow>
+				<outflow>agingoutofunder2</outflow>
+				<non_negative/>
+				<units>people</units>
+			</stock>
+			<flow name="agingoutofunder2" ai_state="H">
+				<doc>Rate at which fully immunized toddlers exit the tracking window.</doc>
+				<eqn>FullyImmunizedUnder2/(under2retentiontime*dayspermonth)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="immunizedbefore2" ai_state="H">
+				<doc>The rate at which toddlers complete their full schedule before age 2.</doc>
+				<eqn>toddlercohortinput*under2completionrate*immunisationserviceuptakeindex*viablevaccinedoses</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="infantcohortinput" ai_state="H">
+				<doc>Monthly approximations derived from population cohort values.</doc>
+				<eqn>Infants/dayspermonth</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="toddlercohortinput" ai_state="H">
+				<doc>Monthly approximations derived from population cohort values.</doc>
+				<eqn>Toddlers/dayspermonth</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="availabilityofoutr\neachhealthservices" ai_state="H">
+				<doc>Level of service delivery outside facility walls.</doc>
+				<eqn>0.70</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="perceivedimportanceofv\naccinationtohouseholds" ai_state="H">
+				<doc>Social value attributed to vaccination.</doc>
+				<eqn>0.75</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="immunisationserviceuptakeindex" ai_state="H">
+				<doc>Standardized index for immunization participation drivers.</doc>
+				<eqn>MIN(1,MAX(0,(0.25*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.20*availabilityofoutr_eachhealthservices)+(0.20*perceivedimportanceofv_accinationtohouseholds)+(0.15*healthfacilityoperationsinput)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="vaccinationattendance" ai_state="H">
+				<doc>The rate at which infants are brought for vaccination.</doc>
+				<eqn>infantcohortinput*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex)+(0.20*MIN(1,postnatalcareflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))+(0.15*MIN(1,institutionaldeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))-(0.10*MIN(1,homedeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))))</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="dtp3coverage" ai_state="H">
+				<doc>Coverage rate for third dose DTP as a proxy for infant immunization.</doc>
+				<eqn>MIN(1,MAX(0,immunizedbefore1/MAX(1,infantcohortinput)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="averagemonthlycoverage" ai_state="H">
+				<doc>Composite performance index across all maternal and child services.</doc>
+				<eqn>MIN(1,MAX(0,(maternalserviceuptakeindex+ancserviceuptakeindex+immunisationserviceuptakeindex)/3))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="totalimmunisationcoverage" ai_state="H">
+				<doc>Total coverage rate for the targeted pediatric population.</doc>
+				<eqn>MIN(1,MAX(0,(immunizedbefore1+immunizedbefore2)/MAX(1,infantcohortinput+toddlercohortinput)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under1completionrate" ai_state="H">
+				<doc>Standard probability of completion for under 1s.</doc>
+				<eqn>under1completionratemonthly</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under2completionrate" ai_state="H">
+				<doc>Standard probability of completion for under 2s.</doc>
+				<eqn>under2completionratemonthly</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under1retentiontime" ai_state="H">
+				<doc>Time period an infant remains in the under 1 category.</doc>
+				<eqn>12</eqn>
+				<units>Month</units>
+			</aux>
+			<aux name="under2retentiontime" ai_state="H">
+				<doc>Time period a toddler remains in the under 2 category.</doc>
+				<eqn>12</eqn>
+				<units>Month</units>
+			</aux>
+			<aux name="viablevaccinedoses" ai_state="H">
+				<doc>Fraction of vaccine stock that is available and usable.</doc>
+				<eqn>MIN(1, MAX(0, vaccineviabilityindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<group name="7) MCH Service Utilisation (ANC,\nDeliveries, PNC, and\nChild Immunisation)" run="false" ai_state="F">
+				<entity name="abilitytoaccessfacility"/>
+				<entity name="abilitytoaccessfacility_1"/>
+				<entity name="Above45MortalityRateProjected"/>
+				<entity name="acceptableperformancelevel"/>
+				<entity name="agingoutofunder1"/>
+				<entity name="agingoutofunder2"/>
+				<entity name="ANC1"/>
+				<entity name="anc1dropoutrate"/>
+				<entity name="anc1rate"/>
+				<entity name="ANC3"/>
+				<entity name="anc3continuationrate"/>
+				<entity name="anc3continuationratemonthly"/>
+				<entity name="ancserviceuptakeindex"/>
+				<entity name="attendanc1"/>
+				<entity name="availabilityofoutr_eachhealthservices"/>
+				<entity name="averagemonthlycoverage"/>
+				<entity name="backgroundattendance"/>
+				<entity name="baselineallcauseattendance"/>
+				<entity name="baselinepopulation"/>
+				<entity name="climateextraattendances"/>
+				<entity name="climatehazardpressure"/>
+				<entity name="climatehealthpressure"/>
+				<entity name="climatevisitperpersonmonth"/>
+				<entity name="commodityavailabilityindex"/>
+				<entity name="completepnc"/>
+				<entity name="continuetoanc3"/>
+				<entity name="dayspermonth"/>
+				<entity name="Delay_time"/>
+				<entity name="delayedmaternalcomplicationattendances"/>
+				<entity name="delayedscheduledmchattendance"/>
+				<entity name="dropoutafteranc1"/>
+				<entity name="dtp3coverage"/>
+				<entity name="earlywarningservicesupport"/>
+				<entity name="effectivecommodityavailabilityindex"/>
+				<entity name="effectivehealthworkerproductivity"/>
+				<entity name="facilitydeliveryrate"/>
+				<entity name="facilitydeliveryratemonthly"/>
+				<entity name="floodingstressindex"/>
+				<entity name="FullyImmunizedUnder1"/>
+				<entity name="FullyImmunizedUnder2"/>
+				<entity name="healthfacilityoperationalreadiness"/>
+				<entity name="healthfacilityoperationsinput"/>
+				<entity name="healthworkerproductivity"/>
+				<entity name="heatwavestressindex"/>
+				<entity name="homedeliveries"/>
+				<entity name="homedeliverycomplicationrate"/>
+				<entity name="homedeliveryflow"/>
+				<entity name="homedeliveryrate"/>
+				<entity name="immunisationserviceuptakeindex"/>
+				<entity name="immunizedbefore1"/>
+				<entity name="immunizedbefore2"/>
+				<entity name="infantcohortinput"/>
+				<entity name="Infants"/>
+				<entity name="infrastructureavai_labilityaccessindex"/>
+				<entity name="Initial_value"/>
+				<entity name="initialscheduledmchattendance"/>
+				<entity name="Input"/>
+				<entity name="InstitutionalDeliveries"/>
+				<entity name="institutionaldeliveryflow"/>
+				<entity name="leavewithoutpnc"/>
+				<entity name="leavewithoutpncrate"/>
+				<entity name="lowperformancelevel"/>
+				<entity name="maternalcomplicationattendances"/>
+				<entity name="maternalserviceuptakeindex"/>
+				<entity name="mchservicecontinuitylevel"/>
+				<entity name="mchservicecontinuitypercent"/>
+				<entity name="mchservicedemandfrompopulation"/>
+				<entity name="mchservicedisruptionlevel"/>
+				<entity name="mchservicedisruptionpercent"/>
+				<entity name="monthlyANC1attendance"/>
+				<entity name="monthlycomplicationreturnvisits"/>
+				<entity name="monthlyfacilitydeliveries"/>
+				<entity name="monthlyPNCattendance"/>
+				<entity name="monthlyunder1immunised"/>
+				<entity name="monthlyunder2immunised"/>
+				<entity name="monthlyvaccinationattendance"/>
+				<entity name="normalperformancelevel"/>
+				<entity name="NumberOfNewlyPregnantWomen"/>
+				<entity name="perceivedimportanceofanctohouseholds"/>
+				<entity name="perceivedimportanceofv_accinationtohouseholds"/>
+				<entity name="PNC"/>
+				<entity name="pnccompletionrate"/>
+				<entity name="pncrate"/>
+				<entity name="pncratemonthly"/>
+				<entity name="postnatalcareflow"/>
+				<entity name="pregnantwomeninput"/>
+				<entity name="scheduledmchattendance"/>
+				<entity name="serviceaccessindex"/>
+				<entity name="smoothedclimatehazardpressure"/>
+				<entity name="timelinessofcareseeking"/>
+				<entity name="toddlercohortinput"/>
+				<entity name="Toddlers"/>
+				<entity name="totalimmunisationcoverage"/>
+				<entity name="TotalPopulation"/>
+				<entity name="under1completionrate"/>
+				<entity name="under1completionratemonthly"/>
+				<entity name="under1retentiontime"/>
+				<entity name="under2completionrate"/>
+				<entity name="under2completionratemonthly"/>
+				<entity name="under2retentiontime"/>
+				<entity name="vaccinationattendance"/>
+				<entity name="vaccineviabilityindex"/>
+				<entity name="viablevaccinedoses"/>
+				<entity name="waitingtimesatfacility"/>
+				<entity name="willingnesstotravel"/>
+			</group>
+			<aux name="healthfacilityoperationalreadiness" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="abilitytoaccessfacility 1" ai_state="G">
+				<doc>The degree of access households have to health facilities.</doc>
+				<eqn> MIN(1, MAX(0, abilitytoaccessfacility))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="facilitydeliveryratemonthly" ai_state="F">
+				<eqn>0.06</eqn>
+				<units>1/Month</units>
+			</aux>
+			<aux name="pncratemonthly" ai_state="F">
+				<eqn>0.08</eqn>
+				<units>1/Month</units>
+			</aux>
+			<aux name="under1completionratemonthly" ai_state="F">
+				<eqn>0.60</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under2completionratemonthly" ai_state="F">
+				<eqn>0.50</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="monthlyANC1attendance" ai_state="F">
+				<eqn>attendanc1*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyfacilitydeliveries" ai_state="F">
+				<eqn>institutionaldeliveryflow*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyPNCattendance" ai_state="F">
+				<eqn>postnatalcareflow*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyunder1immunised" ai_state="F">
+				<eqn>immunizedbefore1*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyunder2immunised" ai_state="F">
+				<eqn>immunizedbefore2*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="mchservicecontinuitylevel" ai_state="F">
+				<eqn>MIN(1, MAX(0, (healthfacilityoperationsinput + ancserviceuptakeindex + maternalserviceuptakeindex + immunisationserviceuptakeindex)/4))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="climatehazardpressure" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing climatehazardpressure.
+
+2) Equation used:
+MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))
+
+3) How calculated:
+The model calculates this variable using: MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex)))). The calculation uses floodingstressindex, heatwavestressindex, compoundhazardstressindex.
+
+4) Why this equation is used:
+MIN and MAX are used to keep the result within a feasible range, commonly a proportion from 0 to 1 or a non-negative value.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the bounded scale is appropriate for this variable and that values outside the bound should be clipped.
+
+6) Variables used:
+floodingstressindex, heatwavestressindex, compoundhazardstressindex
+
+7) Downstream use / coupling:
+Cross-module use by: smoothedclimatehazardpressure (7) MCH Service Utilisation (ANC,\nDeliveries, PNC, and\nChild Immunisation))
+
+</doc>
+				<eqn> MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="mchservicedisruptionlevel" ai_state="F">
+				<eqn>MIN(1, MAX(0, 1-mchservicecontinuitylevel))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="smoothedclimatehazardpressure" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing smoothedclimatehazardpressure.
+
+2) Equation used:
+SMTH1(climatehazardpressure, 30)
+
+3) How calculated:
+The model calculates this variable using: SMTH1(climatehazardpressure, 30). The calculation uses climatehazardpressure.
+
+4) Why this equation is used:
+The smoothing or delay structure represents gradual response rather than immediate change.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the stated relationship is an acceptable representation of the model pathway in Version 1.
+
+6) Variables used:
+climatehazardpressure
+
+7) Downstream use / coupling:
+No downstream variable was detected from the current equation set.
+
+</doc>
+				<eqn>SMTH1(climatehazardpressure, 30)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="normalperformancelevel" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="acceptableperformancelevel" ai_state="F">
+				<eqn>0.7</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="lowperformancelevel" ai_state="F">
+				<eqn>0.4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningservicesupport" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effectivecommodityavailabilityindex" ai_state="F">
+				<eqn>MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effectivehealthworkerproductivity" ai_state="F">
+				<eqn>MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="mchservicecontinuitypercent" ai_state="F">
+				<eqn>100* mchservicecontinuitylevel</eqn>
+				<units>Percent</units>
+			</aux>
+			<aux name="mchservicedisruptionpercent" ai_state="F">
+				<eqn>100*mchservicedisruptionlevel</eqn>
+				<units>Percent</units>
+			</aux>
+			<aux name="baselinepopulation" ai_state="F">
+				<eqn>ObservedTotalPopulation</eqn>
+			</aux>
+			<aux name="baselineallcauseattendance" ai_state="F">
+				<eqn>800</eqn>
+			</aux>
+			<aux name="monthlyvaccinationattendance" ai_state="F">
+				<eqn>vaccinationattendance * dayspermonth</eqn>
+			</aux>
+			<aux name="scheduledmchattendance" ai_state="F">
+				<eqn>monthlyANC1attendance
++ monthlyfacilitydeliveries
++ monthlyPNCattendance
++ monthlyvaccinationattendance</eqn>
+			</aux>
+			<aux name="climatehealthpressure" ai_state="F">
+				<eqn>MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))</eqn>
+			</aux>
+			<aux name="backgroundattendance" ai_state="F">
+				<eqn>baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))</eqn>
+			</aux>
+			<aux name="climatevisitperpersonmonth" ai_state="F">
+				<eqn>0.02</eqn>
+			</aux>
+			<aux name="climateextraattendances" ai_state="F">
+				<eqn>TotalPopulation * climatevisitperpersonmonth * climatehealthpressure</eqn>
+			</aux>
+			<aux name="homedeliverycomplicationrate" ai_state="F">
+				<eqn>0.10</eqn>
+			</aux>
+			<aux name="maternalcomplicationattendances" ai_state="F">
+				<eqn>homedeliveryflow * dayspermonth * homedeliverycomplicationrate * (1 + climatehealthpressure)</eqn>
+			</aux>
+			<aux name="serviceaccessindex" ai_state="F">
+				<eqn>MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_1
++ 0.3*willingnesstotravel
++ 0.2*healthfacilityoperationsinput))</eqn>
+			</aux>
+			<aux name="initialscheduledmchattendance" ai_state="F">
+				<eqn>100</eqn>
+			</aux>
+			<aux name="delayedscheduledmchattendance" ai_state="F">
+				<eqn>DELAY(scheduledmchattendance, dayspermonth, initialscheduledmchattendance)</eqn>
+			</aux>
+			<aux name="Input" ai_state="F">
+				<eqn>scheduledmchattendance</eqn>
+			</aux>
+			<aux name="Delay time" ai_state="F">
+				<eqn>dayspermonth</eqn>
+			</aux>
+			<aux name="Initial value" ai_state="F">
+				<eqn>initialscheduledmchattendance</eqn>
+			</aux>
+			<aux name="delayedmaternalcomplicationattendances" ai_state="F">
+				<eqn>DELAY(maternalcomplicationattendances, 2*dayspermonth, 0)</eqn>
+			</aux>
+			<aux name="mchservicedemandfrompopulation" ai_state="F">
+				<eqn>MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)</eqn>
+				<units>Visits/Months</units>
+			</aux>
+			<aux name="monthlycomplicationreturnvisits" ai_state="F">
+				<eqn>0</eqn>
+			</aux>
+			<aux name="anc3continuationratemonthly" ai_state="F">
+				<eqn>0.08</eqn>
+				<units>1/Month</units>
+			</aux>
+			<aux name="pregnantwomeninput 1" ai_state="G">
+				<doc>Number of pregnant women entering the care pathway monthly.</doc>
+				<eqn>NumberOfNewlyPregnantWomen/dayspermonth</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="timelinessofcareseeking 1" ai_state="G">
+				<doc>The speed with which care is sought upon need.</doc>
+				<eqn>0.60</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="willingnesstotravel 1" ai_state="G">
+				<doc>User willingness to travel distances for services.</doc>
+				<eqn>0.65</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="healthfacilityoperationsinput 1" ai_state="G">
+				<doc>Operational status and readiness of the facility.</doc>
+				<eqn>MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="perceivedimportanceofanctohouseholds 1" ai_state="G">
+				<doc>Social value attributed to antenatal care.</doc>
+				<eqn>0.75</eqn>
+				<units>dmnl</units>
+			</aux>
+			<flow name="attendanc1 1" ai_state="G">
+				<doc>The rate at which pregnant women attend their first ANC visit.</doc>
+				<eqn>pregnantwomeninput_1*anc1rate_1*ancserviceuptakeindex_1</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="continuetoanc3 1" ai_state="G">
+				<doc>The rate at which women transition from ANC1 to ANC3.</doc>
+				<eqn>ANC1_1*anc3continuationrate_1*maternalserviceuptakeindex_1</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="dropoutafteranc1 1" ai_state="G">
+				<doc>The rate at which women stop attending ANC after the first visit.</doc>
+				<eqn>ANC1_1*anc1dropoutrate_1*(1-maternalserviceuptakeindex_1)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="institutionaldeliveryflow 1" ai_state="G">
+				<doc>The rate of women delivering in health facilities.</doc>
+				<eqn>ANC3_1*facilitydeliveryrate_1*maternalserviceuptakeindex_1</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="homedeliveryflow 1" ai_state="G">
+				<doc>The rate of women delivering at home after ANC visits.</doc>
+				<eqn>ANC3_1*homedeliveryrate_1*(1-maternalserviceuptakeindex_1)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="postnatalcareflow 1" ai_state="G">
+				<doc>The rate of transitioning from institutional delivery to PNC.</doc>
+				<eqn>InstitutionalDeliveries_1*pncrate_1*maternalserviceuptakeindex_1</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="leavewithoutpnc 1" ai_state="G">
+				<doc>The rate of women leaving the facility after delivery without receiving PNC.</doc>
+				<eqn>InstitutionalDeliveries_1*leavewithoutpncrate_1*(1-maternalserviceuptakeindex_1)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="completepnc 1" ai_state="G">
+				<doc>The rate at which women complete the PNC phase.</doc>
+				<eqn>PNC_1*pnccompletionrate_1</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="ancserviceuptakeindex 1" ai_state="G">
+				<doc>Standardized index for ANC participation drivers.</doc>
+				<eqn>MIN(1,MAX(0,(0.30*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.15*willingnesstotravel_1)+(0.20*perceivedimportanceofanctohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="maternalserviceuptakeindex 1" ai_state="G">
+				<doc>Standardized index for overall maternal health service usage.</doc>
+				<eqn>MIN(1,MAX(0,(0.50*ancserviceuptakeindex_1)+(0.50*healthfacilityoperationsinput_1)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="homedeliveries 1" ai_state="G">
+				<doc>The calculated volume of births occurring at home.</doc>
+				<eqn>homedeliveryflow_1</eqn>
+				<units>people/month</units>
+			</aux>
+			<aux name="anc1rate 1" ai_state="G">
+				<doc>The baseline rate of first ANC visit attendance.</doc>
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="anc3continuationrate 1" ai_state="G">
+				<doc>The fractional rate of continuation to the third visit.</doc>
+				<eqn>anc3continuationratemonthly_1/dayspermonth</eqn>
+				<gf>
+					<yscale min="0" max="100"/>
+					<xpts>0,12,24,36,48,60,72,84,96,108,120</xpts>
+					<ypts>0.08425,0.08025,0.07408,0.07742,0.082,0.08333,0.073,0.06942,0.05258,0.053,0.053</ypts>
+				</gf>
+				<units>1/Days</units>
+			</aux>
+			<aux name="anc1dropoutrate 1" ai_state="G">
+				<doc>The fractional rate of dropout after the first visit.</doc>
+				<eqn>0.007/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="facilitydeliveryrate 1" ai_state="G">
+				<doc>The fractional rate of facility-based births.</doc>
+				<eqn>facilitydeliveryratemonthly_1/dayspermonth</eqn>
+				<gf>
+					<yscale min="0" max="2"/>
+					<xpts>0,12,24,36,48,60,72,84,96,108,120</xpts>
+					<ypts>0.05883,0.05075,0.04792,0.04867,0.06233,0.06908,0.04808,0.04925,0.03692,0.03583,0.03583</ypts>
+				</gf>
+				<units>1/Days</units>
+			</aux>
+			<aux name="homedeliveryrate 1" ai_state="G">
+				<doc>The fractional rate of home-based births.</doc>
+				<eqn>0.019/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="pncrate 1" ai_state="G">
+				<doc>The fractional rate of postnatal care uptake.</doc>
+				<eqn>pncratemonthly_1/dayspermonth</eqn>
+				<gf>
+					<xscale min="0" max="120"/>
+					<yscale min="0" max="100"/>
+					<ypts>0.04392,0.03542,0.03883,0.04108,0.02708,0.0445,0.04808,0.04908,0.03692,0.03333,0.03333</ypts>
+				</gf>
+				<units>1/Days</units>
+			</aux>
+			<aux name="leavewithoutpncrate 1" ai_state="G">
+				<doc>The fractional rate of discharge without PNC.</doc>
+				<eqn> 0.009/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<aux name="pnccompletionrate 1" ai_state="G">
+				<doc>The fractional rate of PNC completion.</doc>
+				<eqn> 0.10/dayspermonth</eqn>
+				<units>1/Days</units>
+			</aux>
+			<stock name="ANC1 1" ai_state="G">
+				<doc>Women who have completed their first antenatal care visit.</doc>
+				<eqn>1074</eqn>
+				<inflow>attendanc1_1</inflow>
+				<outflow>continuetoanc3_1</outflow>
+				<outflow>dropoutafteranc1_1</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="ANC3 1" ai_state="G">
+				<doc>Women who have progressed to at least three antenatal care visits.</doc>
+				<eqn>2406</eqn>
+				<inflow>continuetoanc3_1</inflow>
+				<outflow>institutionaldeliveryflow_1</outflow>
+				<outflow>homedeliveryflow_1</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="InstitutionalDeliveries 1" ai_state="G">
+				<doc>Women who have given birth in a health facility.</doc>
+				<eqn>1627</eqn>
+				<inflow>institutionaldeliveryflow_1</inflow>
+				<outflow>postnatalcareflow_1</outflow>
+				<outflow>leavewithoutpnc_1</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="PNC 1" ai_state="G">
+				<doc>Women receiving postnatal care services.</doc>
+				<eqn>0</eqn>
+				<inflow>postnatalcareflow_1</inflow>
+				<outflow>completepnc_1</outflow>
+				<units>people</units>
+			</stock>
+			<stock name="FullyImmunizedUnder1 1" ai_state="H">
+				<doc>Infants under 1 year who have completed the full immunization schedule.</doc>
+				<eqn>791</eqn>
+				<inflow>immunizedbefore1_1</inflow>
+				<outflow>agingoutofunder1_1</outflow>
+				<non_negative/>
+				<units>people</units>
+			</stock>
+			<flow name="immunizedbefore1 1" ai_state="H">
+				<doc>The rate at which infants complete their full schedule before age 1.</doc>
+				<eqn>vaccinationattendance_1*under1completionrate_1*viablevaccinedoses_1</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="agingoutofunder1 1" ai_state="H">
+				<doc>Rate at which fully immunized infants transition to the next age cohort.</doc>
+				<eqn>FullyImmunizedUnder1_1/(under1retentiontime_1*dayspermonth)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<stock name="FullyImmunizedUnder2 1" ai_state="H">
+				<doc>Toddlers between 1-2 years who have completed their required vaccinations.</doc>
+				<eqn>692</eqn>
+				<inflow>immunizedbefore2_1</inflow>
+				<outflow>agingoutofunder2_1</outflow>
+				<non_negative/>
+				<units>people</units>
+			</stock>
+			<flow name="agingoutofunder2 1" ai_state="H">
+				<doc>Rate at which fully immunized toddlers exit the tracking window.</doc>
+				<eqn>FullyImmunizedUnder2_1/(under2retentiontime_1*dayspermonth)</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<flow name="immunizedbefore2 1" ai_state="H">
+				<doc>The rate at which toddlers complete their full schedule before age 2.</doc>
+				<eqn>toddlercohortinput_1*under2completionrate_1*immunisationserviceuptakeindex_1*viablevaccinedoses_1</eqn>
+				<non_negative/>
+				<units>People/Month</units>
+			</flow>
+			<aux name="infantcohortinput 1" ai_state="H">
+				<doc>Monthly approximations derived from population cohort values.</doc>
+				<eqn>Infants/dayspermonth</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="toddlercohortinput 1" ai_state="H">
+				<doc>Monthly approximations derived from population cohort values.</doc>
+				<eqn>Toddlers/dayspermonth</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="availabilityofoutr\neachhealthservices 1" ai_state="H">
+				<doc>Level of service delivery outside facility walls.</doc>
+				<eqn>0.70</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="perceivedimportanceofv\naccinationtohouseholds 1" ai_state="H">
+				<doc>Social value attributed to vaccination.</doc>
+				<eqn>0.75</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="immunisationserviceuptakeindex 1" ai_state="H">
+				<doc>Standardized index for immunization participation drivers.</doc>
+				<eqn>MIN(1,MAX(0,(0.25*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.20*availabilityofoutr_eachhealthservices_1)+(0.20*perceivedimportanceofv_accinationtohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="vaccinationattendance 1" ai_state="H">
+				<doc>The rate at which infants are brought for vaccination.</doc>
+				<eqn>infantcohortinput_1*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex_1)+(0.20*MIN(1,postnatalcareflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))+(0.15*MIN(1,institutionaldeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))-(0.10*MIN(1,homedeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))))</eqn>
+				<units>People/Days</units>
+			</aux>
+			<aux name="dtp3coverage 1" ai_state="H">
+				<doc>Coverage rate for third dose DTP as a proxy for infant immunization.</doc>
+				<eqn>MIN(1,MAX(0,immunizedbefore1_1/MAX(1,infantcohortinput_1)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="averagemonthlycoverage 1" ai_state="H">
+				<doc>Composite performance index across all maternal and child services.</doc>
+				<eqn>MIN(1,MAX(0,(maternalserviceuptakeindex_1+ancserviceuptakeindex_1+immunisationserviceuptakeindex_1)/3))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="totalimmunisationcoverage 1" ai_state="H">
+				<doc>Total coverage rate for the targeted pediatric population.</doc>
+				<eqn>MIN(1,MAX(0,(immunizedbefore1_1+immunizedbefore2_1)/MAX(1,infantcohortinput_1+toddlercohortinput_1)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under1completionrate 1" ai_state="H">
+				<doc>Standard probability of completion for under 1s.</doc>
+				<eqn>under1completionratemonthly_1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under2completionrate 1" ai_state="H">
+				<doc>Standard probability of completion for under 2s.</doc>
+				<eqn>under2completionratemonthly_1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under1retentiontime 1" ai_state="H">
+				<doc>Time period an infant remains in the under 1 category.</doc>
+				<eqn>12</eqn>
+				<units>Month</units>
+			</aux>
+			<aux name="under2retentiontime 1" ai_state="H">
+				<doc>Time period a toddler remains in the under 2 category.</doc>
+				<eqn>12</eqn>
+				<units>Month</units>
+			</aux>
+			<aux name="viablevaccinedoses 1" ai_state="H">
+				<doc>Fraction of vaccine stock that is available and usable.</doc>
+				<eqn>MIN(1, MAX(0, vaccineviabilityindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<group name="7) MCH Service Utilisation (ANC,\nDeliveries, PNC, and\nChild Immunisation) 1" run="false" ai_state="F">
+				<entity name="abilitytoaccessfacility_2"/>
+				<entity name="acceptableperformancelevel_1"/>
+				<entity name="agingoutofunder1_1"/>
+				<entity name="agingoutofunder2_1"/>
+				<entity name="ANC1_1"/>
+				<entity name="anc1dropoutrate_1"/>
+				<entity name="anc1rate_1"/>
+				<entity name="ANC3_1"/>
+				<entity name="anc3continuationrate_1"/>
+				<entity name="anc3continuationratemonthly_1"/>
+				<entity name="ancserviceuptakeindex_1"/>
+				<entity name="attendanc1_1"/>
+				<entity name="availabilityofoutr_eachhealthservices_1"/>
+				<entity name="averagemonthlycoverage_1"/>
+				<entity name="backgroundattendance_1"/>
+				<entity name="baselineallcauseattendance_1"/>
+				<entity name="climateextraattendances_1"/>
+				<entity name="climatehealthpressure_1"/>
+				<entity name="climatevisitperpersonmonth_1"/>
+				<entity name="completepnc_1"/>
+				<entity name="continuetoanc3_1"/>
+				<entity name="Delay_time_1"/>
+				<entity name="delayedmaternalcomplicationattendances_1"/>
+				<entity name="delayedscheduledmchattendance_1"/>
+				<entity name="dropoutafteranc1_1"/>
+				<entity name="dtp3coverage_1"/>
+				<entity name="facilitydeliveryrate_1"/>
+				<entity name="facilitydeliveryratemonthly_1"/>
+				<entity name="FullyImmunizedUnder1_1"/>
+				<entity name="FullyImmunizedUnder2_1"/>
+				<entity name="healthfacilityoperationalreadiness_1"/>
+				<entity name="healthfacilityoperationsinput_1"/>
+				<entity name="homedeliveries_1"/>
+				<entity name="homedeliverycomplicationrate_1"/>
+				<entity name="homedeliveryflow_1"/>
+				<entity name="homedeliveryrate_1"/>
+				<entity name="immunisationserviceuptakeindex_1"/>
+				<entity name="immunizedbefore1_1"/>
+				<entity name="immunizedbefore2_1"/>
+				<entity name="infantcohortinput_1"/>
+				<entity name="Initial_value_1"/>
+				<entity name="Input_1"/>
+				<entity name="InstitutionalDeliveries_1"/>
+				<entity name="institutionaldeliveryflow_1"/>
+				<entity name="leavewithoutpnc_1"/>
+				<entity name="leavewithoutpncrate_1"/>
+				<entity name="lowperformancelevel_1"/>
+				<entity name="maternalcomplicationattendances_1"/>
+				<entity name="maternalserviceuptakeindex_1"/>
+				<entity name="mchservicecontinuitylevel_1"/>
+				<entity name="mchservicecontinuitypercent_1"/>
+				<entity name="mchservicedemandfrompopulation_1"/>
+				<entity name="mchservicedisruptionlevel_1"/>
+				<entity name="mchservicedisruptionpercent_1"/>
+				<entity name="monthlyANC1attendance_1"/>
+				<entity name="monthlycomplicationreturnvisits_1"/>
+				<entity name="monthlyfacilitydeliveries_1"/>
+				<entity name="monthlyPNCattendance_1"/>
+				<entity name="monthlyunder1immunised_1"/>
+				<entity name="monthlyunder2immunised_1"/>
+				<entity name="monthlyvaccinationattendance_1"/>
+				<entity name="normalperformancelevel_1"/>
+				<entity name="perceivedimportanceofanctohouseholds_1"/>
+				<entity name="perceivedimportanceofv_accinationtohouseholds_1"/>
+				<entity name="PNC_1"/>
+				<entity name="pnccompletionrate_1"/>
+				<entity name="pncrate_1"/>
+				<entity name="pncratemonthly_1"/>
+				<entity name="postnatalcareflow_1"/>
+				<entity name="pregnantwomeninput_1"/>
+				<entity name="scheduledmchattendance_1"/>
+				<entity name="serviceaccessindex_1"/>
+				<entity name="smoothedclimatehazardpressure_1"/>
+				<entity name="timelinessofcareseeking_1"/>
+				<entity name="toddlercohortinput_1"/>
+				<entity name="totalimmunisationcoverage_1"/>
+				<entity name="under1completionrate_1"/>
+				<entity name="under1completionratemonthly_1"/>
+				<entity name="under1retentiontime_1"/>
+				<entity name="under2completionrate_1"/>
+				<entity name="under2completionratemonthly_1"/>
+				<entity name="under2retentiontime_1"/>
+				<entity name="vaccinationattendance_1"/>
+				<entity name="viablevaccinedoses_1"/>
+				<entity name="willingnesstotravel_1"/>
+			</group>
+			<aux name="healthfacilityoperationalreadiness 1" ai_state="F">
+				<eqn>0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="abilitytoaccessfacility 2" ai_state="G">
+				<doc>The degree of access households have to health facilities.</doc>
+				<eqn> MIN(1, MAX(0, abilitytoaccessfacility))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="facilitydeliveryratemonthly 1" ai_state="F">
+				<eqn>0.06</eqn>
+				<units>1/Month</units>
+			</aux>
+			<aux name="pncratemonthly 1" ai_state="F">
+				<eqn>0.08</eqn>
+				<units>1/Month</units>
+			</aux>
+			<aux name="under1completionratemonthly 1" ai_state="F">
+				<eqn>0.60</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="under2completionratemonthly 1" ai_state="F">
+				<eqn>0.50</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="monthlyANC1attendance 1" ai_state="F">
+				<eqn>attendanc1_1*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyfacilitydeliveries 1" ai_state="F">
+				<eqn>institutionaldeliveryflow_1*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyPNCattendance 1" ai_state="F">
+				<eqn>postnatalcareflow_1*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyunder1immunised 1" ai_state="F">
+				<eqn>immunizedbefore1_1*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="monthlyunder2immunised 1" ai_state="F">
+				<eqn>immunizedbefore2_1*dayspermonth</eqn>
+				<units>People/Month</units>
+			</aux>
+			<aux name="mchservicecontinuitylevel 1" ai_state="F">
+				<eqn>MIN(1, MAX(0, (healthfacilityoperationsinput_1 + ancserviceuptakeindex_1 + maternalserviceuptakeindex_1 + immunisationserviceuptakeindex_1)/4))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="mchservicedisruptionlevel 1" ai_state="F">
+				<eqn>MIN(1, MAX(0, 1-mchservicecontinuitylevel_1))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="smoothedclimatehazardpressure 1" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing smoothedclimatehazardpressure.
+
+2) Equation used:
+SMTH1(climatehazardpressure, 30)
+
+3) How calculated:
+The model calculates this variable using: SMTH1(climatehazardpressure, 30). The calculation uses climatehazardpressure.
+
+4) Why this equation is used:
+The smoothing or delay structure represents gradual response rather than immediate change.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the stated relationship is an acceptable representation of the model pathway in Version 1.
+
+6) Variables used:
+climatehazardpressure
+
+7) Downstream use / coupling:
+No downstream variable was detected from the current equation set.
+
+</doc>
+				<eqn>SMTH1(climatehazardpressure, 30)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="normalperformancelevel 1" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="acceptableperformancelevel 1" ai_state="F">
+				<eqn>0.7</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="lowperformancelevel 1" ai_state="F">
+				<eqn>0.4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="mchservicecontinuitypercent 1" ai_state="F">
+				<eqn>100* mchservicecontinuitylevel_1</eqn>
+				<units>Percent</units>
+			</aux>
+			<aux name="mchservicedisruptionpercent 1" ai_state="F">
+				<eqn>100*mchservicedisruptionlevel_1</eqn>
+				<units>Percent</units>
+			</aux>
+			<aux name="baselineallcauseattendance 1" ai_state="F">
+				<eqn>800</eqn>
+			</aux>
+			<aux name="monthlyvaccinationattendance 1" ai_state="F">
+				<eqn>vaccinationattendance_1 * dayspermonth</eqn>
+			</aux>
+			<aux name="scheduledmchattendance 1" ai_state="F">
+				<eqn>monthlyANC1attendance_1
++ monthlyfacilitydeliveries_1
++ monthlyPNCattendance_1
++ monthlyvaccinationattendance_1</eqn>
+			</aux>
+			<aux name="climatehealthpressure 1" ai_state="F">
+				<eqn>MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))</eqn>
+			</aux>
+			<aux name="backgroundattendance 1" ai_state="F">
+				<eqn>baselineallcauseattendance_1 * (TotalPopulation / MAX(1, baselinepopulation))</eqn>
+			</aux>
+			<aux name="climatevisitperpersonmonth 1" ai_state="F">
+				<eqn>0.02</eqn>
+			</aux>
+			<aux name="climateextraattendances 1" ai_state="F">
+				<eqn>TotalPopulation * climatevisitperpersonmonth_1 * climatehealthpressure_1</eqn>
+			</aux>
+			<aux name="homedeliverycomplicationrate 1" ai_state="F">
+				<eqn>0.10</eqn>
+			</aux>
+			<aux name="maternalcomplicationattendances 1" ai_state="F">
+				<eqn>homedeliveryflow_1 * dayspermonth * homedeliverycomplicationrate_1 * (1 + climatehealthpressure_1)</eqn>
+			</aux>
+			<aux name="serviceaccessindex 1" ai_state="F">
+				<eqn>MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_2
++ 0.3*willingnesstotravel_1
++ 0.2*healthfacilityoperationsinput_1))</eqn>
+			</aux>
+			<aux name="delayedscheduledmchattendance 1" ai_state="F">
+				<eqn>DELAY(scheduledmchattendance_1, dayspermonth, initialscheduledmchattendance)</eqn>
+			</aux>
+			<aux name="Input 1" ai_state="F">
+				<eqn>scheduledmchattendance_1</eqn>
+			</aux>
+			<aux name="Delay time 1" ai_state="F">
+				<eqn>dayspermonth</eqn>
+			</aux>
+			<aux name="Initial value 1" ai_state="F">
+				<eqn>initialscheduledmchattendance</eqn>
+			</aux>
+			<aux name="delayedmaternalcomplicationattendances 1" ai_state="F">
+				<eqn>DELAY(maternalcomplicationattendances_1, 2*dayspermonth, 0)</eqn>
+			</aux>
+			<aux name="mchservicedemandfrompopulation 1" ai_state="F">
+				<eqn>MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)</eqn>
+				<units>Visits/Months</units>
+			</aux>
+			<aux name="monthlycomplicationreturnvisits 1" ai_state="F">
+				<eqn>0</eqn>
+			</aux>
+			<aux name="anc3continuationratemonthly 1" ai_state="F">
+				<eqn>0.08</eqn>
+				<units>1/Month</units>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="2" isee:page_rows="5" isee:scroll_y="420" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<aux color="#550000" background="#550000" font_color="#550000" x="349.142" y="2529.75" name="pregnantwomeninput"/>
+				<aux x="133.142" y="2630.25" name="timelinessofcareseeking"/>
+				<aux x="139.142" y="2700.25" name="willingnesstotravel"/>
+				<aux label_side="bottom" x="257.142" y="2786.25" name="healthfacilityoperationsinput"/>
+				<aux x="175.142" y="2474.25" name="perceivedimportanceofanctohouseholds"/>
+				<flow x="561.642" y="2563.25" name="attendanc1">
+					<pts>
+						<pt x="511.642" y="2563.25"/>
+						<pt x="611.642" y="2563.25"/>
+					</pts>
+				</flow>
+				<flow x="742.392" y="2563.25" name="continuetoanc3">
+					<pts>
+						<pt x="662.642" y="2563.25"/>
+						<pt x="834.142" y="2563.25"/>
+					</pts>
+				</flow>
+				<flow x="634.142" y="2620.25" name="dropoutafteranc1">
+					<pts>
+						<pt x="634.142" y="2580.75"/>
+						<pt x="634.142" y="2680.75"/>
+					</pts>
+				</flow>
+				<flow x="963.891" y="2561.25" name="institutionaldeliveryflow">
+					<pts>
+						<pt x="884.142" y="2561.25"/>
+						<pt x="1055.64" y="2561.25"/>
+					</pts>
+				</flow>
+				<flow x="856.642" y="2620.25" name="homedeliveryflow">
+					<pts>
+						<pt x="856.642" y="2580.75"/>
+						<pt x="856.642" y="2680.75"/>
+					</pts>
+				</flow>
+				<flow x="1140.46" y="2563.25" name="postnatalcareflow">
+					<pts>
+						<pt x="1101.64" y="2563.25"/>
+						<pt x="1191.28" y="2563.25"/>
+					</pts>
+				</flow>
+				<flow x="1079.14" y="2619.25" name="leavewithoutpnc">
+					<pts>
+						<pt x="1079.14" y="2578.75"/>
+						<pt x="1079.14" y="2680.75"/>
+					</pts>
+				</flow>
+				<flow x="1271.71" y="2564.25" name="completepnc">
+					<pts>
+						<pt x="1236.28" y="2564.25"/>
+						<pt x="1331.14" y="2564.25"/>
+					</pts>
+				</flow>
+				<aux x="252.142" y="2609.25" name="ancserviceuptakeindex"/>
+				<aux x="349.142" y="2729.25" name="maternalserviceuptakeindex"/>
+				<aux x="725.946" y="2717.25" name="homedeliveries"/>
+				<aux x="463.142" y="2682.25" name="anc1rate"/>
+				<aux x="514.142" y="2435.25" name="anc3continuationrate"/>
+				<aux x="643.142" y="2728.75" name="anc1dropoutrate"/>
+				<aux x="798.142" y="2424.25" width="22" height="22" name="facilitydeliveryrate"/>
+				<aux x="702.142" y="2660.25" name="homedeliveryrate"/>
+				<aux label_side="bottom" x="1218.39" y="2648.25" name="pncrate"/>
+				<aux x="992.032" y="2710.75" name="leavewithoutpncrate"/>
+				<aux x="1152.14" y="2433.25" name="pnccompletionrate"/>
+				<stock x="611.642" y="2538.75" width="51" height="42" name="ANC1"/>
+				<stock x="834.142" y="2537.75" width="50" height="43" name="ANC3"/>
+				<stock x="1055.64" y="2533.75" width="46" height="45" name="InstitutionalDeliveries"/>
+				<stock x="1191.28" y="2539.75" width="45" height="41" name="PNC"/>
+				<connector uid="1" polarity="+" isee:polarity_placement="outside" angle="285.226">
+					<isee:documentation>Reasoning:
+ANC component drives the overall maternal index.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>ANC component drives the overall maternal index.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>ancserviceuptakeindex</from>
+					<to>maternalserviceuptakeindex</to>
+				</connector>
+				<connector uid="2" polarity="+" isee:polarity_placement="outside" angle="340.168">
+					<isee:documentation>Reasoning:
+Higher uptake index increases ANC1 attendance.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher uptake index increases ANC1 attendance.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>ancserviceuptakeindex</from>
+					<to>attendanc1</to>
+				</connector>
+				<connector uid="3" polarity="+" isee:polarity_placement="outside" angle="353.022">
+					<isee:documentation>Reasoning:
+Facility readiness allows for service provision.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Facility readiness allows for service provision.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>healthfacilityoperationsinput</from>
+					<to>maternalserviceuptakeindex</to>
+				</connector>
+				<connector uid="4" color="#550000" font_color="#550000" polarity="+" isee:polarity_placement="outside" angle="18.261">
+					<isee:documentation>Reasoning:
+Input drives visit rate.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Input drives visit rate.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>pregnantwomeninput</from>
+					<to>attendanc1</to>
+				</connector>
+				<connector uid="5" polarity="+" isee:polarity_placement="outside" angle="22.9226">
+					<isee:documentation>Reasoning:
+Higher attendance rates increase flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher attendance rates increase flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>anc1rate</from>
+					<to>attendanc1</to>
+				</connector>
+				<connector uid="6" polarity="+" isee:polarity_placement="outside" angle="15.5856">
+					<isee:documentation>Reasoning:
+Higher continuation rate increases progression to ANC3.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher continuation rate increases progression to ANC3.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>anc3continuationrate</from>
+					<to>continuetoanc3</to>
+				</connector>
+				<connector uid="7" angle="344.583">
+					<from>
+						<alias uid="8"/>
+					</from>
+					<to>continuetoanc3</to>
+				</connector>
+				<connector uid="9" polarity="+" isee:polarity_placement="outside" angle="307.161">
+					<isee:documentation>Reasoning:
+Source for dropout.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source for dropout.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC1</from>
+					<to>dropoutafteranc1</to>
+				</connector>
+				<connector uid="10" polarity="+" isee:polarity_placement="outside" angle="50.2527">
+					<isee:documentation>Reasoning:
+Higher rate increases flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher rate increases flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>anc1dropoutrate</from>
+					<to>dropoutafteranc1</to>
+				</connector>
+				<connector uid="11" polarity="-" isee:polarity_placement="outside" angle="345.538">
+					<isee:documentation>Reasoning:
+Improved service quality and uptake reduces dropout.
+
+Polarity Reasoning: 
+Negative.</isee:documentation>
+					<isee:reasoning>Improved service quality and uptake reduces dropout.</isee:reasoning>
+					<isee:polarity_reasoning>Negative.</isee:polarity_reasoning>
+					<from>maternalserviceuptakeindex</from>
+					<to>dropoutafteranc1</to>
+				</connector>
+				<connector uid="12" polarity="+" isee:polarity_placement="outside" angle="38.9062">
+					<isee:documentation>Reasoning:
+Source stock for births.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source stock for births.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC3</from>
+					<to>institutionaldeliveryflow</to>
+				</connector>
+				<connector uid="13" polarity="+" isee:polarity_placement="outside" angle="0.081396">
+					<isee:documentation>Reasoning:
+Higher delivery rate increases institutional births.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher delivery rate increases institutional births.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>facilitydeliveryrate</from>
+					<to>institutionaldeliveryflow</to>
+				</connector>
+				<connector uid="14" angle="131.187">
+					<from>
+						<alias uid="15"/>
+					</from>
+					<to>institutionaldeliveryflow</to>
+				</connector>
+				<connector uid="16" polarity="+" isee:polarity_placement="outside" angle="307.653">
+					<isee:documentation>Reasoning:
+Source for non-facility births.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source for non-facility births.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC3</from>
+					<to>homedeliveryflow</to>
+				</connector>
+				<connector uid="17" polarity="+" isee:polarity_placement="outside" angle="43.51">
+					<isee:documentation>Reasoning:
+Higher home delivery rates increase this flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher home delivery rates increase this flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>homedeliveryrate</from>
+					<to>homedeliveryflow</to>
+				</connector>
+				<connector uid="18" angle="81.4443">
+					<from>
+						<alias uid="19"/>
+					</from>
+					<to>homedeliveryflow</to>
+				</connector>
+				<connector uid="20" polarity="+" isee:polarity_placement="outside" angle="203.507">
+					<isee:documentation>Reasoning:
+Flow determines the count of home deliveries.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Flow determines the count of home deliveries.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>homedeliveryflow</from>
+					<to>homedeliveries</to>
+				</connector>
+				<connector uid="21" polarity="+" isee:polarity_placement="outside" angle="33.5397">
+					<isee:documentation>Reasoning:
+Facility deliveries provide the pool for PNC.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Facility deliveries provide the pool for PNC.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>InstitutionalDeliveries</from>
+					<to>postnatalcareflow</to>
+				</connector>
+				<connector uid="22" polarity="+" isee:polarity_placement="outside" angle="100.314">
+					<isee:documentation>Reasoning:
+Higher PNC rate increases the flow into postnatal care.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher PNC rate increases the flow into postnatal care.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>pncrate</from>
+					<to>postnatalcareflow</to>
+				</connector>
+				<connector uid="23" angle="124.623">
+					<from>
+						<alias uid="24"/>
+					</from>
+					<to>postnatalcareflow</to>
+				</connector>
+				<connector uid="25" polarity="+" isee:polarity_placement="outside" angle="310.455">
+					<isee:documentation>Reasoning:
+Institutional pool for those not receiving care.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Institutional pool for those not receiving care.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>InstitutionalDeliveries</from>
+					<to>leavewithoutpnc</to>
+				</connector>
+				<connector uid="26" polarity="+" isee:polarity_placement="outside" angle="102.355">
+					<isee:documentation>Reasoning:
+Rate drives the volume leaving.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Rate drives the volume leaving.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>leavewithoutpncrate</from>
+					<to>leavewithoutpnc</to>
+				</connector>
+				<connector uid="27" angle="25.9153">
+					<from>
+						<alias uid="15"/>
+					</from>
+					<to>leavewithoutpnc</to>
+				</connector>
+				<connector uid="28" polarity="+" isee:polarity_placement="outside" angle="357.186">
+					<isee:documentation>Reasoning:
+Higher rate increases flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher rate increases flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>pnccompletionrate</from>
+					<to>completepnc</to>
+				</connector>
+				<stock x="656.142" y="2900.25" name="FullyImmunizedUnder1"/>
+				<flow x="575.446" y="2900.25" name="immunizedbefore1">
+					<pts>
+						<pt x="517.249" y="2900.25"/>
+						<pt x="633.642" y="2900.25"/>
+					</pts>
+				</flow>
+				<flow x="725.947" y="2896.25" name="agingoutofunder1">
+					<pts>
+						<pt x="678.642" y="2896.25"/>
+						<pt x="797.252" y="2896.25"/>
+					</pts>
+				</flow>
+				<stock x="1118.14" y="2910.25" name="FullyImmunizedUnder2"/>
+				<flow x="1190.39" y="2909.25" name="agingoutofunder2">
+					<pts>
+						<pt x="1140.64" y="2909.25"/>
+						<pt x="1264.14" y="2909.25"/>
+					</pts>
+				</flow>
+				<flow x="1044.89" y="2909.25" name="immunizedbefore2">
+					<pts>
+						<pt x="994.143" y="2909.25"/>
+						<pt x="1095.64" y="2909.25"/>
+					</pts>
+				</flow>
+				<aux color="#550000" background="#550000" font_color="#550000" label_side="top" x="348.142" y="2856.25" name="infantcohortinput"/>
+				<aux color="#550000" background="#550000" font_color="#550000" x="982.143" y="2844.25" name="toddlercohortinput"/>
+				<aux x="147.142" y="2896.25" name="availabilityofoutr\neachhealthservices"/>
+				<aux x="99.642" y="2974.36" name="perceivedimportanceofv\naccinationtohouseholds"/>
+				<aux x="230.142" y="2953.25" name="immunisationserviceuptakeindex"/>
+				<aux x="421.999" y="2904.25" name="vaccinationattendance"/>
+				<aux x="610.142" y="2984.25" name="dtp3coverage"/>
+				<aux x="1154.14" y="2791.25" name="averagemonthlycoverage"/>
+				<aux x="724.392" y="2984.25" name="totalimmunisationcoverage"/>
+				<aux x="481.663" y="3029.25" name="under1completionrate"/>
+				<aux x="1005.14" y="2987.25" name="under2completionrate"/>
+				<aux label_side="top" x="725.946" y="2841.25" name="under1retentiontime"/>
+				<aux x="1276.17" y="2782.75" name="under2retentiontime"/>
+				<connector uid="29" angle="253.664">
+					<from>
+						<alias uid="30"/>
+					</from>
+					<to>immunisationserviceuptakeindex</to>
+				</connector>
+				<connector uid="31" polarity="+" isee:polarity_placement="outside" angle="350.236">
+					<isee:documentation>Reasoning:
+Outreach expands coverage to the community.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Outreach expands coverage to the community.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>availabilityofoutr_eachhealthservices</from>
+					<to>immunisationserviceuptakeindex</to>
+				</connector>
+				<connector uid="32" polarity="+" isee:polarity_placement="outside" angle="23.0691">
+					<isee:documentation>Reasoning:
+Household value drives compliance.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Household value drives compliance.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>perceivedimportanceofv_accinationtohouseholds</from>
+					<to>immunisationserviceuptakeindex</to>
+				</connector>
+				<connector uid="33" angle="130.168">
+					<from>
+						<alias uid="34"/>
+					</from>
+					<to>immunisationserviceuptakeindex</to>
+				</connector>
+				<connector uid="35" color="#550000" font_color="#550000" polarity="+" isee:polarity_placement="outside" angle="297.395">
+					<isee:documentation>Reasoning:
+Larger cohorts increase attendance potential.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Larger cohorts increase attendance potential.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>infantcohortinput</from>
+					<to>vaccinationattendance</to>
+				</connector>
+				<connector uid="36" polarity="+" isee:polarity_placement="outside" angle="340.928">
+					<isee:documentation>Reasoning:
+Service uptake index drives participation.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Service uptake index drives participation.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>immunisationserviceuptakeindex</from>
+					<to>vaccinationattendance</to>
+				</connector>
+				<connector uid="37" angle="51.6354">
+					<from>
+						<alias uid="38"/>
+					</from>
+					<to>vaccinationattendance</to>
+				</connector>
+				<connector uid="39" angle="299.823">
+					<from>
+						<alias uid="40"/>
+					</from>
+					<to>vaccinationattendance</to>
+				</connector>
+				<connector uid="41" angle="110.248">
+					<from>
+						<alias uid="42"/>
+					</from>
+					<to>vaccinationattendance</to>
+				</connector>
+				<connector uid="43" polarity="+" isee:polarity_placement="outside" angle="30.705">
+					<isee:documentation>Reasoning:
+Attendance is a prerequisite for immunization.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Attendance is a prerequisite for immunization.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>vaccinationattendance</from>
+					<to>immunizedbefore1</to>
+				</connector>
+				<connector uid="44" polarity="+" isee:polarity_placement="outside" angle="65.1387">
+					<isee:documentation>Reasoning:
+Higher completion rate increases number of immunized infants.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher completion rate increases number of immunized infants.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>under1completionrate</from>
+					<to>immunizedbefore1</to>
+				</connector>
+				<aux background="#0055FF" font_color="#0055FF" label_side="top" x="541.142" y="2830.25" name="viablevaccinedoses"/>
+				<connector uid="45" color="#0055FF" font_color="#0055FF" polarity="+" isee:polarity_placement="outside" angle="345.772">
+					<isee:documentation>Reasoning:
+Availability of doses is necessary.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Availability of doses is necessary.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>viablevaccinedoses</from>
+					<to>immunizedbefore1</to>
+				</connector>
+				<connector uid="46" polarity="+" isee:polarity_placement="outside" angle="86.0894">
+					<isee:documentation>Reasoning:
+Larger stock increases the outflow rate.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Larger stock increases the outflow rate.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>FullyImmunizedUnder1</from>
+					<to>agingoutofunder1</to>
+				</connector>
+				<connector uid="47" polarity="-" isee:polarity_placement="outside" angle="328.776">
+					<isee:documentation>Reasoning:
+Longer retention time reduces the monthly outflow rate.
+
+Polarity Reasoning: 
+Negative.</isee:documentation>
+					<isee:reasoning>Longer retention time reduces the monthly outflow rate.</isee:reasoning>
+					<isee:polarity_reasoning>Negative.</isee:polarity_reasoning>
+					<from>under1retentiontime</from>
+					<to>agingoutofunder1</to>
+				</connector>
+				<connector uid="48" color="#550000" font_color="#550000" polarity="+" isee:polarity_placement="outside" angle="353.281">
+					<isee:documentation>Reasoning:
+Input cohort size determines potential completions.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Input cohort size determines potential completions.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>toddlercohortinput</from>
+					<to>immunizedbefore2</to>
+				</connector>
+				<connector uid="49" polarity="+" isee:polarity_placement="outside" angle="26.4752">
+					<isee:documentation>Reasoning:
+Higher completion rate increases number of immunized toddlers.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher completion rate increases number of immunized toddlers.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>under2completionrate</from>
+					<to>immunizedbefore2</to>
+				</connector>
+				<connector uid="50" angle="20.8429">
+					<from>
+						<alias uid="51"/>
+					</from>
+					<to>immunizedbefore2</to>
+				</connector>
+				<connector uid="52" angle="347.658">
+					<from>
+						<alias uid="53"/>
+					</from>
+					<to>immunizedbefore2</to>
+				</connector>
+				<connector uid="54" polarity="+" isee:polarity_placement="outside" angle="17.6501">
+					<isee:documentation>Reasoning:
+Stock volume drives outflow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Stock volume drives outflow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>FullyImmunizedUnder2</from>
+					<to>agingoutofunder2</to>
+				</connector>
+				<connector uid="55" polarity="-" isee:polarity_placement="outside" angle="183.208">
+					<isee:documentation>Reasoning:
+Time period constant.
+
+Polarity Reasoning: 
+Negative.</isee:documentation>
+					<isee:reasoning>Time period constant.</isee:reasoning>
+					<isee:polarity_reasoning>Negative.</isee:polarity_reasoning>
+					<from>under2retentiontime</from>
+					<to>agingoutofunder2</to>
+				</connector>
+				<connector uid="56" angle="105.402">
+					<from>
+						<alias uid="57"/>
+					</from>
+					<to>dtp3coverage</to>
+				</connector>
+				<connector uid="58" angle="48.8923">
+					<from>
+						<alias uid="59"/>
+					</from>
+					<to>averagemonthlycoverage</to>
+				</connector>
+				<connector uid="60" angle="276.764">
+					<from>
+						<alias uid="61"/>
+					</from>
+					<to>averagemonthlycoverage</to>
+				</connector>
+				<connector uid="62" angle="307.608">
+					<from>
+						<alias uid="63"/>
+					</from>
+					<to>averagemonthlycoverage</to>
+				</connector>
+				<connector uid="64" angle="355.719">
+					<from>
+						<alias uid="57"/>
+					</from>
+					<to>totalimmunisationcoverage</to>
+				</connector>
+				<connector uid="65" angle="145.688">
+					<from>
+						<alias uid="66"/>
+					</from>
+					<to>totalimmunisationcoverage</to>
+				</connector>
+				<connector uid="67" polarity="+" isee:polarity_placement="outside" angle="38.0954">
+					<isee:documentation>Reasoning:
+Source stock for continuation.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source stock for continuation.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC1</from>
+					<to>continuetoanc3</to>
+				</connector>
+				<connector uid="68" polarity="+" isee:polarity_placement="outside" angle="36.0501">
+					<isee:documentation>Reasoning:
+Source for completion.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source for completion.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>PNC</from>
+					<to>completepnc</to>
+				</connector>
+				<group locked="true" x="47.475" y="2334.39" width="1320.67" height="1336" name="7) MCH Service Utilisation (ANC,\nDeliveries, PNC, and\nChild Immunisation)">
+					<item uid="100"/>
+					<item uid="101"/>
+					<item uid="102"/>
+					<item uid="103"/>
+					<item uid="104"/>
+					<item uid="105"/>
+					<item uid="106"/>
+					<item uid="107"/>
+					<item uid="108"/>
+					<item uid="109"/>
+					<item uid="110"/>
+					<item uid="111"/>
+					<item uid="112"/>
+					<item uid="113"/>
+					<item uid="114"/>
+					<item uid="115"/>
+					<item uid="116"/>
+					<item uid="15"/>
+					<item uid="19"/>
+					<item uid="24"/>
+					<item uid="30"/>
+					<item uid="34"/>
+					<item uid="38"/>
+					<item uid="40"/>
+					<item uid="42"/>
+					<item uid="51"/>
+					<item uid="53"/>
+					<item uid="57"/>
+					<item uid="59"/>
+					<item uid="61"/>
+					<item uid="63"/>
+					<item uid="66"/>
+					<item uid="69"/>
+					<item uid="70"/>
+					<item uid="71"/>
+					<item uid="72"/>
+					<item uid="73"/>
+					<item uid="74"/>
+					<item uid="75"/>
+					<item uid="76"/>
+					<item uid="77"/>
+					<item uid="78"/>
+					<item uid="79"/>
+					<item uid="8"/>
+					<item uid="80"/>
+					<item uid="81"/>
+					<item uid="82"/>
+					<item uid="83"/>
+					<item uid="84"/>
+					<item uid="85"/>
+					<item uid="86"/>
+					<item uid="87"/>
+					<item uid="88"/>
+					<item uid="89"/>
+					<item uid="90"/>
+					<item uid="91"/>
+					<item uid="92"/>
+					<item uid="93"/>
+					<item uid="94"/>
+					<item uid="95"/>
+					<item uid="96"/>
+					<item uid="97"/>
+					<item uid="98"/>
+					<item uid="99"/>
+				</group>
+				<connector uid="117" polarity="+" isee:polarity_placement="outside" angle="279.214">
+					<isee:documentation>Reasoning:
+Numerator for coverage calculation.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Numerator for coverage calculation.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>immunizedbefore1</from>
+					<to>dtp3coverage</to>
+				</connector>
+				<connector uid="118" polarity="+" isee:polarity_placement="outside" angle="347.305">
+					<isee:documentation>Reasoning:
+Combined numerator.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Combined numerator.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>immunizedbefore1</from>
+					<to>totalimmunisationcoverage</to>
+				</connector>
+				<connector uid="119" polarity="+" isee:polarity_placement="outside" angle="165.758">
+					<isee:documentation>Reasoning:
+Combined numerator.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Combined numerator.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>
+						<alias uid="78"/>
+					</from>
+					<to>totalimmunisationcoverage</to>
+				</connector>
+				<connector uid="120" polarity="+" isee:polarity_placement="outside" angle="269.271">
+					<isee:documentation>Reasoning:
+Greater value placed on ANC drives attendance.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Greater value placed on ANC drives attendance.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>perceivedimportanceofanctohouseholds</from>
+					<to>ancserviceuptakeindex</to>
+				</connector>
+				<connector uid="121" polarity="+" isee:polarity_placement="outside" angle="22.1929">
+					<isee:documentation>Reasoning:
+Higher willingness to travel overcomes distance barriers.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher willingness to travel overcomes distance barriers.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>willingnesstotravel</from>
+					<to>ancserviceuptakeindex</to>
+				</connector>
+				<connector uid="122" polarity="+" isee:polarity_placement="outside" angle="56.9646">
+					<isee:documentation>Reasoning:
+Faster care-seeking behavior improves service metrics.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Faster care-seeking behavior improves service metrics.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>timelinessofcareseeking</from>
+					<to>ancserviceuptakeindex</to>
+				</connector>
+				<aux x="1281.36" y="2953.25" name="healthfacilityoperationalreadiness"/>
+				<aux x="315.142" y="2474.25" name="abilitytoaccessfacility 1"/>
+				<connector uid="123" angle="303.669">
+					<from>
+						<alias uid="106"/>
+					</from>
+					<to>immunisationserviceuptakeindex</to>
+				</connector>
+				<connector uid="124" polarity="+" isee:polarity_placement="outside" angle="177.283">
+					<isee:documentation>Reasoning:
+Greater access increases uptake capacity.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Greater access increases uptake capacity.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>abilitytoaccessfacility_1</from>
+					<to>ancserviceuptakeindex</to>
+				</connector>
+				<connector uid="125" color="#00557F" font_color="#00557F" angle="5.26994">
+					<from>abilitytoaccessfacility</from>
+					<to>abilitytoaccessfacility_1</to>
+				</connector>
+				<connector uid="126" color="#00557F" font_color="#00557F" angle="205.762">
+					<from>infrastructureavai_labilityaccessindex</from>
+					<to>healthfacilityoperationsinput</to>
+				</connector>
+				<connector uid="127" color="#AA00FF" font_color="#AA00FF" angle="343.324">
+					<from>waitingtimesatfacility</from>
+					<to>healthfacilityoperationsinput</to>
+				</connector>
+				<connector uid="128" angle="21.4778">
+					<from>dayspermonth</from>
+					<to>anc3continuationrate</to>
+				</connector>
+				<aux x="1251.14" y="3018.68" name="facilitydeliveryratemonthly"/>
+				<aux x="838.642" y="3084.25" name="pncratemonthly"/>
+				<aux x="813.142" y="3221" name="under1completionratemonthly"/>
+				<aux x="852.552" y="3036.68" name="under2completionratemonthly"/>
+				<connector uid="129" angle="160.237">
+					<from>
+						<alias uid="90"/>
+					</from>
+					<to>facilitydeliveryrate</to>
+				</connector>
+				<connector uid="130" angle="206.378">
+					<from>
+						<alias uid="76"/>
+					</from>
+					<to>facilitydeliveryrate</to>
+				</connector>
+				<connector uid="131" angle="138.366">
+					<from>
+						<alias uid="102"/>
+					</from>
+					<to>pncrate</to>
+				</connector>
+				<connector uid="132" angle="177.63">
+					<from>
+						<alias uid="101"/>
+					</from>
+					<to>pncrate</to>
+				</connector>
+				<connector uid="133" angle="52.5552">
+					<from>
+						<alias uid="96"/>
+					</from>
+					<to>under1completionrate</to>
+				</connector>
+				<connector uid="134" angle="38.4959">
+					<from>under2completionratemonthly</from>
+					<to>under2completionrate</to>
+				</connector>
+				<connector uid="135" color="#550000" font_color="#550000" angle="205.256">
+					<from>NumberOfNewlyPregnantWomen</from>
+					<to>pregnantwomeninput</to>
+				</connector>
+				<connector uid="136" angle="269.017">
+					<from>dayspermonth</from>
+					<to>pregnantwomeninput</to>
+				</connector>
+				<connector uid="137" angle="230.43">
+					<from>Infants</from>
+					<to>infantcohortinput</to>
+				</connector>
+				<connector uid="138" angle="105.497">
+					<from>
+						<alias uid="89"/>
+					</from>
+					<to>infantcohortinput</to>
+				</connector>
+				<connector uid="139" angle="8.12122">
+					<from>Toddlers</from>
+					<to>toddlercohortinput</to>
+				</connector>
+				<connector uid="140" angle="324.041">
+					<from>
+						<alias uid="77"/>
+					</from>
+					<to>toddlercohortinput</to>
+				</connector>
+				<connector uid="141" angle="336.115">
+					<from>dayspermonth</from>
+					<to>anc1dropoutrate</to>
+				</connector>
+				<connector uid="142" angle="350.149">
+					<from>dayspermonth</from>
+					<to>homedeliveryrate</to>
+				</connector>
+				<connector uid="143" angle="34.6479">
+					<from>
+						<alias uid="77"/>
+					</from>
+					<to>leavewithoutpncrate</to>
+				</connector>
+				<connector uid="144" angle="155.421">
+					<from>
+						<alias uid="101"/>
+					</from>
+					<to>pnccompletionrate</to>
+				</connector>
+				<connector uid="145" angle="190.567">
+					<from>
+						<alias uid="97"/>
+					</from>
+					<to>agingoutofunder1</to>
+				</connector>
+				<connector uid="146" angle="242.189">
+					<from>
+						<alias uid="109"/>
+					</from>
+					<to>agingoutofunder2</to>
+				</connector>
+				<connector uid="147" angle="116.618">
+					<from>healthfacilityoperationsinput</from>
+					<to>ancserviceuptakeindex</to>
+				</connector>
+				<connector uid="148" angle="290.067">
+					<from>vaccineviabilityindex</from>
+					<to>viablevaccinedoses</to>
+				</connector>
+				<aux x="1079.14" y="3054.25" name="monthlyANC1attendance"/>
+				<connector uid="149" angle="147.664">
+					<from>
+						<alias uid="95"/>
+					</from>
+					<to>monthlyANC1attendance</to>
+				</connector>
+				<connector uid="150" angle="191.008">
+					<from>
+						<alias uid="99"/>
+					</from>
+					<to>monthlyANC1attendance</to>
+				</connector>
+				<aux x="447.163" y="3190.89" name="monthlyfacilitydeliveries"/>
+				<connector uid="151" angle="348.999">
+					<from>
+						<alias uid="80"/>
+					</from>
+					<to>monthlyfacilitydeliveries</to>
+				</connector>
+				<connector uid="152" angle="298.967">
+					<from>
+						<alias uid="98"/>
+					</from>
+					<to>monthlyfacilitydeliveries</to>
+				</connector>
+				<aux x="634.142" y="3154" name="monthlyPNCattendance"/>
+				<connector uid="153" angle="46.0434">
+					<from>
+						<alias uid="82"/>
+					</from>
+					<to>monthlyPNCattendance</to>
+				</connector>
+				<connector uid="154" angle="275.383">
+					<from>
+						<alias uid="81"/>
+					</from>
+					<to>monthlyPNCattendance</to>
+				</connector>
+				<aux x="767.984" y="3148" name="monthlyunder1immunised"/>
+				<connector uid="155" angle="180.826">
+					<from>
+						<alias uid="100"/>
+					</from>
+					<to>monthlyunder1immunised</to>
+				</connector>
+				<connector uid="156" angle="358.417">
+					<from>
+						<alias uid="107"/>
+					</from>
+					<to>monthlyunder1immunised</to>
+				</connector>
+				<aux x="1289.66" y="3136" name="monthlyunder2immunised"/>
+				<connector uid="157" angle="280.86">
+					<from>
+						<alias uid="112"/>
+					</from>
+					<to>monthlyunder2immunised</to>
+				</connector>
+				<connector uid="158" angle="61.7902">
+					<from>
+						<alias uid="99"/>
+					</from>
+					<to>monthlyunder2immunised</to>
+				</connector>
+				<aux x="1136.14" y="3256.25" name="mchservicecontinuitylevel"/>
+				<connector uid="159" angle="10.7841">
+					<from>
+						<alias uid="104"/>
+					</from>
+					<to>mchservicecontinuitylevel</to>
+				</connector>
+				<connector uid="160" angle="148.026">
+					<from>
+						<alias uid="84"/>
+					</from>
+					<to>mchservicecontinuitylevel</to>
+				</connector>
+				<connector uid="161" angle="182.426">
+					<from>
+						<alias uid="114"/>
+					</from>
+					<to>mchservicecontinuitylevel</to>
+				</connector>
+				<connector uid="162" angle="169.387">
+					<from>
+						<alias uid="111"/>
+					</from>
+					<to>mchservicecontinuitylevel</to>
+				</connector>
+				<aux x="982.143" y="3311.17" name="mchservicedisruptionlevel"/>
+				<connector uid="163" angle="224.628">
+					<from>mchservicecontinuitylevel</from>
+					<to>mchservicedisruptionlevel</to>
+				</connector>
+				<aux x="253.642" y="3249.92" name="smoothedclimatehazardpressure"/>
+				<connector uid="164" angle="271.873">
+					<from>climatehazardpressure</from>
+					<to>smoothedclimatehazardpressure</to>
+				</connector>
+				<aux x="366.142" y="3242.25" name="normalperformancelevel"/>
+				<aux x="656.142" y="3228" name="acceptableperformancelevel"/>
+				<aux x="510.163" y="3234" name="lowperformancelevel"/>
+				<text_box font_weight="bold" font_color="#00557F" font_size="18pt" appearance="transparent" uid="87" x="319.142" y="2342.16" width="260" height="28">02) Infrastructure → 07) MCH</text_box>
+				<text_box font_weight="bold" font_color="#0055FF" font_size="18pt" appearance="transparent" uid="86" x="972.892" y="2348.25" width="280.142" height="24">04 Commodities → 07) MCH</text_box>
+				<text_box font_weight="bold" font_color="#AA00FF" font_size="18pt" uid="103" x="236.142" y="3301.67" width="260" height="27">05) Staff → 07) MCH</text_box>
+				<text_box font_weight="bold" font_color="#550000" font_size="18pt" appearance="transparent" uid="93" x="1008.64" y="3608.17" width="311.502" height="26">06) Population → 07) MCH</text_box>
+				<connector uid="165" angle="347.277">
+					<from>earlywarningservicesupport</from>
+					<to>healthfacilityoperationsinput</to>
+				</connector>
+				<connector uid="166" angle="31.9704">
+					<from>effectivecommodityavailabilityindex</from>
+					<to>healthfacilityoperationsinput</to>
+				</connector>
+				<connector uid="167" angle="288.435">
+					<from>effectivehealthworkerproductivity</from>
+					<to>healthfacilityoperationsinput</to>
+				</connector>
+				<stacked_container uid="79" x="481.143" y="2513.08" width="566.5" height="489.167" minimized="true">
+					<graph width="566.5" height="489.167" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="monthlyANC1attendance"/>
+						</plot>
+						<plot color="red" pen_style="dot_dashed" isee:keep_zero_visible="true" pen_width="1" index="0" right_axis="true" show_y_axis="true">
+							<entity name="monthlyfacilitydeliveries"/>
+						</plot>
+						<plot color="fuchsia" pen_style="dotted" isee:keep_zero_visible="true" pen_width="1" index="1" right_axis="true" show_y_axis="true">
+							<entity name="monthlyPNCattendance"/>
+						</plot>
+						<plot color="#008F44" pen_style="dashed" isee:keep_zero_visible="true" pen_width="1" index="2" right_axis="true" show_y_axis="true">
+							<entity name="monthlyunder1immunised"/>
+						</plot>
+						<plot color="#FF7F00" isee:keep_zero_visible="true" pen_width="1" index="3" right_axis="true" show_y_axis="true">
+							<entity name="monthlyunder2immunised"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<aux x="921.142" y="3249.92" name="mchservicecontinuitypercent"/>
+				<connector uid="168" angle="203.313">
+					<from>mchservicecontinuitylevel</from>
+					<to>mchservicecontinuitypercent</to>
+				</connector>
+				<aux x="1289.66" y="3311.17" name="mchservicedisruptionpercent"/>
+				<connector uid="169" angle="339.879">
+					<from>mchservicedisruptionlevel</from>
+					<to>mchservicedisruptionpercent</to>
+				</connector>
+				<aux x="416.75" y="3329.17" name="baselineallcauseattendance"/>
+				<aux x="367.17" y="3505.85" name="monthlyvaccinationattendance"/>
+				<connector uid="170" angle="146.982">
+					<from>
+						<alias uid="92"/>
+					</from>
+					<to>monthlyvaccinationattendance</to>
+				</connector>
+				<connector uid="171" angle="344.052">
+					<from>
+						<alias uid="75"/>
+					</from>
+					<to>monthlyvaccinationattendance</to>
+				</connector>
+				<aux x="552.778" y="3369.88" name="scheduledmchattendance"/>
+				<connector uid="172" angle="157.38">
+					<from>
+						<alias uid="74"/>
+					</from>
+					<to>scheduledmchattendance</to>
+				</connector>
+				<connector uid="173" angle="325.543">
+					<from>monthlyfacilitydeliveries</from>
+					<to>scheduledmchattendance</to>
+				</connector>
+				<connector uid="174" angle="274.349">
+					<from>monthlyPNCattendance</from>
+					<to>scheduledmchattendance</to>
+				</connector>
+				<connector uid="175" angle="61.2252">
+					<from>monthlyvaccinationattendance</from>
+					<to>scheduledmchattendance</to>
+				</connector>
+				<aux x="679.872" y="3413.33" name="climatehealthpressure"/>
+				<connector uid="176" angle="213.03">
+					<from>heatwavestressindex</from>
+					<to>climatehealthpressure</to>
+				</connector>
+				<connector uid="177" angle="117.15">
+					<from>floodingstressindex</from>
+					<to>climatehealthpressure</to>
+				</connector>
+				<aux x="927.892" y="3391.67" name="backgroundattendance"/>
+				<connector uid="178" angle="324.82">
+					<from>
+						<alias uid="88"/>
+					</from>
+					<to>backgroundattendance</to>
+				</connector>
+				<connector uid="179" angle="140.34">
+					<from>TotalPopulation</from>
+					<to>backgroundattendance</to>
+				</connector>
+				<connector uid="180" angle="69.3072">
+					<from>baselinepopulation</from>
+					<to>backgroundattendance</to>
+				</connector>
+				<aux x="1144.46" y="3505.85" name="climatevisitperpersonmonth"/>
+				<aux x="1289.66" y="3469.17" name="climateextraattendances"/>
+				<connector uid="181" angle="355.504">
+					<from>TotalPopulation</from>
+					<to>climateextraattendances</to>
+				</connector>
+				<connector uid="182" angle="39.1785">
+					<from>climatevisitperpersonmonth</from>
+					<to>climateextraattendances</to>
+				</connector>
+				<connector uid="183" angle="60.9454">
+					<from>
+						<alias uid="108"/>
+					</from>
+					<to>climateextraattendances</to>
+				</connector>
+				<aux x="798.142" y="3343.83" name="homedeliverycomplicationrate"/>
+				<aux x="939.142" y="3451.17" name="maternalcomplicationattendances"/>
+				<connector uid="184" angle="95.0749">
+					<from>
+						<alias uid="73"/>
+					</from>
+					<to>maternalcomplicationattendances</to>
+				</connector>
+				<connector uid="185" angle="101.814">
+					<from>
+						<alias uid="83"/>
+					</from>
+					<to>maternalcomplicationattendances</to>
+				</connector>
+				<connector uid="186" angle="347.72">
+					<from>homedeliverycomplicationrate</from>
+					<to>maternalcomplicationattendances</to>
+				</connector>
+				<connector uid="187" angle="16.6979">
+					<from>climatehealthpressure</from>
+					<to>maternalcomplicationattendances</to>
+				</connector>
+				<aux x="99" y="3373.67" name="serviceaccessindex"/>
+				<connector uid="188" angle="293.248">
+					<from>
+						<alias uid="105"/>
+					</from>
+					<to>serviceaccessindex</to>
+				</connector>
+				<connector uid="189" angle="150.524">
+					<from>
+						<alias uid="85"/>
+					</from>
+					<to>serviceaccessindex</to>
+				</connector>
+				<connector uid="190" angle="277.836">
+					<from>
+						<alias uid="34"/>
+					</from>
+					<to>serviceaccessindex</to>
+				</connector>
+				<aux x="156" y="3482" name="delayedscheduledmchattendance"/>
+				<connector uid="191" angle="220.779">
+					<from>scheduledmchattendance</from>
+					<to>delayedscheduledmchattendance</to>
+				</connector>
+				<connector uid="192" angle="241.954">
+					<from>
+						<alias uid="75"/>
+					</from>
+					<to>delayedscheduledmchattendance</to>
+				</connector>
+				<connector uid="193" angle="270">
+					<from>initialscheduledmchattendance</from>
+					<to>delayedscheduledmchattendance</to>
+				</connector>
+				<aux x="546.142" y="3500" name="Input"/>
+				<connector uid="194" angle="292.08">
+					<from>scheduledmchattendance</from>
+					<to>Input</to>
+				</connector>
+				<aux x="564.142" y="3554" name="Delay time"/>
+				<connector uid="195" angle="348.499">
+					<from>
+						<alias uid="75"/>
+					</from>
+					<to>Delay_time</to>
+				</connector>
+				<aux x="638.142" y="3572" name="Initial value"/>
+				<connector uid="196" angle="337.476">
+					<from>
+						<alias uid="110"/>
+					</from>
+					<to>Initial_value</to>
+				</connector>
+				<aux x="825.142" y="3594" name="delayedmaternalcomplicationattendances"/>
+				<connector uid="197" angle="256.405">
+					<from>maternalcomplicationattendances</from>
+					<to>delayedmaternalcomplicationattendances</to>
+				</connector>
+				<connector uid="198" angle="222.102">
+					<from>
+						<alias uid="83"/>
+					</from>
+					<to>delayedmaternalcomplicationattendances</to>
+				</connector>
+				<aux x="235.642" y="3594" name="mchservicedemandfrompopulation"/>
+				<connector uid="199" angle="161.075">
+					<from>
+						<alias uid="116"/>
+					</from>
+					<to>mchservicedemandfrompopulation</to>
+				</connector>
+				<connector uid="200" angle="37.2502">
+					<from>
+						<alias uid="113"/>
+					</from>
+					<to>mchservicedemandfrompopulation</to>
+				</connector>
+				<connector uid="201" angle="239.744">
+					<from>
+						<alias uid="115"/>
+					</from>
+					<to>mchservicedemandfrompopulation</to>
+				</connector>
+				<aux x="434.75" y="3607.5" name="monthlycomplicationreturnvisits"/>
+				<aux x="945.892" y="3092.56" name="anc3continuationratemonthly"/>
+				<connector uid="202" angle="115.629">
+					<from>
+						<alias uid="91"/>
+					</from>
+					<to>anc3continuationrate</to>
+				</connector>
+				<aux color="#00557F" background="#00557F" font_color="#00557F" x="260.393" y="2428.16" name="abilitytoaccessfacility"/>
+				<aux color="#AA00FF" background="#AA00FF" font_color="#AA00FF" x="143.808" y="2758.25" name="healthworkerproductivity"/>
+				<aux color="#AA00FF" background="#AA00FF" font_color="#AA00FF" x="218.663" y="2700.25" name="waitingtimesatfacility"/>
+				<aux color="#00557F" background="#00557F" font_color="#00557F" x="411.663" y="2776.25" name="infrastructureavai\nlabilityaccessindex"/>
+				<aux color="#0055FF" background="#0055FF" font_color="#0055FF" x="151.142" y="2826.25" name="commodityavailabilityindex"/>
+				<aux label_side="bottom" x="399.275" y="2449.35" name="dayspermonth"/>
+				<aux color="#550000" background="#550000" font_color="#550000" x="369.142" y="2576" name="NumberOfNewlyPregnantWomen"/>
+				<stock x="478.663" y="2768" name="Infants"/>
+				<stock x="848.663" y="2803.75" name="Toddlers"/>
+				<aux x="564.142" y="2728.75" name="vaccineviabilityindex"/>
+				<aux x="275.142" y="3172" name="climatehazardpressure"/>
+				<aux color="#AAFF00" background="#AAFF00" font_color="black" x="72.5" y="2794.92" name="earlywarningservicesupport">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux color="blue" background="white" x="103.333" y="2882.25" name="effectivecommodityavailabilityindex">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux color="blue" background="white" x="285.833" y="2717.5" name="effectivehealthworkerproductivity">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux color="#00AA7F" background="#00AA7F" font_color="#00AA7F" x="707.947" y="3348.04" name="heatwavestressindex"/>
+				<aux color="#00AA7F" background="#00AA7F" font_color="#00AA7F" x="701.667" y="3469.17" name="floodingstressindex"/>
+				<aux x="1278.14" y="3355.67" name="Above45MortalityRateProjected"/>
+				<aux color="blue" background="white" x="807.142" y="3500" name="baselinepopulation">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux x="1159.14" y="3395.33" name="TotalPopulation"/>
+				<aux color="blue" background="white" x="213" y="3368" name="initialscheduledmchattendance">
+					<shape type="circle" radius="18"/>
+				</aux>
+				<aux color="#550000" background="#550000" font_color="#550000" x="404.142" y="411.75" name="pregnantwomeninput 1"/>
+				<aux x="188.142" y="512.25" name="timelinessofcareseeking 1"/>
+				<aux x="194.142" y="582.25" name="willingnesstotravel 1"/>
+				<aux label_side="bottom" x="312.142" y="668.25" name="healthfacilityoperationsinput 1"/>
+				<aux x="230.142" y="356.25" name="perceivedimportanceofanctohouseholds 1"/>
+				<flow x="616.642" y="445.25" name="attendanc1 1">
+					<pts>
+						<pt x="566.642" y="445.25"/>
+						<pt x="666.642" y="445.25"/>
+					</pts>
+				</flow>
+				<flow x="797.392" y="445.25" name="continuetoanc3 1">
+					<pts>
+						<pt x="717.642" y="445.25"/>
+						<pt x="889.142" y="445.25"/>
+					</pts>
+				</flow>
+				<flow x="689.142" y="502.25" name="dropoutafteranc1 1">
+					<pts>
+						<pt x="689.142" y="462.75"/>
+						<pt x="689.142" y="562.75"/>
+					</pts>
+				</flow>
+				<flow x="1018.89" y="443.25" name="institutionaldeliveryflow 1">
+					<pts>
+						<pt x="939.142" y="443.25"/>
+						<pt x="1110.64" y="443.25"/>
+					</pts>
+				</flow>
+				<flow x="911.642" y="502.25" name="homedeliveryflow 1">
+					<pts>
+						<pt x="911.642" y="462.75"/>
+						<pt x="911.642" y="562.75"/>
+					</pts>
+				</flow>
+				<flow x="1195.46" y="445.25" name="postnatalcareflow 1">
+					<pts>
+						<pt x="1156.64" y="445.25"/>
+						<pt x="1246.28" y="445.25"/>
+					</pts>
+				</flow>
+				<flow x="1134.14" y="501.25" name="leavewithoutpnc 1">
+					<pts>
+						<pt x="1134.14" y="460.75"/>
+						<pt x="1134.14" y="562.75"/>
+					</pts>
+				</flow>
+				<flow x="1326.71" y="446.25" name="completepnc 1">
+					<pts>
+						<pt x="1291.28" y="446.25"/>
+						<pt x="1386.14" y="446.25"/>
+					</pts>
+				</flow>
+				<aux x="307.142" y="491.25" name="ancserviceuptakeindex 1"/>
+				<aux x="404.142" y="611.25" name="maternalserviceuptakeindex 1"/>
+				<aux x="780.946" y="599.25" name="homedeliveries 1"/>
+				<aux x="518.142" y="564.25" name="anc1rate 1"/>
+				<aux x="569.142" y="317.25" name="anc3continuationrate 1"/>
+				<aux x="698.142" y="610.75" name="anc1dropoutrate 1"/>
+				<aux x="853.142" y="306.25" width="22" height="22" name="facilitydeliveryrate 1"/>
+				<aux x="757.142" y="542.25" name="homedeliveryrate 1"/>
+				<aux label_side="bottom" x="1273.39" y="530.25" name="pncrate 1"/>
+				<aux x="1047.03" y="592.75" name="leavewithoutpncrate 1"/>
+				<aux x="1207.14" y="315.25" name="pnccompletionrate 1"/>
+				<stock x="666.642" y="420.75" width="51" height="42" name="ANC1 1"/>
+				<stock x="889.142" y="419.75" width="50" height="43" name="ANC3 1"/>
+				<stock x="1110.64" y="415.75" width="46" height="45" name="InstitutionalDeliveries 1"/>
+				<stock x="1246.28" y="421.75" width="45" height="41" name="PNC 1"/>
+				<connector uid="203" polarity="+" isee:polarity_placement="outside" angle="285.226">
+					<isee:documentation>Reasoning:
+ANC component drives the overall maternal index.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>ANC component drives the overall maternal index.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>ancserviceuptakeindex_1</from>
+					<to>maternalserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="204" polarity="+" isee:polarity_placement="outside" angle="340.168">
+					<isee:documentation>Reasoning:
+Higher uptake index increases ANC1 attendance.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher uptake index increases ANC1 attendance.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>ancserviceuptakeindex_1</from>
+					<to>attendanc1_1</to>
+				</connector>
+				<connector uid="205" polarity="+" isee:polarity_placement="outside" angle="353.022">
+					<isee:documentation>Reasoning:
+Facility readiness allows for service provision.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Facility readiness allows for service provision.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>healthfacilityoperationsinput_1</from>
+					<to>maternalserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="206" color="#550000" font_color="#550000" polarity="+" isee:polarity_placement="outside" angle="18.261">
+					<isee:documentation>Reasoning:
+Input drives visit rate.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Input drives visit rate.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>pregnantwomeninput_1</from>
+					<to>attendanc1_1</to>
+				</connector>
+				<connector uid="207" polarity="+" isee:polarity_placement="outside" angle="22.9226">
+					<isee:documentation>Reasoning:
+Higher attendance rates increase flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher attendance rates increase flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>anc1rate_1</from>
+					<to>attendanc1_1</to>
+				</connector>
+				<connector uid="208" polarity="+" isee:polarity_placement="outside" angle="15.5856">
+					<isee:documentation>Reasoning:
+Higher continuation rate increases progression to ANC3.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher continuation rate increases progression to ANC3.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>anc3continuationrate_1</from>
+					<to>continuetoanc3_1</to>
+				</connector>
+				<connector uid="209" angle="344.583">
+					<from>
+						<alias uid="210"/>
+					</from>
+					<to>continuetoanc3_1</to>
+				</connector>
+				<connector uid="211" polarity="+" isee:polarity_placement="outside" angle="307.161">
+					<isee:documentation>Reasoning:
+Source for dropout.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source for dropout.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC1_1</from>
+					<to>dropoutafteranc1_1</to>
+				</connector>
+				<connector uid="212" polarity="+" isee:polarity_placement="outside" angle="50.2527">
+					<isee:documentation>Reasoning:
+Higher rate increases flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher rate increases flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>anc1dropoutrate_1</from>
+					<to>dropoutafteranc1_1</to>
+				</connector>
+				<connector uid="213" polarity="-" isee:polarity_placement="outside" angle="345.538">
+					<isee:documentation>Reasoning:
+Improved service quality and uptake reduces dropout.
+
+Polarity Reasoning: 
+Negative.</isee:documentation>
+					<isee:reasoning>Improved service quality and uptake reduces dropout.</isee:reasoning>
+					<isee:polarity_reasoning>Negative.</isee:polarity_reasoning>
+					<from>maternalserviceuptakeindex_1</from>
+					<to>dropoutafteranc1_1</to>
+				</connector>
+				<connector uid="214" polarity="+" isee:polarity_placement="outside" angle="38.9062">
+					<isee:documentation>Reasoning:
+Source stock for births.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source stock for births.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC3_1</from>
+					<to>institutionaldeliveryflow_1</to>
+				</connector>
+				<connector uid="215" polarity="+" isee:polarity_placement="outside" angle="0.081396">
+					<isee:documentation>Reasoning:
+Higher delivery rate increases institutional births.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher delivery rate increases institutional births.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>facilitydeliveryrate_1</from>
+					<to>institutionaldeliveryflow_1</to>
+				</connector>
+				<connector uid="216" angle="131.187">
+					<from>
+						<alias uid="217"/>
+					</from>
+					<to>institutionaldeliveryflow_1</to>
+				</connector>
+				<connector uid="218" polarity="+" isee:polarity_placement="outside" angle="307.653">
+					<isee:documentation>Reasoning:
+Source for non-facility births.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source for non-facility births.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC3_1</from>
+					<to>homedeliveryflow_1</to>
+				</connector>
+				<connector uid="219" polarity="+" isee:polarity_placement="outside" angle="43.51">
+					<isee:documentation>Reasoning:
+Higher home delivery rates increase this flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher home delivery rates increase this flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>homedeliveryrate_1</from>
+					<to>homedeliveryflow_1</to>
+				</connector>
+				<connector uid="220" angle="81.4443">
+					<from>
+						<alias uid="221"/>
+					</from>
+					<to>homedeliveryflow_1</to>
+				</connector>
+				<connector uid="222" polarity="+" isee:polarity_placement="outside" angle="203.507">
+					<isee:documentation>Reasoning:
+Flow determines the count of home deliveries.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Flow determines the count of home deliveries.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>homedeliveryflow_1</from>
+					<to>homedeliveries_1</to>
+				</connector>
+				<connector uid="223" polarity="+" isee:polarity_placement="outside" angle="33.5397">
+					<isee:documentation>Reasoning:
+Facility deliveries provide the pool for PNC.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Facility deliveries provide the pool for PNC.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>InstitutionalDeliveries_1</from>
+					<to>postnatalcareflow_1</to>
+				</connector>
+				<connector uid="224" polarity="+" isee:polarity_placement="outside" angle="100.314">
+					<isee:documentation>Reasoning:
+Higher PNC rate increases the flow into postnatal care.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher PNC rate increases the flow into postnatal care.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>pncrate_1</from>
+					<to>postnatalcareflow_1</to>
+				</connector>
+				<connector uid="225" angle="124.623">
+					<from>
+						<alias uid="226"/>
+					</from>
+					<to>postnatalcareflow_1</to>
+				</connector>
+				<connector uid="227" polarity="+" isee:polarity_placement="outside" angle="310.455">
+					<isee:documentation>Reasoning:
+Institutional pool for those not receiving care.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Institutional pool for those not receiving care.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>InstitutionalDeliveries_1</from>
+					<to>leavewithoutpnc_1</to>
+				</connector>
+				<connector uid="228" polarity="+" isee:polarity_placement="outside" angle="102.355">
+					<isee:documentation>Reasoning:
+Rate drives the volume leaving.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Rate drives the volume leaving.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>leavewithoutpncrate_1</from>
+					<to>leavewithoutpnc_1</to>
+				</connector>
+				<connector uid="229" angle="25.9153">
+					<from>
+						<alias uid="217"/>
+					</from>
+					<to>leavewithoutpnc_1</to>
+				</connector>
+				<connector uid="230" polarity="+" isee:polarity_placement="outside" angle="357.186">
+					<isee:documentation>Reasoning:
+Higher rate increases flow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher rate increases flow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>pnccompletionrate_1</from>
+					<to>completepnc_1</to>
+				</connector>
+				<stock x="711.142" y="782.25" name="FullyImmunizedUnder1 1"/>
+				<flow x="630.446" y="782.25" name="immunizedbefore1 1">
+					<pts>
+						<pt x="572.249" y="782.25"/>
+						<pt x="688.642" y="782.25"/>
+					</pts>
+				</flow>
+				<flow x="780.947" y="778.25" name="agingoutofunder1 1">
+					<pts>
+						<pt x="733.642" y="778.25"/>
+						<pt x="852.252" y="778.25"/>
+					</pts>
+				</flow>
+				<stock x="1173.14" y="792.25" name="FullyImmunizedUnder2 1"/>
+				<flow x="1245.39" y="791.25" name="agingoutofunder2 1">
+					<pts>
+						<pt x="1195.64" y="791.25"/>
+						<pt x="1319.14" y="791.25"/>
+					</pts>
+				</flow>
+				<flow x="1099.89" y="791.25" name="immunizedbefore2 1">
+					<pts>
+						<pt x="1049.14" y="791.25"/>
+						<pt x="1150.64" y="791.25"/>
+					</pts>
+				</flow>
+				<aux color="#550000" background="#550000" font_color="#550000" label_side="top" x="403.142" y="738.25" name="infantcohortinput 1"/>
+				<aux color="#550000" background="#550000" font_color="#550000" x="1037.14" y="726.25" name="toddlercohortinput 1"/>
+				<aux x="202.142" y="778.25" name="availabilityofoutr\neachhealthservices 1"/>
+				<aux x="154.642" y="856.36" name="perceivedimportanceofv\naccinationtohouseholds 1"/>
+				<aux x="285.142" y="835.25" name="immunisationserviceuptakeindex 1"/>
+				<aux x="476.999" y="786.25" name="vaccinationattendance 1"/>
+				<aux x="665.142" y="866.25" name="dtp3coverage 1"/>
+				<aux x="1209.14" y="673.25" name="averagemonthlycoverage 1"/>
+				<aux x="779.392" y="866.25" name="totalimmunisationcoverage 1"/>
+				<aux x="536.663" y="911.25" name="under1completionrate 1"/>
+				<aux x="1060.14" y="869.25" name="under2completionrate 1"/>
+				<aux label_side="top" x="780.946" y="723.25" name="under1retentiontime 1"/>
+				<aux x="1331.17" y="664.75" name="under2retentiontime 1"/>
+				<connector uid="231" angle="253.664">
+					<from>
+						<alias uid="232"/>
+					</from>
+					<to>immunisationserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="233" polarity="+" isee:polarity_placement="outside" angle="350.236">
+					<isee:documentation>Reasoning:
+Outreach expands coverage to the community.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Outreach expands coverage to the community.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>availabilityofoutr_eachhealthservices_1</from>
+					<to>immunisationserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="234" polarity="+" isee:polarity_placement="outside" angle="23.0691">
+					<isee:documentation>Reasoning:
+Household value drives compliance.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Household value drives compliance.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>perceivedimportanceofv_accinationtohouseholds_1</from>
+					<to>immunisationserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="235" angle="130.168">
+					<from>
+						<alias uid="236"/>
+					</from>
+					<to>immunisationserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="237" color="#550000" font_color="#550000" polarity="+" isee:polarity_placement="outside" angle="297.395">
+					<isee:documentation>Reasoning:
+Larger cohorts increase attendance potential.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Larger cohorts increase attendance potential.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>infantcohortinput_1</from>
+					<to>vaccinationattendance_1</to>
+				</connector>
+				<connector uid="238" polarity="+" isee:polarity_placement="outside" angle="340.928">
+					<isee:documentation>Reasoning:
+Service uptake index drives participation.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Service uptake index drives participation.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>immunisationserviceuptakeindex_1</from>
+					<to>vaccinationattendance_1</to>
+				</connector>
+				<connector uid="239" angle="51.6354">
+					<from>
+						<alias uid="240"/>
+					</from>
+					<to>vaccinationattendance_1</to>
+				</connector>
+				<connector uid="241" angle="299.823">
+					<from>
+						<alias uid="242"/>
+					</from>
+					<to>vaccinationattendance_1</to>
+				</connector>
+				<connector uid="243" angle="110.248">
+					<from>
+						<alias uid="244"/>
+					</from>
+					<to>vaccinationattendance_1</to>
+				</connector>
+				<connector uid="245" polarity="+" isee:polarity_placement="outside" angle="30.705">
+					<isee:documentation>Reasoning:
+Attendance is a prerequisite for immunization.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Attendance is a prerequisite for immunization.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>vaccinationattendance_1</from>
+					<to>immunizedbefore1_1</to>
+				</connector>
+				<connector uid="246" polarity="+" isee:polarity_placement="outside" angle="65.1387">
+					<isee:documentation>Reasoning:
+Higher completion rate increases number of immunized infants.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher completion rate increases number of immunized infants.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>under1completionrate_1</from>
+					<to>immunizedbefore1_1</to>
+				</connector>
+				<aux background="#0055FF" font_color="#0055FF" label_side="top" x="596.142" y="712.25" name="viablevaccinedoses 1"/>
+				<connector uid="247" color="#0055FF" font_color="#0055FF" polarity="+" isee:polarity_placement="outside" angle="345.772">
+					<isee:documentation>Reasoning:
+Availability of doses is necessary.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Availability of doses is necessary.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>viablevaccinedoses_1</from>
+					<to>immunizedbefore1_1</to>
+				</connector>
+				<connector uid="248" polarity="+" isee:polarity_placement="outside" angle="86.0894">
+					<isee:documentation>Reasoning:
+Larger stock increases the outflow rate.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Larger stock increases the outflow rate.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>FullyImmunizedUnder1_1</from>
+					<to>agingoutofunder1_1</to>
+				</connector>
+				<connector uid="249" polarity="-" isee:polarity_placement="outside" angle="328.776">
+					<isee:documentation>Reasoning:
+Longer retention time reduces the monthly outflow rate.
+
+Polarity Reasoning: 
+Negative.</isee:documentation>
+					<isee:reasoning>Longer retention time reduces the monthly outflow rate.</isee:reasoning>
+					<isee:polarity_reasoning>Negative.</isee:polarity_reasoning>
+					<from>under1retentiontime_1</from>
+					<to>agingoutofunder1_1</to>
+				</connector>
+				<connector uid="250" color="#550000" font_color="#550000" polarity="+" isee:polarity_placement="outside" angle="353.281">
+					<isee:documentation>Reasoning:
+Input cohort size determines potential completions.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Input cohort size determines potential completions.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>toddlercohortinput_1</from>
+					<to>immunizedbefore2_1</to>
+				</connector>
+				<connector uid="251" polarity="+" isee:polarity_placement="outside" angle="26.4752">
+					<isee:documentation>Reasoning:
+Higher completion rate increases number of immunized toddlers.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher completion rate increases number of immunized toddlers.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>under2completionrate_1</from>
+					<to>immunizedbefore2_1</to>
+				</connector>
+				<connector uid="252" angle="20.8429">
+					<from>
+						<alias uid="253"/>
+					</from>
+					<to>immunizedbefore2_1</to>
+				</connector>
+				<connector uid="254" angle="347.658">
+					<from>
+						<alias uid="255"/>
+					</from>
+					<to>immunizedbefore2_1</to>
+				</connector>
+				<connector uid="256" polarity="+" isee:polarity_placement="outside" angle="17.6501">
+					<isee:documentation>Reasoning:
+Stock volume drives outflow.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Stock volume drives outflow.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>FullyImmunizedUnder2_1</from>
+					<to>agingoutofunder2_1</to>
+				</connector>
+				<connector uid="257" polarity="-" isee:polarity_placement="outside" angle="183.208">
+					<isee:documentation>Reasoning:
+Time period constant.
+
+Polarity Reasoning: 
+Negative.</isee:documentation>
+					<isee:reasoning>Time period constant.</isee:reasoning>
+					<isee:polarity_reasoning>Negative.</isee:polarity_reasoning>
+					<from>under2retentiontime_1</from>
+					<to>agingoutofunder2_1</to>
+				</connector>
+				<connector uid="258" angle="105.402">
+					<from>
+						<alias uid="259"/>
+					</from>
+					<to>dtp3coverage_1</to>
+				</connector>
+				<connector uid="260" angle="48.8923">
+					<from>
+						<alias uid="261"/>
+					</from>
+					<to>averagemonthlycoverage_1</to>
+				</connector>
+				<connector uid="262" angle="276.764">
+					<from>
+						<alias uid="263"/>
+					</from>
+					<to>averagemonthlycoverage_1</to>
+				</connector>
+				<connector uid="264" angle="307.608">
+					<from>
+						<alias uid="265"/>
+					</from>
+					<to>averagemonthlycoverage_1</to>
+				</connector>
+				<connector uid="266" angle="355.719">
+					<from>
+						<alias uid="259"/>
+					</from>
+					<to>totalimmunisationcoverage_1</to>
+				</connector>
+				<connector uid="267" angle="145.688">
+					<from>
+						<alias uid="268"/>
+					</from>
+					<to>totalimmunisationcoverage_1</to>
+				</connector>
+				<connector uid="269" polarity="+" isee:polarity_placement="outside" angle="38.0954">
+					<isee:documentation>Reasoning:
+Source stock for continuation.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source stock for continuation.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>ANC1_1</from>
+					<to>continuetoanc3_1</to>
+				</connector>
+				<connector uid="270" polarity="+" isee:polarity_placement="outside" angle="36.0501">
+					<isee:documentation>Reasoning:
+Source for completion.
+
+Polarity Reasoning: 
+Same direction.</isee:documentation>
+					<isee:reasoning>Source for completion.</isee:reasoning>
+					<isee:polarity_reasoning>Same direction.</isee:polarity_reasoning>
+					<from>PNC_1</from>
+					<to>completepnc_1</to>
+				</connector>
+				<group locked="true" x="102.475" y="216.39" width="1320.67" height="1336" name="7) MCH Service Utilisation (ANC,\nDeliveries, PNC, and\nChild Immunisation) 1">
+					<item uid="210"/>
+					<item uid="217"/>
+					<item uid="221"/>
+					<item uid="226"/>
+					<item uid="232"/>
+					<item uid="236"/>
+					<item uid="240"/>
+					<item uid="242"/>
+					<item uid="244"/>
+					<item uid="253"/>
+					<item uid="255"/>
+					<item uid="259"/>
+					<item uid="261"/>
+					<item uid="263"/>
+					<item uid="265"/>
+					<item uid="268"/>
+					<item uid="271"/>
+					<item uid="272"/>
+					<item uid="273"/>
+					<item uid="274"/>
+					<item uid="275"/>
+					<item uid="276"/>
+					<item uid="277"/>
+					<item uid="278"/>
+					<item uid="279"/>
+					<item uid="280"/>
+					<item uid="281"/>
+					<item uid="282"/>
+					<item uid="283"/>
+					<item uid="284"/>
+					<item uid="285"/>
+					<item uid="286"/>
+					<item uid="287"/>
+					<item uid="288"/>
+					<item uid="289"/>
+					<item uid="290"/>
+					<item uid="291"/>
+					<item uid="292"/>
+					<item uid="293"/>
+					<item uid="294"/>
+					<item uid="295"/>
+					<item uid="296"/>
+					<item uid="297"/>
+					<item uid="298"/>
+					<item uid="299"/>
+					<item uid="300"/>
+					<item uid="301"/>
+					<item uid="302"/>
+					<item uid="303"/>
+					<item uid="304"/>
+					<item uid="305"/>
+					<item uid="306"/>
+					<item uid="307"/>
+					<item uid="308"/>
+					<item uid="309"/>
+					<item uid="310"/>
+					<item uid="311"/>
+					<item uid="312"/>
+					<item uid="313"/>
+					<item uid="314"/>
+					<item uid="315"/>
+					<item uid="316"/>
+					<item uid="317"/>
+					<item uid="318"/>
+					<item uid="319"/>
+					<item uid="320"/>
+					<item uid="321"/>
+					<item uid="322"/>
+					<item uid="323"/>
+					<item uid="324"/>
+					<item uid="325"/>
+					<item uid="326"/>
+					<item uid="327"/>
+					<item uid="328"/>
+					<item uid="329"/>
+					<item uid="330"/>
+					<item uid="331"/>
+					<item uid="332"/>
+					<item uid="333"/>
+					<item uid="334"/>
+					<item uid="335"/>
+					<item uid="336"/>
+					<item uid="337"/>
+					<item uid="338"/>
+				</group>
+				<connector uid="339" polarity="+" isee:polarity_placement="outside" angle="279.214">
+					<isee:documentation>Reasoning:
+Numerator for coverage calculation.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Numerator for coverage calculation.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>immunizedbefore1_1</from>
+					<to>dtp3coverage_1</to>
+				</connector>
+				<connector uid="340" polarity="+" isee:polarity_placement="outside" angle="347.305">
+					<isee:documentation>Reasoning:
+Combined numerator.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Combined numerator.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>immunizedbefore1_1</from>
+					<to>totalimmunisationcoverage_1</to>
+				</connector>
+				<connector uid="341" polarity="+" isee:polarity_placement="outside" angle="165.758">
+					<isee:documentation>Reasoning:
+Combined numerator.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Combined numerator.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>
+						<alias uid="282"/>
+					</from>
+					<to>totalimmunisationcoverage_1</to>
+				</connector>
+				<connector uid="342" polarity="+" isee:polarity_placement="outside" angle="269.271">
+					<isee:documentation>Reasoning:
+Greater value placed on ANC drives attendance.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Greater value placed on ANC drives attendance.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>perceivedimportanceofanctohouseholds_1</from>
+					<to>ancserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="343" polarity="+" isee:polarity_placement="outside" angle="22.1929">
+					<isee:documentation>Reasoning:
+Higher willingness to travel overcomes distance barriers.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Higher willingness to travel overcomes distance barriers.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>willingnesstotravel_1</from>
+					<to>ancserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="344" polarity="+" isee:polarity_placement="outside" angle="56.9646">
+					<isee:documentation>Reasoning:
+Faster care-seeking behavior improves service metrics.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Faster care-seeking behavior improves service metrics.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>timelinessofcareseeking_1</from>
+					<to>ancserviceuptakeindex_1</to>
+				</connector>
+				<aux x="1336.36" y="835.25" name="healthfacilityoperationalreadiness 1"/>
+				<aux x="370.142" y="356.25" name="abilitytoaccessfacility 2"/>
+				<connector uid="345" angle="303.669">
+					<from>
+						<alias uid="326"/>
+					</from>
+					<to>immunisationserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="346" polarity="+" isee:polarity_placement="outside" angle="177.283">
+					<isee:documentation>Reasoning:
+Greater access increases uptake capacity.
+
+Polarity Reasoning: 
+Positive.</isee:documentation>
+					<isee:reasoning>Greater access increases uptake capacity.</isee:reasoning>
+					<isee:polarity_reasoning>Positive.</isee:polarity_reasoning>
+					<from>abilitytoaccessfacility_2</from>
+					<to>ancserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="347" color="#00557F" font_color="#00557F" angle="5.26994">
+					<from>
+						<alias uid="311"/>
+					</from>
+					<to>abilitytoaccessfacility_2</to>
+				</connector>
+				<connector uid="348" color="#00557F" font_color="#00557F" angle="205.762">
+					<from>
+						<alias uid="330"/>
+					</from>
+					<to>healthfacilityoperationsinput_1</to>
+				</connector>
+				<connector uid="349" color="#AA00FF" font_color="#AA00FF" angle="343.324">
+					<from>
+						<alias uid="307"/>
+					</from>
+					<to>healthfacilityoperationsinput_1</to>
+				</connector>
+				<connector uid="350" angle="21.4778">
+					<from>
+						<alias uid="321"/>
+					</from>
+					<to>anc3continuationrate_1</to>
+				</connector>
+				<aux x="1306.14" y="900.68" name="facilitydeliveryratemonthly 1"/>
+				<aux x="893.642" y="966.25" name="pncratemonthly 1"/>
+				<aux x="868.142" y="1103" name="under1completionratemonthly 1"/>
+				<aux x="907.552" y="918.68" name="under2completionratemonthly 1"/>
+				<connector uid="351" angle="160.237">
+					<from>
+						<alias uid="327"/>
+					</from>
+					<to>facilitydeliveryrate_1</to>
+				</connector>
+				<connector uid="352" angle="206.378">
+					<from>
+						<alias uid="313"/>
+					</from>
+					<to>facilitydeliveryrate_1</to>
+				</connector>
+				<connector uid="353" angle="138.366">
+					<from>
+						<alias uid="303"/>
+					</from>
+					<to>pncrate_1</to>
+				</connector>
+				<connector uid="354" angle="177.63">
+					<from>
+						<alias uid="315"/>
+					</from>
+					<to>pncrate_1</to>
+				</connector>
+				<connector uid="355" angle="52.5552">
+					<from>
+						<alias uid="322"/>
+					</from>
+					<to>under1completionrate_1</to>
+				</connector>
+				<connector uid="356" angle="38.4959">
+					<from>under2completionratemonthly_1</from>
+					<to>under2completionrate_1</to>
+				</connector>
+				<connector uid="357" color="#550000" font_color="#550000" angle="205.256">
+					<from>
+						<alias uid="297"/>
+					</from>
+					<to>pregnantwomeninput_1</to>
+				</connector>
+				<connector uid="358" angle="269.017">
+					<from>
+						<alias uid="321"/>
+					</from>
+					<to>pregnantwomeninput_1</to>
+				</connector>
+				<connector uid="359" angle="230.43">
+					<from>
+						<alias uid="318"/>
+					</from>
+					<to>infantcohortinput_1</to>
+				</connector>
+				<connector uid="360" angle="105.497">
+					<from>
+						<alias uid="300"/>
+					</from>
+					<to>infantcohortinput_1</to>
+				</connector>
+				<connector uid="361" angle="8.12122">
+					<from>
+						<alias uid="296"/>
+					</from>
+					<to>toddlercohortinput_1</to>
+				</connector>
+				<connector uid="362" angle="324.041">
+					<from>
+						<alias uid="281"/>
+					</from>
+					<to>toddlercohortinput_1</to>
+				</connector>
+				<connector uid="363" angle="336.115">
+					<from>
+						<alias uid="321"/>
+					</from>
+					<to>anc1dropoutrate_1</to>
+				</connector>
+				<connector uid="364" angle="350.149">
+					<from>
+						<alias uid="321"/>
+					</from>
+					<to>homedeliveryrate_1</to>
+				</connector>
+				<connector uid="365" angle="34.6479">
+					<from>
+						<alias uid="281"/>
+					</from>
+					<to>leavewithoutpncrate_1</to>
+				</connector>
+				<connector uid="366" angle="155.421">
+					<from>
+						<alias uid="315"/>
+					</from>
+					<to>pnccompletionrate_1</to>
+				</connector>
+				<connector uid="367" angle="190.567">
+					<from>
+						<alias uid="284"/>
+					</from>
+					<to>agingoutofunder1_1</to>
+				</connector>
+				<connector uid="368" angle="242.189">
+					<from>
+						<alias uid="299"/>
+					</from>
+					<to>agingoutofunder2_1</to>
+				</connector>
+				<connector uid="369" angle="116.618">
+					<from>healthfacilityoperationsinput_1</from>
+					<to>ancserviceuptakeindex_1</to>
+				</connector>
+				<connector uid="370" angle="290.067">
+					<from>
+						<alias uid="320"/>
+					</from>
+					<to>viablevaccinedoses_1</to>
+				</connector>
+				<aux x="1134.14" y="936.25" name="monthlyANC1attendance 1"/>
+				<connector uid="371" angle="147.664">
+					<from>
+						<alias uid="295"/>
+					</from>
+					<to>monthlyANC1attendance_1</to>
+				</connector>
+				<connector uid="372" angle="191.008">
+					<from>
+						<alias uid="298"/>
+					</from>
+					<to>monthlyANC1attendance_1</to>
+				</connector>
+				<aux x="502.163" y="1072.89" name="monthlyfacilitydeliveries 1"/>
+				<connector uid="373" angle="348.999">
+					<from>
+						<alias uid="283"/>
+					</from>
+					<to>monthlyfacilitydeliveries_1</to>
+				</connector>
+				<connector uid="374" angle="298.967">
+					<from>
+						<alias uid="287"/>
+					</from>
+					<to>monthlyfacilitydeliveries_1</to>
+				</connector>
+				<aux x="689.142" y="1036" name="monthlyPNCattendance 1"/>
+				<connector uid="375" angle="46.0434">
+					<from>
+						<alias uid="304"/>
+					</from>
+					<to>monthlyPNCattendance_1</to>
+				</connector>
+				<connector uid="376" angle="275.383">
+					<from>
+						<alias uid="335"/>
+					</from>
+					<to>monthlyPNCattendance_1</to>
+				</connector>
+				<aux x="822.984" y="1030" name="monthlyunder1immunised 1"/>
+				<connector uid="377" angle="180.826">
+					<from>
+						<alias uid="336"/>
+					</from>
+					<to>monthlyunder1immunised_1</to>
+				</connector>
+				<connector uid="378" angle="358.417">
+					<from>
+						<alias uid="301"/>
+					</from>
+					<to>monthlyunder1immunised_1</to>
+				</connector>
+				<aux x="1344.66" y="1018" name="monthlyunder2immunised 1"/>
+				<connector uid="379" angle="280.86">
+					<from>
+						<alias uid="286"/>
+					</from>
+					<to>monthlyunder2immunised_1</to>
+				</connector>
+				<connector uid="380" angle="61.7902">
+					<from>
+						<alias uid="298"/>
+					</from>
+					<to>monthlyunder2immunised_1</to>
+				</connector>
+				<aux x="1191.14" y="1138.25" name="mchservicecontinuitylevel 1"/>
+				<connector uid="381" angle="10.7841">
+					<from>
+						<alias uid="325"/>
+					</from>
+					<to>mchservicecontinuitylevel_1</to>
+				</connector>
+				<connector uid="382" angle="148.026">
+					<from>
+						<alias uid="292"/>
+					</from>
+					<to>mchservicecontinuitylevel_1</to>
+				</connector>
+				<connector uid="383" angle="182.426">
+					<from>
+						<alias uid="294"/>
+					</from>
+					<to>mchservicecontinuitylevel_1</to>
+				</connector>
+				<connector uid="384" angle="169.387">
+					<from>
+						<alias uid="285"/>
+					</from>
+					<to>mchservicecontinuitylevel_1</to>
+				</connector>
+				<aux x="1037.14" y="1193.17" name="mchservicedisruptionlevel 1"/>
+				<connector uid="385" angle="224.628">
+					<from>mchservicecontinuitylevel_1</from>
+					<to>mchservicedisruptionlevel_1</to>
+				</connector>
+				<aux x="308.642" y="1131.92" name="smoothedclimatehazardpressure 1"/>
+				<connector uid="386" angle="271.873">
+					<from>
+						<alias uid="332"/>
+					</from>
+					<to>smoothedclimatehazardpressure_1</to>
+				</connector>
+				<aux x="421.142" y="1124.25" name="normalperformancelevel 1"/>
+				<aux x="711.142" y="1110" name="acceptableperformancelevel 1"/>
+				<aux x="565.163" y="1116" name="lowperformancelevel 1"/>
+				<text_box font_weight="bold" font_color="#00557F" font_size="18pt" appearance="transparent" uid="308" x="374.142" y="224.16" width="260" height="28">02) Infrastructure → 07) MCH</text_box>
+				<text_box font_weight="bold" font_color="#0055FF" font_size="18pt" appearance="transparent" uid="290" x="1027.89" y="230.25" width="280.142" height="24">04 Commodities → 07) MCH</text_box>
+				<text_box font_weight="bold" font_color="#AA00FF" font_size="18pt" uid="288" x="291.142" y="1183.67" width="260" height="27">05) Staff → 07) MCH</text_box>
+				<text_box font_weight="bold" font_color="#550000" font_size="18pt" appearance="transparent" uid="317" x="1063.64" y="1490.17" width="311.502" height="26">06) Population → 07) MCH</text_box>
+				<connector uid="387" angle="347.277">
+					<from>
+						<alias uid="331"/>
+					</from>
+					<to>healthfacilityoperationsinput_1</to>
+				</connector>
+				<connector uid="388" angle="31.9704">
+					<from>
+						<alias uid="306"/>
+					</from>
+					<to>healthfacilityoperationsinput_1</to>
+				</connector>
+				<connector uid="389" angle="288.435">
+					<from>
+						<alias uid="302"/>
+					</from>
+					<to>healthfacilityoperationsinput_1</to>
+				</connector>
+				<stacked_container uid="328" x="536.143" y="395.08" width="566.5" height="489.167" minimized="true">
+					<graph width="566.5" height="489.167" type="time_series" show_grid="false" isee:tick_type="none" include_units_in_legend="false" plot_numbers="false" isee:label_pie_slices="false" isee:show_pie_borders="true" num_x_grid_lines="0" num_y_grid_lines="0" num_x_labels="5" num_y_labels="3" isee:fill_intensity="0.1" isee:allow_zero_axis="true" left_axis_multi_scale="false" left_axis_auto_scale="true" left_include_units="true" right_axis_multi_scale="false" right_axis_auto_scale="true" right_include_units="true">
+						<plot color="blue" isee:keep_zero_visible="true" pen_width="1" index="0" show_y_axis="true">
+							<entity name="monthlyANC1attendance_1"/>
+						</plot>
+						<plot color="red" pen_style="dot_dashed" isee:keep_zero_visible="true" pen_width="1" index="0" right_axis="true" show_y_axis="true">
+							<entity name="monthlyfacilitydeliveries_1"/>
+						</plot>
+						<plot color="fuchsia" pen_style="dotted" isee:keep_zero_visible="true" pen_width="1" index="1" right_axis="true" show_y_axis="true">
+							<entity name="monthlyPNCattendance_1"/>
+						</plot>
+						<plot color="#008F44" pen_style="dashed" isee:keep_zero_visible="true" pen_width="1" index="2" right_axis="true" show_y_axis="true">
+							<entity name="monthlyunder1immunised_1"/>
+						</plot>
+						<plot color="#FF7F00" isee:keep_zero_visible="true" pen_width="1" index="3" right_axis="true" show_y_axis="true">
+							<entity name="monthlyunder2immunised_1"/>
+						</plot>
+					</graph>
+				</stacked_container>
+				<aux x="976.142" y="1131.92" name="mchservicecontinuitypercent 1"/>
+				<connector uid="390" angle="203.313">
+					<from>mchservicecontinuitylevel_1</from>
+					<to>mchservicecontinuitypercent_1</to>
+				</connector>
+				<aux x="1344.66" y="1193.17" name="mchservicedisruptionpercent 1"/>
+				<connector uid="391" angle="339.879">
+					<from>mchservicedisruptionlevel_1</from>
+					<to>mchservicedisruptionpercent_1</to>
+				</connector>
+				<aux x="471.75" y="1211.17" name="baselineallcauseattendance 1"/>
+				<aux x="422.17" y="1387.85" name="monthlyvaccinationattendance 1"/>
+				<connector uid="392" angle="146.982">
+					<from>
+						<alias uid="280"/>
+					</from>
+					<to>monthlyvaccinationattendance_1</to>
+				</connector>
+				<connector uid="393" angle="344.052">
+					<from>
+						<alias uid="323"/>
+					</from>
+					<to>monthlyvaccinationattendance_1</to>
+				</connector>
+				<aux x="607.778" y="1251.88" name="scheduledmchattendance 1"/>
+				<connector uid="394" angle="157.38">
+					<from>
+						<alias uid="277"/>
+					</from>
+					<to>scheduledmchattendance_1</to>
+				</connector>
+				<connector uid="395" angle="325.543">
+					<from>monthlyfacilitydeliveries_1</from>
+					<to>scheduledmchattendance_1</to>
+				</connector>
+				<connector uid="396" angle="274.349">
+					<from>monthlyPNCattendance_1</from>
+					<to>scheduledmchattendance_1</to>
+				</connector>
+				<connector uid="397" angle="61.2252">
+					<from>monthlyvaccinationattendance_1</from>
+					<to>scheduledmchattendance_1</to>
+				</connector>
+				<aux x="734.872" y="1295.33" name="climatehealthpressure 1"/>
+				<connector uid="398" angle="213.03">
+					<from>
+						<alias uid="334"/>
+					</from>
+					<to>climatehealthpressure_1</to>
+				</connector>
+				<connector uid="399" angle="117.15">
+					<from>
+						<alias uid="324"/>
+					</from>
+					<to>climatehealthpressure_1</to>
+				</connector>
+				<aux x="982.892" y="1273.67" name="backgroundattendance 1"/>
+				<connector uid="400" angle="324.82">
+					<from>
+						<alias uid="293"/>
+					</from>
+					<to>backgroundattendance_1</to>
+				</connector>
+				<connector uid="401" angle="140.34">
+					<from>
+						<alias uid="316"/>
+					</from>
+					<to>backgroundattendance_1</to>
+				</connector>
+				<connector uid="402" angle="69.3072">
+					<from>
+						<alias uid="278"/>
+					</from>
+					<to>backgroundattendance_1</to>
+				</connector>
+				<aux x="1199.46" y="1387.85" name="climatevisitperpersonmonth 1"/>
+				<aux x="1344.66" y="1351.17" name="climateextraattendances 1"/>
+				<connector uid="403" angle="355.504">
+					<from>
+						<alias uid="316"/>
+					</from>
+					<to>climateextraattendances_1</to>
+				</connector>
+				<connector uid="404" angle="39.1785">
+					<from>climatevisitperpersonmonth_1</from>
+					<to>climateextraattendances_1</to>
+				</connector>
+				<connector uid="405" angle="60.9454">
+					<from>
+						<alias uid="276"/>
+					</from>
+					<to>climateextraattendances_1</to>
+				</connector>
+				<aux x="853.142" y="1225.83" name="homedeliverycomplicationrate 1"/>
+				<aux x="994.142" y="1333.17" name="maternalcomplicationattendances 1"/>
+				<connector uid="406" angle="95.0749">
+					<from>
+						<alias uid="275"/>
+					</from>
+					<to>maternalcomplicationattendances_1</to>
+				</connector>
+				<connector uid="407" angle="101.814">
+					<from>
+						<alias uid="310"/>
+					</from>
+					<to>maternalcomplicationattendances_1</to>
+				</connector>
+				<connector uid="408" angle="347.72">
+					<from>homedeliverycomplicationrate_1</from>
+					<to>maternalcomplicationattendances_1</to>
+				</connector>
+				<connector uid="409" angle="16.6979">
+					<from>climatehealthpressure_1</from>
+					<to>maternalcomplicationattendances_1</to>
+				</connector>
+				<aux x="154" y="1255.67" name="serviceaccessindex 1"/>
+				<connector uid="410" angle="293.248">
+					<from>
+						<alias uid="274"/>
+					</from>
+					<to>serviceaccessindex_1</to>
+				</connector>
+				<connector uid="411" angle="150.524">
+					<from>
+						<alias uid="291"/>
+					</from>
+					<to>serviceaccessindex_1</to>
+				</connector>
+				<connector uid="412" angle="277.836">
+					<from>
+						<alias uid="236"/>
+					</from>
+					<to>serviceaccessindex_1</to>
+				</connector>
+				<aux x="211" y="1364" name="delayedscheduledmchattendance 1"/>
+				<connector uid="413" angle="220.779">
+					<from>scheduledmchattendance_1</from>
+					<to>delayedscheduledmchattendance_1</to>
+				</connector>
+				<connector uid="414" angle="241.954">
+					<from>
+						<alias uid="323"/>
+					</from>
+					<to>delayedscheduledmchattendance_1</to>
+				</connector>
+				<connector uid="415" angle="270">
+					<from>
+						<alias uid="272"/>
+					</from>
+					<to>delayedscheduledmchattendance_1</to>
+				</connector>
+				<aux x="601.142" y="1382" name="Input 1"/>
+				<connector uid="416" angle="292.08">
+					<from>scheduledmchattendance_1</from>
+					<to>Input_1</to>
+				</connector>
+				<aux x="619.142" y="1436" name="Delay time 1"/>
+				<connector uid="417" angle="348.499">
+					<from>
+						<alias uid="323"/>
+					</from>
+					<to>Delay_time_1</to>
+				</connector>
+				<aux x="693.142" y="1454" name="Initial value 1"/>
+				<connector uid="418" angle="337.476">
+					<from>
+						<alias uid="271"/>
+					</from>
+					<to>Initial_value_1</to>
+				</connector>
+				<aux x="880.142" y="1476" name="delayedmaternalcomplicationattendances 1"/>
+				<connector uid="419" angle="256.405">
+					<from>maternalcomplicationattendances_1</from>
+					<to>delayedmaternalcomplicationattendances_1</to>
+				</connector>
+				<connector uid="420" angle="222.102">
+					<from>
+						<alias uid="310"/>
+					</from>
+					<to>delayedmaternalcomplicationattendances_1</to>
+				</connector>
+				<aux x="290.642" y="1476" name="mchservicedemandfrompopulation 1"/>
+				<connector uid="421" angle="161.075">
+					<from>
+						<alias uid="337"/>
+					</from>
+					<to>mchservicedemandfrompopulation_1</to>
+				</connector>
+				<connector uid="422" angle="37.2502">
+					<from>
+						<alias uid="333"/>
+					</from>
+					<to>mchservicedemandfrompopulation_1</to>
+				</connector>
+				<connector uid="423" angle="239.744">
+					<from>
+						<alias uid="338"/>
+					</from>
+					<to>mchservicedemandfrompopulation_1</to>
+				</connector>
+				<aux x="489.75" y="1489.5" name="monthlycomplicationreturnvisits 1"/>
+				<aux x="1000.89" y="974.56" name="anc3continuationratemonthly 1"/>
+				<connector uid="424" angle="115.629">
+					<from>
+						<alias uid="305"/>
+					</from>
+					<to>anc3continuationrate_1</to>
+				</connector>
+				<alias font_style="italic" uid="8" x="698.946" y="2435.39" width="18" height="18">
+					<of>maternalserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" uid="15" x="924.142" y="2600.25" width="18" height="18">
+					<of>maternalserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" uid="19" x="780.142" y="2726.25" width="18" height="18">
+					<of>maternalserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" uid="24" x="1135.46" y="2662.25" width="18" height="18">
+					<of>maternalserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="30" x="278.92" y="2835.25" width="18" height="18">
+					<of>timelinessofcareseeking</of>
+				</alias>
+				<alias font_style="italic" uid="34" x="174.142" y="3092.25" width="18" height="18">
+					<of>healthfacilityoperationsinput</of>
+				</alias>
+				<alias font_style="italic" uid="38" x="398.586" y="2954.03" width="18" height="18">
+					<of>institutionaldeliveryflow</of>
+				</alias>
+				<alias font_style="italic" label_side="right" label_angle="45" uid="40" x="420.163" y="2843.69" width="18" height="18">
+					<of>postnatalcareflow</of>
+				</alias>
+				<alias font_style="italic" uid="42" x="466.086" y="2917.75" width="18" height="18">
+					<of>homedeliveryflow</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="51" x="888.142" y="2873.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>immunisationserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" uid="53" x="874.365" y="2931.92" width="18" height="18">
+					<of>viablevaccinedoses</of>
+				</alias>
+				<alias font_style="italic" uid="57" x="555.142" y="3031.25" width="18" height="18">
+					<of>infantcohortinput</of>
+				</alias>
+				<alias font_style="italic" uid="59" x="1047.64" y="2788.25" width="18" height="18">
+					<of>ancserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" uid="61" x="1227.39" y="2726.25" width="18" height="18">
+					<of>maternalserviceuptakeindex</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" label_side="bottom" uid="63" x="1135.46" y="2713.75" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>immunisationserviceuptakeindex</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="66" x="728.031" y="3069.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>toddlercohortinput</of>
+				</alias>
+				<alias font_style="italic" uid="94" x="870.142" y="2829.25" width="18" height="18">
+					<of>infantcohortinput</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="106" x="217.642" y="2873.25" width="18" height="18">
+					<of>abilitytoaccessfacility_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="90" x="996.143" y="2426.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>facilitydeliveryratemonthly</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="102" x="1280.66" y="2661" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>pncratemonthly</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="101" x="1292.27" y="2599.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="96" x="319.142" y="3027.68" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>under1completionratemonthly</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="89" x="296.92" y="2907.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="109" x="1290.78" y="2817.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="99" x="1117.46" y="3145" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="95" x="1173.28" y="2987.25" width="18" height="18">
+					<of>attendanc1</of>
+				</alias>
+				<alias font_style="italic" uid="104" x="996.143" y="3201" width="18" height="18">
+					<of>healthfacilityoperationsinput</of>
+				</alias>
+				<alias font_style="italic" uid="114" x="1194.72" y="3155.1" width="18" height="18">
+					<of>maternalserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" font_color="#55557F" uid="98" x="472.663" y="3087.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="112" x="1308.78" y="3051.25" width="18" height="18">
+					<of>immunizedbefore2</of>
+				</alias>
+				<alias font_style="italic" uid="84" x="1290.78" y="3247.25" width="18" height="18">
+					<of>ancserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="97" x="793.143" y="2907.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="111" x="1280.66" y="3194" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>immunisationserviceuptakeindex</of>
+				</alias>
+				<alias font_style="italic" uid="80" x="367.697" y="3105.25" width="18" height="18">
+					<of>institutionaldeliveryflow</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="81" x="652.872" y="3092.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="82" x="519.163" y="3163" width="18" height="18">
+					<of>postnatalcareflow</of>
+				</alias>
+				<alias font_style="italic" uid="78" x="816.142" y="2965.36" width="18" height="18">
+					<of>immunizedbefore2</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="107" x="699.143" y="3180.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="100" x="839.663" y="3119.56" width="18" height="18">
+					<of>immunizedbefore1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="77" x="877.921" y="2691.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="76" x="821.663" y="2351.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="75" x="301.142" y="3357.04" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="92" x="438.17" y="3481.54" width="18" height="18">
+					<of>vaccinationattendance</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="108" x="1272" y="3509" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>climatehealthpressure</of>
+				</alias>
+				<alias font_style="italic" uid="88" x="880.365" y="3334.83" width="18" height="18">
+					<of>baselineallcauseattendance</of>
+				</alias>
+				<alias font_style="italic" uid="74" x="644" y="3363" width="18" height="18">
+					<of>monthlyANC1attendance</of>
+				</alias>
+				<alias font_style="italic" uid="73" x="967.086" y="3499.75" width="18" height="18">
+					<of>homedeliveryflow</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="83" x="1044.14" y="3514.85" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="85" x="165" y="3381" width="18" height="18">
+					<of>willingnesstotravel</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="105" x="90.642" y="3300.25" width="18" height="18">
+					<of>abilitytoaccessfacility_1</of>
+				</alias>
+				<alias font_style="italic" uid="72" x="100" y="3433" width="18" height="18">
+					<of>continuetoanc3</of>
+				</alias>
+				<alias font_style="italic" uid="70" x="162" y="3423" width="18" height="18">
+					<of>continuetoanc3</of>
+				</alias>
+				<alias font_style="italic" uid="71" x="241" y="3445" width="18" height="18">
+					<of>homedeliveryrate</of>
+				</alias>
+				<alias font_style="italic" uid="69" x="162" y="3323" width="18" height="18">
+					<of>continuetoanc3</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="110" x="629.142" y="3494.35" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>initialscheduledmchattendance</of>
+				</alias>
+				<alias font_style="italic" uid="115" x="244.642" y="3522.5" width="45" height="35">
+					<of>Toddlers</of>
+				</alias>
+				<alias font_style="italic" uid="113" x="113.5" y="3590" width="45" height="35">
+					<of>Infants</of>
+				</alias>
+				<alias font_style="italic" uid="116" x="316" y="3625" width="18" height="18">
+					<of>NumberOfNewlyPregnantWomen</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="91" x="593.642" y="2465.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>anc3continuationratemonthly</of>
+				</alias>
+				<alias font_style="italic" uid="210" x="753.946" y="317.39" width="18" height="18">
+					<of>maternalserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" uid="217" x="979.142" y="482.25" width="18" height="18">
+					<of>maternalserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" uid="221" x="835.142" y="608.25" width="18" height="18">
+					<of>maternalserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" uid="226" x="1190.46" y="544.25" width="18" height="18">
+					<of>maternalserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="232" x="333.92" y="717.25" width="18" height="18">
+					<of>timelinessofcareseeking_1</of>
+				</alias>
+				<alias font_style="italic" uid="236" x="229.142" y="974.25" width="18" height="18">
+					<of>healthfacilityoperationsinput_1</of>
+				</alias>
+				<alias font_style="italic" uid="240" x="453.586" y="836.03" width="18" height="18">
+					<of>institutionaldeliveryflow_1</of>
+				</alias>
+				<alias font_style="italic" label_side="right" label_angle="45" uid="242" x="475.163" y="725.69" width="18" height="18">
+					<of>postnatalcareflow_1</of>
+				</alias>
+				<alias font_style="italic" uid="244" x="521.086" y="799.75" width="18" height="18">
+					<of>homedeliveryflow_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="253" x="943.142" y="755.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>immunisationserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" uid="255" x="929.365" y="813.92" width="18" height="18">
+					<of>viablevaccinedoses_1</of>
+				</alias>
+				<alias font_style="italic" uid="259" x="610.142" y="913.25" width="18" height="18">
+					<of>infantcohortinput_1</of>
+				</alias>
+				<alias font_style="italic" uid="261" x="1102.64" y="670.25" width="18" height="18">
+					<of>ancserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" uid="263" x="1282.39" y="608.25" width="18" height="18">
+					<of>maternalserviceuptakeindex_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" label_side="bottom" uid="265" x="1190.46" y="595.75" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>immunisationserviceuptakeindex_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="268" x="783.031" y="951.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>toddlercohortinput_1</of>
+				</alias>
+				<alias font_style="italic" uid="314" x="925.142" y="711.25" width="18" height="18">
+					<of>infantcohortinput_1</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="326" x="272.642" y="755.25" width="18" height="18">
+					<of>abilitytoaccessfacility_2</of>
+				</alias>
+				<alias color="#00557F" background="#00557F" font_style="italic" font_color="#00557F" uid="311" x="306.393" y="301.16" width="18" height="18">
+					<of>abilitytoaccessfacility</of>
+				</alias>
+				<alias color="#AA00FF" background="#AA00FF" font_style="italic" font_color="#AA00FF" uid="309" x="189.808" y="631.25" width="18" height="18">
+					<of>healthworkerproductivity</of>
+				</alias>
+				<alias color="#AA00FF" background="#AA00FF" font_style="italic" font_color="#AA00FF" uid="307" x="264.663" y="573.25" width="18" height="18">
+					<of>waitingtimesatfacility</of>
+				</alias>
+				<alias color="#00557F" background="#00557F" font_style="italic" font_color="#00557F" uid="330" x="457.663" y="649.25" width="18" height="18">
+					<of>infrastructureavai_labilityaccessindex</of>
+				</alias>
+				<alias color="#0055FF" background="#0055FF" font_style="italic" font_color="#0055FF" uid="312" x="197.142" y="699.25" width="18" height="18">
+					<of>commodityavailabilityindex</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="321" x="445.275" y="322.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="327" x="1051.14" y="308.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>facilitydeliveryratemonthly_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="303" x="1335.66" y="543" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>pncratemonthly_1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="315" x="1347.27" y="481.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="322" x="374.142" y="909.68" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>under1completionratemonthly_1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="300" x="351.92" y="789.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="299" x="1345.78" y="699.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="298" x="1172.46" y="1027" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias color="#550000" background="#550000" font_style="italic" font_color="#550000" uid="297" x="415.142" y="449" width="18" height="18">
+					<of>NumberOfNewlyPregnantWomen</of>
+				</alias>
+				<alias font_style="italic" uid="318" x="511.163" y="632.5" width="45" height="35">
+					<of>Infants</of>
+				</alias>
+				<alias font_style="italic" uid="296" x="881.163" y="668.25" width="45" height="35">
+					<of>Toddlers</of>
+				</alias>
+				<alias font_style="italic" uid="320" x="610.142" y="601.75" width="18" height="18">
+					<of>vaccineviabilityindex</of>
+				</alias>
+				<alias font_style="italic" uid="295" x="1228.28" y="869.25" width="18" height="18">
+					<of>attendanc1_1</of>
+				</alias>
+				<alias font_style="italic" uid="325" x="1051.14" y="1083" width="18" height="18">
+					<of>healthfacilityoperationsinput_1</of>
+				</alias>
+				<alias font_style="italic" uid="294" x="1249.72" y="1037.1" width="18" height="18">
+					<of>maternalserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" uid="332" x="321.142" y="1045" width="18" height="18">
+					<of>climatehazardpressure</of>
+				</alias>
+				<alias font_style="italic" font_color="#55557F" uid="287" x="527.663" y="969.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="286" x="1363.78" y="933.25" width="18" height="18">
+					<of>immunizedbefore2_1</of>
+				</alias>
+				<alias font_style="italic" uid="292" x="1345.78" y="1129.25" width="18" height="18">
+					<of>ancserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="284" x="848.143" y="789.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="285" x="1335.66" y="1076" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>immunisationserviceuptakeindex_1</of>
+				</alias>
+				<alias font_style="italic" uid="283" x="422.697" y="987.25" width="18" height="18">
+					<of>institutionaldeliveryflow_1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="335" x="707.872" y="974.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="304" x="574.163" y="1045" width="18" height="18">
+					<of>postnatalcareflow_1</of>
+				</alias>
+				<alias font_style="italic" uid="282" x="871.142" y="847.36" width="18" height="18">
+					<of>immunizedbefore2_1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="301" x="754.143" y="1062.35" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="336" x="894.663" y="1001.56" width="18" height="18">
+					<of>immunizedbefore1_1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="281" x="932.921" y="573.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="313" x="876.663" y="233.25" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias color="#AAFF00" background="#AAFF00" font_style="italic" font_color="black" uid="331" x="118.5" y="667.92" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningservicesupport</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="306" x="149.333" y="755.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>effectivecommodityavailabilityindex</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="302" x="331.833" y="590.5" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>effectivehealthworkerproductivity</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="323" x="356.142" y="1239.04" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="280" x="493.17" y="1363.54" width="18" height="18">
+					<of>vaccinationattendance_1</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="334" x="753.947" y="1221.04" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="324" x="747.667" y="1342.17" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias font_style="italic" uid="279" x="1324.14" y="1228.67" width="18" height="18">
+					<of>Above45MortalityRateProjected</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="278" x="853.142" y="1373" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>baselinepopulation</of>
+				</alias>
+				<alias font_style="italic" uid="316" x="1205.14" y="1268.33" width="18" height="18">
+					<of>TotalPopulation</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="276" x="1327" y="1391" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>climatehealthpressure_1</of>
+				</alias>
+				<alias font_style="italic" uid="293" x="935.365" y="1216.83" width="18" height="18">
+					<of>baselineallcauseattendance_1</of>
+				</alias>
+				<alias font_style="italic" uid="277" x="699" y="1245" width="18" height="18">
+					<of>monthlyANC1attendance_1</of>
+				</alias>
+				<alias font_style="italic" uid="275" x="1022.09" y="1381.75" width="18" height="18">
+					<of>homedeliveryflow_1</of>
+				</alias>
+				<alias font_style="italic" label_side="bottom" uid="310" x="1099.14" y="1396.85" width="18" height="18">
+					<of>dayspermonth</of>
+				</alias>
+				<alias font_style="italic" uid="291" x="220" y="1263" width="18" height="18">
+					<of>willingnesstotravel_1</of>
+				</alias>
+				<alias font_style="italic" label_side="top" uid="274" x="145.642" y="1182.25" width="18" height="18">
+					<of>abilitytoaccessfacility_2</of>
+				</alias>
+				<alias font_style="italic" uid="319" x="155" y="1315" width="18" height="18">
+					<of>continuetoanc3_1</of>
+				</alias>
+				<alias font_style="italic" uid="273" x="217" y="1305" width="18" height="18">
+					<of>continuetoanc3_1</of>
+				</alias>
+				<alias font_style="italic" uid="329" x="296" y="1327" width="18" height="18">
+					<of>homedeliveryrate_1</of>
+				</alias>
+				<alias font_style="italic" uid="289" x="217" y="1205" width="18" height="18">
+					<of>continuetoanc3_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="272" x="259" y="1241" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>initialscheduledmchattendance</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="271" x="684.142" y="1376.35" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>initialscheduledmchattendance</of>
+				</alias>
+				<alias font_style="italic" uid="338" x="299.642" y="1404.5" width="45" height="35">
+					<of>Toddlers</of>
+				</alias>
+				<alias font_style="italic" uid="333" x="168.5" y="1472" width="45" height="35">
+					<of>Infants</of>
+				</alias>
+				<alias font_style="italic" uid="337" x="371" y="1507" width="18" height="18">
+					<of>NumberOfNewlyPregnantWomen</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="305" x="648.642" y="347.25" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>anc3continuationratemonthly_1</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+

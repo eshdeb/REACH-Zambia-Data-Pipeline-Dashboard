@@ -1,0 +1,27 @@
+Variable,Value,Min,Max,variable,base,type,equation,units,recommendation,approved_for_import
+EarlyWarningPreparednessLevel,0.0,,,EarlyWarningPreparednessLevel,EarlyWarningPreparednessLevel,stock,0,dmnl,retain shared district structure; review calibration,False
+EarlyWarningPreparednessLevel 1,0.0,,,EarlyWarningPreparednessLevel 1,EarlyWarningPreparednessLevel,stock,0,dmnl,retain shared district structure; review calibration,False
+compoundwarningthreshold,0.4,,,compoundwarningthreshold,compoundwarningthreshold,aux,0.4,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+compoundwarningthreshold 1,0.4,,,compoundwarningthreshold 1,compoundwarningthreshold,aux,0.4,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+earlywarningeffectiveness,0.4,,,earlywarningeffectiveness,earlywarningeffectiveness,aux,0.4,dmnl,retain shared district structure; review calibration,False
+earlywarningeffectiveness 1,0.4,,,earlywarningeffectiveness 1,earlywarningeffectiveness,aux,0.4,dmnl,retain shared district structure; review calibration,False
+earlywarningon,1.0,,,earlywarningon,earlywarningon,aux,1,dmnl,retain shared district structure; review calibration,False
+earlywarningon 1,1.0,,,earlywarningon 1,earlywarningon,aux,1,dmnl,retain shared district structure; review calibration,False
+floodwarningthreshold,0.5,,,floodwarningthreshold,floodwarningthreshold,aux,0.5,,harmonise with forecast probability/severity action rule; policy setting,False
+floodwarningthreshold 1,0.5,,,floodwarningthreshold 1,floodwarningthreshold,aux,0.5,,harmonise with forecast probability/severity action rule; policy setting,False
+generalwarningthreshold,0.5,,,generalwarningthreshold,generalwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+generalwarningthreshold 1,0.5,,,generalwarningthreshold 1,generalwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+heatwarningthreshold,0.5,,,heatwarningthreshold,heatwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+heatwarningthreshold 1,0.5,,,heatwarningthreshold 1,heatwarningthreshold,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+severeextremelevel,0.75,,,severeextremelevel,severeextremelevel,aux,0.75,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+severeextremelevel 1,0.75,,,severeextremelevel 1,severeextremelevel,aux,0.75,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+warningbuildtime,7.0,,,warningbuildtime,warningbuildtime,aux,7,Days,daily time consistency; assess delay and smoothing,False
+warningbuildtime 1,7.0,,,warningbuildtime 1,warningbuildtime,aux,7,Days,daily time consistency; assess delay and smoothing,False
+warningdecaytime,30.0,,,warningdecaytime,warningdecaytime,aux,30,Days,daily time consistency; assess delay and smoothing,False
+warningdecaytime 1,30.0,,,warningdecaytime 1,warningdecaytime,aux,30,Days,daily time consistency; assess delay and smoothing,False
+warningmajorlevel,0.5,,,warningmajorlevel,warningmajorlevel,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+warningmajorlevel 1,0.5,,,warningmajorlevel 1,warningmajorlevel,aux,0.5,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+warningmemorytime,14.0,,,warningmemorytime,warningmemorytime,aux,14,Days,daily time consistency; assess delay and smoothing,False
+warningmemorytime 1,14.0,,,warningmemorytime 1,warningmemorytime,aux,14,Days,daily time consistency; assess delay and smoothing,False
+watchminorlevel,0.25,,,watchminorlevel,watchminorlevel,aux,0.25,dmnl,harmonise with forecast probability/severity action rule; policy setting,False
+watchminorlevel 1,0.25,,,watchminorlevel 1,watchminorlevel,aux,0.25,dmnl,harmonise with forecast probability/severity action rule; policy setting,False

@@ -1,0 +1,1224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xmile version="1.0" xmlns="http://docs.oasis-open.org/xmile/ns/XMILE/v1.0" xmlns:isee="http://iseesystems.com/XMILE">
+	<header>
+		<smile version="1.0" namespace="std, isee"/>
+		<name>Module 08</name>
+		<uuid>db9aa78a-e4cd-4a4b-ae6e-f6e730968731</uuid>
+		<vendor>isee systems, inc.</vendor>
+		<product version="4.1.2" isee:build_number="3810" isee:saved_by_v1="true" lang="en">Stella Architect</product>
+	</header>
+	<ai_information>
+		<status verified="false" trusted="false" tampered="true" uses="true" analyzed="false" log_truncated="true" timestamp="1796136831" algorithm="ed25519" keyurl="https://iseesystems.com/keys/stella01.txt" want_var_info="true" want_var_status="true" want_log="true" sampling="1" signature="TLSpJwILnmhFYelOdXfc8NXjok9Bl9IzAAh8bA0zX9sdLIaYcLmoirJmO0rKTBCM53peF0pACVAaEMSh2D7CBA=="/>
+		<settings>
+			<isee:setting key="problemStatement" value="Estou tendo que desenha o workload de trabalho em decorrência de eventos climáticos, como ondas e calor e enchentes. Em ondas de calor, os acs trabalham menos horas do dia devido ao calor. 
+Já em relação as enchentes, parte da equipe médica não consegue comparecer nas UBS e existe tb demanda nos shelters. Aumento a carga de trabalho desses momentos. Outro ponto importante é que a população não consegue chegar as UBS para as consuptas e acompanhamentos"/>
+			<isee:setting key="quantitative/backgroundKnowledge" value="estou modelando o impacto das mudanças climáticas na saúde e preciso modelar esses mecanismos"/>
+			<isee:setting key="quantitative/problemStatement" value="workload health facility"/>
+		</settings>
+	</ai_information>
+	<sim_specs isee:sim_duration="1.5" isee:run_prefix="Run" isee:simulation_delay="0.125" isee:restore_on_start="false" method="Euler" time_units="Months" isee:instantaneous_flows="false" isee:ignore_module_errors="false" isee:strict_units="true" isee:loop_scores="true" isee:loop_exhaustive_allowed="1000">
+		<start>0</start>
+		<stop>12</stop>
+		<dt reciprocal="true">4</dt>
+	</sim_specs>
+	<isee:prefs saved_runs="5" keep="false" show_module_prefix="true" live_update_on_drag="true" show_restore_buttons="false" layer="model" isee:design="Deluxe Prev-Next Blue Green Pastel" isee:design_custom="false" interface_scale_ui="true" interface_max_page_width="10000" interface_max_page_height="10000" interface_min_page_width="0" interface_min_page_height="0" rifp="true">
+		<isee:tag_styles>
+			<isee:tag_style tag="Interface"/>
+			<isee:tag_style tag="Output"/>
+			<isee:tag_style tag="Parameter"/>
+			<isee:tag_style tag="Policy"/>
+			<isee:tag_style tag="Tag 1"/>
+		</isee:tag_styles>
+	</isee:prefs>
+	<isee:multiplayer_settings include_chat="true" allow_observers="false" advance_time_increment="1" max_advance_time_in_ms="0" model_stops_when_players_drop="false" observer_start_page="home_page" enabled="false"/>
+	<isee:time_formats default_format="Builtin">
+		<isee:time_format name="Builtin" type="adaptive"/>
+	</isee:time_formats>
+	<isee:number_format_extenders/>
+	<default_format/>
+	<model_units>
+		<unit name="Dimensionless">
+			<eqn>1</eqn>
+			<alias>dmnl</alias>
+			<alias>unitless</alias>
+			<alias>fraction</alias>
+		</unit>
+		<unit name="Days">
+			<eqn/>
+			<alias>day</alias>
+		</unit>
+		<unit name="Months">
+			<eqn/>
+			<alias>mo</alias>
+			<alias>month</alias>
+		</unit>
+	</model_units>
+	<model>
+		<variables>
+			<aux name="floodingstressindex" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing floodingstressindex.
+
+2) Equation used:
+MIN(1, MAX(0, flood_stress_output/referencefloodstress))
+
+3) How calculated:
+The model calculates this variable using: MIN(1, MAX(0, flood_stress_output/referencefloodstress)). The calculation uses flood stress output, referencefloodstress.
+
+4) Why this equation is used:
+MIN and MAX are used to keep the result within a feasible range, commonly a proportion from 0 to 1 or a non-negative value.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the bounded scale is appropriate for this variable and that values outside the bound should be clipped.
+
+6) Variables used:
+flood stress output, referencefloodstress
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyfloodingstressindex Cross-module use by: climateinfrastructureshock (2) Infrastructure Module), climatewaterstress (2) Infrastructure Module), climateeventpressure (3) Mobilisation of \nFunding Zambia), climatehazardpressure (2) Infrastructure Module), floodwarningtrigger (08) Intervention module), climatewarningindex (08) Intervention module), floodwarningsignal (08) Intervention module)
+</doc>
+				<eqn>MIN(1, MAX(0, flood_stress_output/referencefloodstress))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="compoundhazardstressindex" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing compoundhazardstressindex.
+
+2) Equation used:
+MIN(1, MAX(0, compound_stress_output))
+
+3) How calculated:
+The model calculates this variable using: MIN(1, MAX(0, compound_stress_output)). The calculation uses compound stress output.
+
+4) Why this equation is used:
+MIN and MAX are used to keep the result within a feasible range, commonly a proportion from 0 to 1 or a non-negative value.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the bounded scale is appropriate for this variable and that values outside the bound should be clipped.
+
+6) Variables used:
+compound stress output
+
+7) Downstream use / coupling:
+Used within the same module by: monthlycompoundhazardstressindex Cross-module use by: climateinfrastructureshock (2) Infrastructure Module), climatewaterstress (2) Infrastructure Module), coldchainclimatestress (2) Infrastructure Module), climateeventpressure (3) Mobilisation of \nFunding Zambia), climatehazardpressure (2) Infrastructure Module), compoundwarningtrigger (08) Intervention module), climatewarningindex (08) Intervention module), compoundwarningsignal (08) Intervention module)
+
+</doc>
+				<eqn> MIN(1, MAX(0, compound_stress_output))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="heatwavestressindex" ai_state="F">
+				<doc>1) Meaning / interpretation:
+Model variable representing heatwavestressindex.
+
+2) Equation used:
+MIN(1, MAX(0, heat_stress_output/referenceheatstress))
+
+3) How calculated:
+The model calculates this variable using: MIN(1, MAX(0, heat_stress_output/referenceheatstress)). The calculation uses heat stress output, referenceheatstress.
+
+4) Why this equation is used:
+MIN and MAX are used to keep the result within a feasible range, commonly a proportion from 0 to 1 or a non-negative value.
+
+5) Unit and assumption:
+Unit: Proportion or switch value, usually interpreted from 0 to 1 when bounded by MIN/MAX.
+Assumption: Assumes the bounded scale is appropriate for this variable and that values outside the bound should be clipped.
+
+6) Variables used:
+heat stress output, referenceheatstress
+
+7) Downstream use / coupling:
+Used within the same module by: monthlyheatwavestressindex Cross-module use by: emergencyfundingneed (3) Mobilisation of \nFunding Zambia), heatwave (5) Staff Availability\nand Workloads module), climatewaterstress (2) Infrastructure Module), coldchainclimatestress (2) Infrastructure Module), climatehazardpressure (2) Infrastructure Module), heatwarningtrigger (08) Intervention module), climatewarningindex (08) Intervention module), heatwavewarningsignal (08) Intervention module)
+
+</doc>
+				<eqn>MIN(1, MAX(0, heat_stress_output/referenceheatstress))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="commodityavailabilityindex" ai_state="F">
+				<eqn>MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="healthworkerproductivity" ai_state="F">
+				<eqn>MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<group name="08) Intervention module" run="false" ai_state="F">
+				<entity name="climatewarningindex"/>
+				<entity name="commodityavailabilityindex"/>
+				<entity name="compoundhazardstressindex"/>
+				<entity name="compoundwarningsignal"/>
+				<entity name="compoundwarningthreshold"/>
+				<entity name="compoundwarningtrigger"/>
+				<entity name="earlywarningclass"/>
+				<entity name="earlywarningcommoditysupport"/>
+				<entity name="earlywarningeffectiveness"/>
+				<entity name="earlywarninginfrastructureprotection"/>
+				<entity name="earlywarningon"/>
+				<entity name="EarlyWarningPreparednessLevel"/>
+				<entity name="earlywarningresponsesupport"/>
+				<entity name="earlywarningservicesupport"/>
+				<entity name="earlywarningstaffreadinesssupport"/>
+				<entity name="earlywarningtrigger"/>
+				<entity name="effectivecommodityavailabilityindex"/>
+				<entity name="effectivehealthworkerproductivity"/>
+				<entity name="floodingstressindex"/>
+				<entity name="floodwarningsignal"/>
+				<entity name="floodwarningthreshold"/>
+				<entity name="floodwarningtrigger"/>
+				<entity name="generalwarningthreshold"/>
+				<entity name="healthworkerproductivity"/>
+				<entity name="heatwarningthreshold"/>
+				<entity name="heatwarningtrigger"/>
+				<entity name="heatwavestressindex"/>
+				<entity name="heatwavewarningsignal"/>
+				<entity name="preparednessbuild"/>
+				<entity name="preparednessdecay"/>
+				<entity name="severeextremelevel"/>
+				<entity name="smoothedwarningindex"/>
+				<entity name="warningbuildtime"/>
+				<entity name="warningclassresponsemultiplier"/>
+				<entity name="warningdecaytime"/>
+				<entity name="warningmajorlevel"/>
+				<entity name="warningmemorytime"/>
+				<entity name="watchminorlevel"/>
+			</group>
+			<aux name="earlywarningon" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="heatwarningthreshold" ai_state="F">
+				<eqn>0.5</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="floodwarningthreshold" ai_state="F">
+				<eqn>0.5</eqn>
+			</aux>
+			<aux name="compoundwarningthreshold" ai_state="F">
+				<eqn>0.4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="generalwarningthreshold" ai_state="F">
+				<eqn>0.5</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="heatwarningtrigger" ai_state="F">
+				<eqn>IF earlywarningon = 1 THEN IF heatwavestressindex &gt;= heatwarningthreshold THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="floodwarningtrigger" ai_state="F">
+				<eqn>IF earlywarningon = 1 THEN IF floodingstressindex &gt;= floodwarningthreshold THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="compoundwarningtrigger" ai_state="F">
+				<eqn>IF earlywarningon = 1 THEN IF compoundhazardstressindex &gt;= compoundwarningthreshold THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningtrigger" ai_state="F">
+				<eqn>IF earlywarningon = 1 THEN IF earlywarningclass &gt;= 3 THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<stock name="EarlyWarningPreparednessLevel" ai_state="F">
+				<eqn>0</eqn>
+				<inflow>preparednessbuild</inflow>
+				<outflow>preparednessdecay</outflow>
+				<non_negative/>
+				<units>dmnl</units>
+			</stock>
+			<flow name="preparednessbuild" ai_state="F">
+				<eqn>earlywarningtrigger * (1 - EarlyWarningPreparednessLevel) / warningbuildtime</eqn>
+				<non_negative/>
+				<units>Per Month</units>
+			</flow>
+			<aux name="warningbuildtime" ai_state="F">
+				<eqn>7</eqn>
+				<units>Days</units>
+			</aux>
+			<flow name="preparednessdecay" ai_state="F">
+				<eqn>(1-earlywarningtrigger)*EarlyWarningPreparednessLevel/warningdecaytime</eqn>
+				<non_negative/>
+				<units>Per Month</units>
+			</flow>
+			<aux name="warningdecaytime" ai_state="F">
+				<eqn>30</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="earlywarningeffectiveness" ai_state="F">
+				<eqn>0.4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarninginfrastructureprotection" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningresponsesupport" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)</eqn>
+			</aux>
+			<aux name="earlywarningcommoditysupport" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningstaffreadinesssupport" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningservicesupport" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effectivecommodityavailabilityindex" ai_state="F">
+				<eqn>MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effectivehealthworkerproductivity" ai_state="F">
+				<eqn>MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="smoothedwarningindex" ai_state="F">
+				<eqn>SMTH1(climatewarningindex, warningmemorytime)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="climatewarningindex" ai_state="F">
+				<eqn>MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningclass" ai_state="F">
+				<eqn>IF smoothedwarningindex &lt; 0.25 THEN 1 ELSE IF smoothedwarningindex &lt; 0.5 THEN 2 ELSE IF smoothedwarningindex &lt; 0.75 THEN 3 ELSE 4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="warningclassresponsemultiplier" ai_state="F">
+				<eqn>IF earlywarningclass = 1 THEN 0 ELSE IF earlywarningclass = 2 THEN 0.25 ELSE IF earlywarningclass = 3 THEN 0.75 ELSE 1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="warningmemorytime" ai_state="F">
+				<eqn>14</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="heatwavewarningsignal" ai_state="F">
+				<eqn> heatwavestressindex</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="floodwarningsignal" ai_state="F">
+				<eqn> floodingstressindex</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="compoundwarningsignal" ai_state="F">
+				<eqn> compoundhazardstressindex</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="watchminorlevel" ai_state="F">
+				<eqn>0.25</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="warningmajorlevel" ai_state="F">
+				<eqn>0.5</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="severeextremelevel" ai_state="F">
+				<eqn>0.75</eqn>
+				<units>dmnl</units>
+			</aux>
+			<group name="08) Intervention module 1" run="false" ai_state="F">
+				<entity name="climatewarningindex_1"/>
+				<entity name="compoundwarningsignal_1"/>
+				<entity name="compoundwarningthreshold_1"/>
+				<entity name="compoundwarningtrigger_1"/>
+				<entity name="earlywarningclass_1"/>
+				<entity name="earlywarningcommoditysupport_1"/>
+				<entity name="earlywarningeffectiveness_1"/>
+				<entity name="earlywarninginfrastructureprotection_1"/>
+				<entity name="earlywarningon_1"/>
+				<entity name="EarlyWarningPreparednessLevel_1"/>
+				<entity name="earlywarningresponsesupport_1"/>
+				<entity name="earlywarningservicesupport_1"/>
+				<entity name="earlywarningstaffreadinesssupport_1"/>
+				<entity name="earlywarningtrigger_1"/>
+				<entity name="effectivecommodityavailabilityindex_1"/>
+				<entity name="effectivehealthworkerproductivity_1"/>
+				<entity name="floodwarningsignal_1"/>
+				<entity name="floodwarningthreshold_1"/>
+				<entity name="floodwarningtrigger_1"/>
+				<entity name="generalwarningthreshold_1"/>
+				<entity name="heatwarningthreshold_1"/>
+				<entity name="heatwarningtrigger_1"/>
+				<entity name="heatwavewarningsignal_1"/>
+				<entity name="preparednessbuild_1"/>
+				<entity name="preparednessdecay_1"/>
+				<entity name="severeextremelevel_1"/>
+				<entity name="smoothedwarningindex_1"/>
+				<entity name="warningbuildtime_1"/>
+				<entity name="warningclassresponsemultiplier_1"/>
+				<entity name="warningdecaytime_1"/>
+				<entity name="warningmajorlevel_1"/>
+				<entity name="warningmemorytime_1"/>
+				<entity name="watchminorlevel_1"/>
+			</group>
+			<aux name="earlywarningon 1" ai_state="F">
+				<eqn>1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="heatwarningthreshold 1" ai_state="F">
+				<eqn>0.5</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="floodwarningthreshold 1" ai_state="F">
+				<eqn>0.5</eqn>
+			</aux>
+			<aux name="compoundwarningthreshold 1" ai_state="F">
+				<eqn>0.4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="generalwarningthreshold 1" ai_state="F">
+				<eqn>0.5</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="heatwarningtrigger 1" ai_state="F">
+				<eqn>IF earlywarningon_1 = 1 THEN IF heatwavestressindex &gt;= heatwarningthreshold_1 THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="floodwarningtrigger 1" ai_state="F">
+				<eqn>IF earlywarningon_1 = 1 THEN IF floodingstressindex &gt;= floodwarningthreshold_1 THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="compoundwarningtrigger 1" ai_state="F">
+				<eqn>IF earlywarningon_1 = 1 THEN IF compoundhazardstressindex &gt;= compoundwarningthreshold_1 THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningtrigger 1" ai_state="F">
+				<eqn>IF earlywarningon_1 = 1 THEN IF earlywarningclass_1 &gt;= 3 THEN 1 ELSE 0 ELSE 0</eqn>
+				<units>dmnl</units>
+			</aux>
+			<stock name="EarlyWarningPreparednessLevel 1" ai_state="F">
+				<eqn>0</eqn>
+				<inflow>preparednessbuild_1</inflow>
+				<outflow>preparednessdecay_1</outflow>
+				<non_negative/>
+				<units>dmnl</units>
+			</stock>
+			<flow name="preparednessbuild 1" ai_state="F">
+				<eqn>earlywarningtrigger_1 * (1 - EarlyWarningPreparednessLevel_1) / warningbuildtime_1</eqn>
+				<non_negative/>
+				<units>Per Month</units>
+			</flow>
+			<aux name="warningbuildtime 1" ai_state="F">
+				<eqn>7</eqn>
+				<units>Days</units>
+			</aux>
+			<flow name="preparednessdecay 1" ai_state="F">
+				<eqn>(1-earlywarningtrigger_1)*EarlyWarningPreparednessLevel_1/warningdecaytime_1</eqn>
+				<non_negative/>
+				<units>Per Month</units>
+			</flow>
+			<aux name="warningdecaytime 1" ai_state="F">
+				<eqn>30</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="earlywarningeffectiveness 1" ai_state="F">
+				<eqn>0.4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarninginfrastructureprotection 1" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningresponsesupport 1" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)</eqn>
+			</aux>
+			<aux name="earlywarningcommoditysupport 1" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningstaffreadinesssupport 1" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningservicesupport 1" ai_state="F">
+				<eqn>MIN(0.5, EarlyWarningPreparednessLevel_1*earlywarningeffectiveness_1*warningclassresponsemultiplier_1)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effectivecommodityavailabilityindex 1" ai_state="F">
+				<eqn>MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport_1))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="effectivehealthworkerproductivity 1" ai_state="F">
+				<eqn>MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport_1))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="smoothedwarningindex 1" ai_state="F">
+				<eqn>SMTH1(climatewarningindex_1, warningmemorytime_1)</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="climatewarningindex 1" ai_state="F">
+				<eqn>MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="earlywarningclass 1" ai_state="F">
+				<eqn>IF smoothedwarningindex_1 &lt; 0.25 THEN 1 ELSE IF smoothedwarningindex_1 &lt; 0.5 THEN 2 ELSE IF smoothedwarningindex_1 &lt; 0.75 THEN 3 ELSE 4</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="warningclassresponsemultiplier 1" ai_state="F">
+				<eqn>IF earlywarningclass_1 = 1 THEN 0 ELSE IF earlywarningclass_1 = 2 THEN 0.25 ELSE IF earlywarningclass_1 = 3 THEN 0.75 ELSE 1</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="warningmemorytime 1" ai_state="F">
+				<eqn>14</eqn>
+				<units>Days</units>
+			</aux>
+			<aux name="heatwavewarningsignal 1" ai_state="F">
+				<eqn> heatwavestressindex</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="floodwarningsignal 1" ai_state="F">
+				<eqn> floodingstressindex</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="compoundwarningsignal 1" ai_state="F">
+				<eqn> compoundhazardstressindex</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="watchminorlevel 1" ai_state="F">
+				<eqn>0.25</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="warningmajorlevel 1" ai_state="F">
+				<eqn>0.5</eqn>
+				<units>dmnl</units>
+			</aux>
+			<aux name="severeextremelevel 1" ai_state="F">
+				<eqn>0.75</eqn>
+				<units>dmnl</units>
+			</aux>
+		</variables>
+		<views>
+			<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+				<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+				<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+				<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+					<isee:series_styles>
+						<isee:series_style color="blue" thickness="1"/>
+						<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF7F00" thickness="1"/>
+						<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#FF007F" thickness="1"/>
+						<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+						<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+						<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+						<isee:series_style color="#C8C8C8" thickness="1"/>
+					</isee:series_styles>
+				</graph>
+				<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				<button color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595"/>
+				<isee:annotation color="black" background="#E0E0E0" font_size="12pt" border_width="thin" border_style="solid" transparent="false" corner_radius="0" isee:flat="false" icon_side="top" isee:highlight_on_hover="false" isee:highlight_color="#959595" popup_corner_radius="0" popup_background_color="#FFFECF"/>
+				<slider color="#0075FF" background="#E0E0E0" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" vertical="false" isee:fancy_appearance="false" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:stacked_container color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="0" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:dual_slider color="#66CC66" background="silver" font_size="12pt" num_ticks="3" label_side="top" wrap_title="true" isee:show_hover_tip="when_deciding" input_expands="true" input_width="100"/>
+				<isee:sim_speed_slider color="black" background="white"/>
+				<isee:time_slider color="#E95F74" background="silver"/>
+				<isee:pie_input color="black" background="white" font_size="12pt" legend_position="bottom" isee:transparent="false"/>
+				<knob color="#66CC66" background="#E0E0E0" font_size="12pt" label_side="bottom" wrap_title="true"/>
+				<numeric_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<isee:dropdown_input color="black" background="#E0E0E0" font_size="12pt" label_side="left" wrap_title="true" input_expands="false" input_width="100"/>
+				<switch color="black" background="#E0E0E0" font_size="12pt" label_side="top" wrap_title="true" isee:appearance="switch" isee:on_color="green"/>
+				<options color="black" background="white" appearance="radio-buttons" arrangement="vertical"/>
+				<graphical_input color="black" background="#E0E0E0" font_size="12pt" isee:show_hover_tip="true"/>
+				<group_input color="black" background="#E0E0E0" font_size="12pt"/>
+				<lamp color="black" background="white" font_size="9pt"/>
+				<gauge color="black" background="white" font_size="9pt" needle_color="#F09F72" bar_color="#EEEEEE" bar_progress_color="black" appearance="radial" num_major_ticks="11" num_minor_ticks="1" show_numeric_value="true"/>
+				<isee:spatial_map color="black" background="white" font_size="12pt"/>
+				<isee:animation_object color="black" background="white" font_size="12pt"/>
+				<isee:navigation_widget color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" padding="6 8" border_color="#999999" border_width="thin" border_style="solid" item_spacing="6" appearance="tabs" corner_radius="4" selected_item_color="black" selected_item_background="white" item_background="#DDDDDD" transparent_bg="false"/>
+				<isee:shape color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid" opacity="1" transparent_background="true" corner_radius="1"/>
+				<isee:selector color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+				<isee:iframe color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt" border_width="thin" border_style="solid"/>
+				<isee:financial_table color="black" background="#E0E0E0" text_align="right" font_size="12pt" hide_border="false" auto_fit="true" first_column_width="250" other_column_width="100" header_font_style="normal" header_font_weight="bold" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="14pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+			</style>
+			<view isee:show_pages="false" background="white" page_width="1122" page_height="793" isee:page_cols="3" isee:page_rows="5" isee:popup_graphs_are_comparative="true" isee:enable_non_negative_highlights="false" type="stock_flow">
+				<style color="black" background="white" font_style="normal" font_weight="normal" text_decoration="none" text_align="center" vertical_text_align="center" font_color="black" font_family="Arial" font_size="10pt" padding="2" border_color="black" border_width="thin" border_style="none">
+					<stock color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="45" height="35"/>
+					</stock>
+					<flow color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</flow>
+					<isee:placeholder color="#228B22" background="white" font_color="#228B22" font_size="9pt" label_side="bottom"/>
+					<module color="blue" background="white" font_color="blue" font_size="9pt" label_side="top">
+						<shape type="rectangle" width="55" height="45"/>
+					</module>
+					<aux color="blue" background="white" font_color="blue" font_size="9pt" label_side="bottom">
+						<shape type="circle" radius="18"/>
+					</aux>
+					<group color="red" background="white" font_color="red" font_size="9pt"/>
+					<connector color="#FF007F" background="white" font_color="#FF007F" font_size="9pt" isee:thickness="1"/>
+					<text_box color="black" background="white" text_align="left" vertical_text_align="top" font_size="12pt"/>
+					<isee:loop_indicator color="black" background="white" vertical_text_align="top" font_size="12pt"/>
+					<numeric_display color="white" background="white" font_size="12pt" border_width="thin" border_style="solid" isee:transparent="false" isee:show_divider="true" isee:show_bounding_box="true" label_side="left"/>
+					<graph color="black" background="white" font_size="12pt" axis_color="#666666" grid_color="#C8C8C8" isee:graph_area_color="white" legend_position="bottom" isee:transparent="false" isee:hide_border="false" axis_title_font_style="normal" axis_title_font_weight="normal" axis_title_text_decoration="none" axis_title_text_align="center" axis_title_vertical_text_align="center" axis_title_font_color="black" axis_title_font_family="Arial" axis_title_font_size="12pt" axis_title_text_padding="2" axis_title_text_border_color="black" axis_title_text_border_width="thin" axis_title_text_border_style="none" axis_label_font_style="normal" axis_label_font_weight="normal" axis_label_text_decoration="none" axis_label_text_align="center" axis_label_vertical_text_align="center" axis_label_font_color="black" axis_label_font_family="Arial" axis_label_font_size="9pt" axis_label_text_padding="2" axis_label_text_border_color="black" axis_label_text_border_width="thin" axis_label_text_border_style="none">
+						<isee:series_styles>
+							<isee:series_style color="blue" thickness="1"/>
+							<isee:series_style color="red" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="fuchsia" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="#008F44" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF7F00" thickness="1"/>
+							<isee:series_style color="#7F00FF" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#0CA0FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="lime" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#FF007F" thickness="1"/>
+							<isee:series_style color="aqua" thickness="1" pen_style="dot_dashed"/>
+							<isee:series_style color="#F586FF" thickness="1" pen_style="dotted"/>
+							<isee:series_style color="black" thickness="1" pen_style="dashed"/>
+							<isee:series_style color="#C8C8C8" thickness="1"/>
+						</isee:series_styles>
+					</graph>
+					<table color="black" background="#E0E0E0" text_align="right" font_size="12pt" orientation="vertical" wrap_text="false" isee:auto_fit="true" isee:use_alternate_row_colors="false" isee:unlimited_table_length="false" blank_column_width="80" column_width="160" interval="1" report_balances="beginning" report_flows="instantaneous" header_font_style="normal" header_font_weight="normal" header_text_decoration="none" header_text_align="center" header_vertical_text_align="center" header_font_color="black" header_font_family="Arial" header_font_size="12pt" header_text_padding="2" header_text_border_color="black" header_text_border_width="thin" header_text_border_style="none"/>
+				</style>
+				<group locked="true" x="1405.69" y="2312.5" width="1019.58" height="1059.83" name="08) Intervention module">
+					<item uid="1"/>
+					<item uid="10"/>
+					<item uid="11"/>
+					<item uid="12"/>
+					<item uid="13"/>
+					<item uid="14"/>
+					<item uid="15"/>
+					<item uid="16"/>
+					<item uid="17"/>
+					<item uid="18"/>
+					<item uid="19"/>
+					<item uid="2"/>
+					<item uid="3"/>
+					<item uid="4"/>
+					<item uid="5"/>
+					<item uid="6"/>
+					<item uid="7"/>
+					<item uid="8"/>
+					<item uid="9"/>
+				</group>
+				<aux x="2071.04" y="2492.25" name="earlywarningon"/>
+				<aux x="1877.87" y="2510.25" name="heatwarningthreshold"/>
+				<aux x="1775.54" y="2685.5" name="floodwarningthreshold"/>
+				<aux x="2208.52" y="2517.67" name="compoundwarningthreshold"/>
+				<aux x="1891.71" y="2697.5" name="generalwarningthreshold"/>
+				<aux x="1941.54" y="2437.14" name="heatwarningtrigger"/>
+				<connector uid="20" angle="181.947">
+					<from>earlywarningon</from>
+					<to>heatwarningtrigger</to>
+				</connector>
+				<connector uid="21" angle="10.9417">
+					<from>heatwavestressindex</from>
+					<to>heatwarningtrigger</to>
+				</connector>
+				<connector uid="22" angle="73.9495">
+					<from>heatwarningthreshold</from>
+					<to>heatwarningtrigger</to>
+				</connector>
+				<text_box uid="19" x="1783.54" y="2425.25" width="125" height="23.78">Heat warning trigger</text_box>
+				<aux x="1919.21" y="2605" name="floodwarningtrigger"/>
+				<connector uid="23" angle="241.597">
+					<from>earlywarningon</from>
+					<to>floodwarningtrigger</to>
+				</connector>
+				<connector uid="24" angle="19.2789">
+					<from>floodingstressindex</from>
+					<to>floodwarningtrigger</to>
+				</connector>
+				<connector uid="25" angle="54.263">
+					<from>floodwarningthreshold</from>
+					<to>floodwarningtrigger</to>
+				</connector>
+				<text_box uid="18" x="1852.54" y="2554.1" width="133.333" height="20">Flood warning trigger</text_box>
+				<aux x="2142.71" y="2657.17" name="compoundwarningtrigger"/>
+				<connector uid="26" angle="318.488">
+					<from>earlywarningon</from>
+					<to>compoundwarningtrigger</to>
+				</connector>
+				<connector uid="27" angle="220.193">
+					<from>compoundhazardstressindex</from>
+					<to>compoundwarningtrigger</to>
+				</connector>
+				<connector uid="28" angle="269.743">
+					<from>compoundwarningthreshold</from>
+					<to>compoundwarningtrigger</to>
+				</connector>
+				<text_box uid="16" x="2075.04" y="2719" width="146.667" height="22">Compound warning trigger</text_box>
+				<aux x="1963.54" y="2827.25" name="earlywarningtrigger"/>
+				<text_box font_weight="bold" font_color="blue" uid="14" x="2005.87" y="2803.92" width="235.96" height="18.1667">Create combined early-warning trigger</text_box>
+				<stock x="1973.04" y="2981.67" name="EarlyWarningPreparednessLevel"/>
+				<flow x="1877.88" y="2983.08" name="preparednessbuild">
+					<pts>
+						<pt x="1805.21" y="2983.08"/>
+						<pt x="1950.54" y="2983.08"/>
+					</pts>
+				</flow>
+				<aux x="1694.71" y="2879.67" name="warningbuildtime"/>
+				<connector uid="29" angle="211.702">
+					<from>earlywarningtrigger</from>
+					<to>preparednessbuild</to>
+				</connector>
+				<connector uid="30" angle="151.557">
+					<from>EarlyWarningPreparednessLevel</from>
+					<to>preparednessbuild</to>
+				</connector>
+				<connector uid="31" angle="355.552">
+					<from>warningbuildtime</from>
+					<to>preparednessbuild</to>
+				</connector>
+				<flow x="2053.79" y="2981.67" name="preparednessdecay">
+					<pts>
+						<pt x="1995.54" y="2981.67"/>
+						<pt x="2136.04" y="2981.67"/>
+					</pts>
+				</flow>
+				<connector uid="32" angle="24.9794">
+					<from>EarlyWarningPreparednessLevel</from>
+					<to>preparednessdecay</to>
+				</connector>
+				<aux x="2148.38" y="2841.5" name="warningdecaytime"/>
+				<connector uid="33" angle="325.304">
+					<from>earlywarningtrigger</from>
+					<to>preparednessdecay</to>
+				</connector>
+				<connector uid="34" angle="260.989">
+					<from>warningdecaytime</from>
+					<to>preparednessdecay</to>
+				</connector>
+				<aux x="1612.71" y="3047" name="earlywarningeffectiveness"/>
+				<aux x="1748.21" y="3077" name="earlywarninginfrastructureprotection"/>
+				<text_box uid="12" x="1725.54" y="3030" width="154.267" height="20">Infrastructure protection</text_box>
+				<connector uid="35" angle="245.385">
+					<from>EarlyWarningPreparednessLevel</from>
+					<to>earlywarninginfrastructureprotection</to>
+				</connector>
+				<connector uid="36" angle="12.516">
+					<from>earlywarningeffectiveness</from>
+					<to>earlywarninginfrastructureprotection</to>
+				</connector>
+				<aux x="1949.54" y="3110.56" name="earlywarningresponsesupport"/>
+				<connector uid="37" angle="284.667">
+					<from>EarlyWarningPreparednessLevel</from>
+					<to>earlywarningresponsesupport</to>
+				</connector>
+				<connector uid="38" angle="235.718">
+					<from>
+						<alias uid="9"/>
+					</from>
+					<to>earlywarningresponsesupport</to>
+				</connector>
+				<aux x="1646.87" y="2971" name="earlywarningcommoditysupport"/>
+				<connector uid="39" angle="206.565">
+					<from>EarlyWarningPreparednessLevel</from>
+					<to>earlywarningcommoditysupport</to>
+				</connector>
+				<connector uid="40" angle="90.7932">
+					<from>earlywarningeffectiveness</from>
+					<to>earlywarningcommoditysupport</to>
+				</connector>
+				<aux x="1572.71" y="2891.1" name="earlywarningstaffreadinesssupport"/>
+				<connector uid="41" angle="334.418">
+					<from>
+						<alias uid="15"/>
+					</from>
+					<to>earlywarningstaffreadinesssupport</to>
+				</connector>
+				<connector uid="42" angle="167.741">
+					<from>earlywarningeffectiveness</from>
+					<to>earlywarningstaffreadinesssupport</to>
+				</connector>
+				<aux x="2272.83" y="2884" name="earlywarningservicesupport"/>
+				<connector uid="43" angle="70.3995">
+					<from>
+						<alias uid="4"/>
+					</from>
+					<to>earlywarningservicesupport</to>
+				</connector>
+				<connector uid="44" angle="316.97">
+					<from>
+						<alias uid="6"/>
+					</from>
+					<to>earlywarningservicesupport</to>
+				</connector>
+				<text_box appearance="transparent" uid="17" x="2108.83" y="2874" width="155" height="20">Service continuity support</text_box>
+				<text_box font_weight="bold" font_size="18pt" appearance="transparent" uid="3" x="1690.04" y="2333.92" width="403.333" height="23.8333">01) Early Warning and Preparedness Intervention</text_box>
+				<aux x="1514.37" y="2594" name="effectivecommodityavailabilityindex"/>
+				<connector uid="45" angle="282.585">
+					<from>commodityavailabilityindex</from>
+					<to>effectivecommodityavailabilityindex</to>
+				</connector>
+				<connector uid="46" angle="237.79">
+					<from>
+						<alias uid="1"/>
+					</from>
+					<to>effectivecommodityavailabilityindex</to>
+				</connector>
+				<aux x="1496.37" y="3008.17" name="effectivehealthworkerproductivity"/>
+				<connector uid="47" angle="164.174">
+					<from>healthworkerproductivity</from>
+					<to>effectivehealthworkerproductivity</to>
+				</connector>
+				<connector uid="48" angle="175.863">
+					<from>earlywarningstaffreadinesssupport</from>
+					<to>effectivehealthworkerproductivity</to>
+				</connector>
+				<aux x="1954.37" y="3210" name="smoothedwarningindex"/>
+				<aux x="1825.54" y="3182.1" name="climatewarningindex"/>
+				<connector uid="49" angle="49.2516">
+					<from>climatewarningindex</from>
+					<to>smoothedwarningindex</to>
+				</connector>
+				<connector uid="50" angle="317.04">
+					<from>
+						<alias uid="7"/>
+					</from>
+					<to>climatewarningindex</to>
+				</connector>
+				<connector uid="51" angle="47.8584">
+					<from>
+						<alias uid="2"/>
+					</from>
+					<to>climatewarningindex</to>
+				</connector>
+				<connector uid="52" angle="53.3444">
+					<from>
+						<alias uid="5"/>
+					</from>
+					<to>climatewarningindex</to>
+				</connector>
+				<connector uid="53" angle="277.209">
+					<from>earlywarningon</from>
+					<to>earlywarningtrigger</to>
+				</connector>
+				<aux x="2113.37" y="3221" name="earlywarningclass"/>
+				<connector uid="54" angle="292.493">
+					<from>smoothedwarningindex</from>
+					<to>earlywarningclass</to>
+				</connector>
+				<connector uid="55" angle="26.3034">
+					<from>
+						<alias uid="8"/>
+					</from>
+					<to>earlywarningtrigger</to>
+				</connector>
+				<aux x="2307.5" y="3092.56" name="warningclassresponsemultiplier"/>
+				<connector uid="56" angle="350.816">
+					<from>earlywarningclass</from>
+					<to>warningclassresponsemultiplier</to>
+				</connector>
+				<connector uid="57" angle="124.438">
+					<from>warningclassresponsemultiplier</from>
+					<to>earlywarningservicesupport</to>
+				</connector>
+				<aux x="2190.52" y="3047" name="warningmemorytime"/>
+				<text_box uid="13" x="2119.33" y="3005.25" width="122.5" height="20.75">Warningmemorytime</text_box>
+				<connector uid="58" angle="234.973">
+					<from>warningmemorytime</from>
+					<to>smoothedwarningindex</to>
+				</connector>
+				<aux x="1484.17" y="3217" name="heatwavewarningsignal"/>
+				<connector uid="59" angle="189.824">
+					<from>
+						<alias uid="7"/>
+					</from>
+					<to>heatwavewarningsignal</to>
+				</connector>
+				<aux x="1963.54" y="3334.17" name="floodwarningsignal"/>
+				<connector uid="60" angle="354.208">
+					<from>
+						<alias uid="2"/>
+					</from>
+					<to>floodwarningsignal</to>
+				</connector>
+				<aux x="1739.54" y="3325.83" name="compoundwarningsignal"/>
+				<connector uid="61" angle="305.271">
+					<from>
+						<alias uid="5"/>
+					</from>
+					<to>compoundwarningsignal</to>
+				</connector>
+				<aux x="2123.85" y="3325.83" name="watchminorlevel"/>
+				<aux x="2261.17" y="3334.17" name="warningmajorlevel"/>
+				<aux x="2261.17" y="3244.17" name="severeextremelevel"/>
+				<text_box appearance="transparent" uid="10" x="2026.96" y="2320.38" width="392.5" height="102.583">Early warning as a preparedness action
+It uses the flood, heatwave and compound climate stress signals to trigger preparedness when warning levels become high. Preparedness then builds over time and supports infrastructure, commodities, staff readiness and MCH service continuity. The aim is not to remove the climate hazard, but to reduce the downstream disruption to ANC, delivery, PNC and immunisation services.</text_box>
+				<aux color="#00AA7F" background="#00AA7F" font_color="#00AA7F" x="1721.54" y="2382.05" name="heatwavestressindex"/>
+				<aux color="#00AA7F" background="#00AA7F" font_color="#00AA7F" x="1739.54" y="2587" name="floodingstressindex"/>
+				<aux color="#00AA7F" background="#00AA7F" font_color="#00AA7F" label_side="top" x="2295.83" y="2615.58" name="compoundhazardstressindex"/>
+				<aux x="1598.54" y="2371.67" name="commodityavailabilityindex"/>
+				<aux x="1554.71" y="3164.1" name="healthworkerproductivity"/>
+				<group locked="true" x="193.69" y="56.5" width="1019.58" height="1059.83" name="08) Intervention module 1">
+					<item uid="62"/>
+					<item uid="63"/>
+					<item uid="64"/>
+					<item uid="65"/>
+					<item uid="66"/>
+					<item uid="67"/>
+					<item uid="68"/>
+					<item uid="69"/>
+					<item uid="70"/>
+					<item uid="71"/>
+					<item uid="72"/>
+					<item uid="73"/>
+					<item uid="74"/>
+					<item uid="75"/>
+					<item uid="76"/>
+					<item uid="77"/>
+					<item uid="78"/>
+					<item uid="79"/>
+					<item uid="80"/>
+					<item uid="81"/>
+					<item uid="82"/>
+					<item uid="83"/>
+					<item uid="84"/>
+					<item uid="85"/>
+				</group>
+				<aux x="859.04" y="236.25" name="earlywarningon 1"/>
+				<aux x="665.87" y="254.25" name="heatwarningthreshold 1"/>
+				<aux x="563.54" y="429.5" name="floodwarningthreshold 1"/>
+				<aux x="996.52" y="261.67" name="compoundwarningthreshold 1"/>
+				<aux x="679.71" y="441.5" name="generalwarningthreshold 1"/>
+				<aux x="729.54" y="181.14" name="heatwarningtrigger 1"/>
+				<connector uid="86" angle="181.947">
+					<from>earlywarningon_1</from>
+					<to>heatwarningtrigger_1</to>
+				</connector>
+				<connector uid="87" angle="10.9417">
+					<from>
+						<alias uid="83"/>
+					</from>
+					<to>heatwarningtrigger_1</to>
+				</connector>
+				<connector uid="88" angle="73.9495">
+					<from>heatwarningthreshold_1</from>
+					<to>heatwarningtrigger_1</to>
+				</connector>
+				<text_box uid="78" x="571.54" y="169.25" width="125" height="23.78">Heat warning trigger</text_box>
+				<aux x="707.21" y="349" name="floodwarningtrigger 1"/>
+				<connector uid="89" angle="241.597">
+					<from>earlywarningon_1</from>
+					<to>floodwarningtrigger_1</to>
+				</connector>
+				<connector uid="90" angle="19.2789">
+					<from>
+						<alias uid="82"/>
+					</from>
+					<to>floodwarningtrigger_1</to>
+				</connector>
+				<connector uid="91" angle="54.263">
+					<from>floodwarningthreshold_1</from>
+					<to>floodwarningtrigger_1</to>
+				</connector>
+				<text_box uid="84" x="640.54" y="298.1" width="133.333" height="20">Flood warning trigger</text_box>
+				<aux x="930.71" y="401.17" name="compoundwarningtrigger 1"/>
+				<connector uid="92" angle="318.488">
+					<from>earlywarningon_1</from>
+					<to>compoundwarningtrigger_1</to>
+				</connector>
+				<connector uid="93" angle="220.193">
+					<from>
+						<alias uid="81"/>
+					</from>
+					<to>compoundwarningtrigger_1</to>
+				</connector>
+				<connector uid="94" angle="269.743">
+					<from>compoundwarningthreshold_1</from>
+					<to>compoundwarningtrigger_1</to>
+				</connector>
+				<text_box uid="75" x="863.04" y="463" width="146.667" height="22">Compound warning trigger</text_box>
+				<aux x="751.54" y="571.25" name="earlywarningtrigger 1"/>
+				<text_box font_weight="bold" font_color="blue" uid="74" x="793.87" y="547.92" width="235.96" height="18.1667">Create combined early-warning trigger</text_box>
+				<stock x="761.04" y="725.67" name="EarlyWarningPreparednessLevel 1"/>
+				<flow x="665.875" y="727.08" name="preparednessbuild 1">
+					<pts>
+						<pt x="593.21" y="727.08"/>
+						<pt x="738.54" y="727.08"/>
+					</pts>
+				</flow>
+				<aux x="482.71" y="623.67" name="warningbuildtime 1"/>
+				<connector uid="95" angle="211.702">
+					<from>earlywarningtrigger_1</from>
+					<to>preparednessbuild_1</to>
+				</connector>
+				<connector uid="96" angle="151.557">
+					<from>EarlyWarningPreparednessLevel_1</from>
+					<to>preparednessbuild_1</to>
+				</connector>
+				<connector uid="97" angle="355.552">
+					<from>warningbuildtime_1</from>
+					<to>preparednessbuild_1</to>
+				</connector>
+				<flow x="841.79" y="725.67" name="preparednessdecay 1">
+					<pts>
+						<pt x="783.54" y="725.67"/>
+						<pt x="924.04" y="725.67"/>
+					</pts>
+				</flow>
+				<connector uid="98" angle="24.9794">
+					<from>EarlyWarningPreparednessLevel_1</from>
+					<to>preparednessdecay_1</to>
+				</connector>
+				<aux x="936.38" y="585.5" name="warningdecaytime 1"/>
+				<connector uid="99" angle="325.304">
+					<from>earlywarningtrigger_1</from>
+					<to>preparednessdecay_1</to>
+				</connector>
+				<connector uid="100" angle="260.989">
+					<from>warningdecaytime_1</from>
+					<to>preparednessdecay_1</to>
+				</connector>
+				<aux x="400.71" y="791" name="earlywarningeffectiveness 1"/>
+				<aux x="536.21" y="821" name="earlywarninginfrastructureprotection 1"/>
+				<text_box uid="72" x="513.54" y="774" width="154.267" height="20">Infrastructure protection</text_box>
+				<connector uid="101" angle="245.385">
+					<from>EarlyWarningPreparednessLevel_1</from>
+					<to>earlywarninginfrastructureprotection_1</to>
+				</connector>
+				<connector uid="102" angle="12.516">
+					<from>earlywarningeffectiveness_1</from>
+					<to>earlywarninginfrastructureprotection_1</to>
+				</connector>
+				<aux x="737.54" y="854.56" name="earlywarningresponsesupport 1"/>
+				<connector uid="103" angle="284.667">
+					<from>EarlyWarningPreparednessLevel_1</from>
+					<to>earlywarningresponsesupport_1</to>
+				</connector>
+				<connector uid="104" angle="235.718">
+					<from>
+						<alias uid="79"/>
+					</from>
+					<to>earlywarningresponsesupport_1</to>
+				</connector>
+				<aux x="434.87" y="715" name="earlywarningcommoditysupport 1"/>
+				<connector uid="105" angle="206.565">
+					<from>EarlyWarningPreparednessLevel_1</from>
+					<to>earlywarningcommoditysupport_1</to>
+				</connector>
+				<connector uid="106" angle="90.7932">
+					<from>earlywarningeffectiveness_1</from>
+					<to>earlywarningcommoditysupport_1</to>
+				</connector>
+				<aux x="360.71" y="635.1" name="earlywarningstaffreadinesssupport 1"/>
+				<connector uid="107" angle="334.418">
+					<from>
+						<alias uid="67"/>
+					</from>
+					<to>earlywarningstaffreadinesssupport_1</to>
+				</connector>
+				<connector uid="108" angle="167.741">
+					<from>earlywarningeffectiveness_1</from>
+					<to>earlywarningstaffreadinesssupport_1</to>
+				</connector>
+				<aux x="1060.83" y="628" name="earlywarningservicesupport 1"/>
+				<connector uid="109" angle="70.3995">
+					<from>
+						<alias uid="85"/>
+					</from>
+					<to>earlywarningservicesupport_1</to>
+				</connector>
+				<connector uid="110" angle="316.97">
+					<from>
+						<alias uid="70"/>
+					</from>
+					<to>earlywarningservicesupport_1</to>
+				</connector>
+				<text_box appearance="transparent" uid="76" x="896.83" y="618" width="155" height="20">Service continuity support</text_box>
+				<text_box font_weight="bold" font_size="18pt" appearance="transparent" uid="68" x="478.04" y="77.92" width="403.333" height="23.8333">01) Early Warning and Preparedness Intervention</text_box>
+				<aux x="302.37" y="338" name="effectivecommodityavailabilityindex 1"/>
+				<connector uid="111" angle="282.585">
+					<from>
+						<alias uid="73"/>
+					</from>
+					<to>effectivecommodityavailabilityindex_1</to>
+				</connector>
+				<connector uid="112" angle="237.79">
+					<from>
+						<alias uid="71"/>
+					</from>
+					<to>effectivecommodityavailabilityindex_1</to>
+				</connector>
+				<aux x="284.37" y="752.17" name="effectivehealthworkerproductivity 1"/>
+				<connector uid="113" angle="164.174">
+					<from>
+						<alias uid="80"/>
+					</from>
+					<to>effectivehealthworkerproductivity_1</to>
+				</connector>
+				<connector uid="114" angle="175.863">
+					<from>earlywarningstaffreadinesssupport_1</from>
+					<to>effectivehealthworkerproductivity_1</to>
+				</connector>
+				<aux x="742.37" y="954" name="smoothedwarningindex 1"/>
+				<aux x="613.54" y="926.1" name="climatewarningindex 1"/>
+				<connector uid="115" angle="49.2516">
+					<from>climatewarningindex_1</from>
+					<to>smoothedwarningindex_1</to>
+				</connector>
+				<connector uid="116" angle="317.04">
+					<from>
+						<alias uid="64"/>
+					</from>
+					<to>climatewarningindex_1</to>
+				</connector>
+				<connector uid="117" angle="47.8584">
+					<from>
+						<alias uid="66"/>
+					</from>
+					<to>climatewarningindex_1</to>
+				</connector>
+				<connector uid="118" angle="53.3444">
+					<from>
+						<alias uid="63"/>
+					</from>
+					<to>climatewarningindex_1</to>
+				</connector>
+				<connector uid="119" angle="277.209">
+					<from>earlywarningon_1</from>
+					<to>earlywarningtrigger_1</to>
+				</connector>
+				<aux x="901.37" y="965" name="earlywarningclass 1"/>
+				<connector uid="120" angle="292.493">
+					<from>smoothedwarningindex_1</from>
+					<to>earlywarningclass_1</to>
+				</connector>
+				<connector uid="121" angle="26.3034">
+					<from>
+						<alias uid="65"/>
+					</from>
+					<to>earlywarningtrigger_1</to>
+				</connector>
+				<aux x="1095.5" y="836.56" name="warningclassresponsemultiplier 1"/>
+				<connector uid="122" angle="350.816">
+					<from>earlywarningclass_1</from>
+					<to>warningclassresponsemultiplier_1</to>
+				</connector>
+				<connector uid="123" angle="124.438">
+					<from>warningclassresponsemultiplier_1</from>
+					<to>earlywarningservicesupport_1</to>
+				</connector>
+				<aux x="978.52" y="791" name="warningmemorytime 1"/>
+				<text_box uid="77" x="907.33" y="749.25" width="122.5" height="20.75">Warningmemorytime</text_box>
+				<connector uid="124" angle="234.973">
+					<from>warningmemorytime_1</from>
+					<to>smoothedwarningindex_1</to>
+				</connector>
+				<aux x="272.17" y="961" name="heatwavewarningsignal 1"/>
+				<connector uid="125" angle="189.824">
+					<from>
+						<alias uid="64"/>
+					</from>
+					<to>heatwavewarningsignal_1</to>
+				</connector>
+				<aux x="751.54" y="1078.17" name="floodwarningsignal 1"/>
+				<connector uid="126" angle="354.208">
+					<from>
+						<alias uid="66"/>
+					</from>
+					<to>floodwarningsignal_1</to>
+				</connector>
+				<aux x="527.54" y="1069.83" name="compoundwarningsignal 1"/>
+				<connector uid="127" angle="305.271">
+					<from>
+						<alias uid="63"/>
+					</from>
+					<to>compoundwarningsignal_1</to>
+				</connector>
+				<aux x="911.85" y="1069.83" name="watchminorlevel 1"/>
+				<aux x="1049.17" y="1078.17" name="warningmajorlevel 1"/>
+				<aux x="1049.17" y="988.17" name="severeextremelevel 1"/>
+				<text_box appearance="transparent" uid="62" x="814.96" y="64.38" width="392.5" height="102.583">Early warning as a preparedness action
+It uses the flood, heatwave and compound climate stress signals to trigger preparedness when warning levels become high. Preparedness then builds over time and supports infrastructure, commodities, staff readiness and MCH service continuity. The aim is not to remove the climate hazard, but to reduce the downstream disruption to ANC, delivery, PNC and immunisation services.</text_box>
+				<alias color="blue" background="white" font_style="italic" uid="9" x="2086.37" y="3012" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningeffectiveness</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="6" x="2293.5" y="2769.5" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningeffectiveness</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="4" x="2323.17" y="2962.25" width="45" height="35">
+					<shape type="rectangle" width="45" height="35"/>
+					<of>EarlyWarningPreparednessLevel</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="1" x="1481.21" y="2428.14" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningcommoditysupport</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="7" x="1619.87" y="3247.25" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="2" x="1843.38" y="3258.92" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" label_side="top" uid="5" x="1703.71" y="3168.75" width="18" height="18">
+					<of>compoundhazardstressindex</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" label_side="top" uid="15" x="1514.71" y="2761" width="45" height="35">
+					<shape type="rectangle" width="45" height="35"/>
+					<of>EarlyWarningPreparednessLevel</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="8" x="1757.21" y="2755.75" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningclass</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="11" x="2341" y="3204.33" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>climatewarningindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="83" x="500.54" y="117.05" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="82" x="518.54" y="322" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" label_side="top" uid="81" x="1074.83" y="350.58" width="18" height="18">
+					<of>compoundhazardstressindex</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="79" x="874.37" y="756" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningeffectiveness_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="70" x="1081.5" y="513.5" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningeffectiveness_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="85" x="1111.17" y="706.25" width="45" height="35">
+					<shape type="rectangle" width="45" height="35"/>
+					<of>EarlyWarningPreparednessLevel_1</of>
+				</alias>
+				<alias font_style="italic" uid="73" x="377.54" y="106.67" width="18" height="18">
+					<of>commodityavailabilityindex</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="71" x="269.21" y="172.14" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningcommoditysupport_1</of>
+				</alias>
+				<alias font_style="italic" uid="80" x="333.71" y="899.1" width="18" height="18">
+					<of>healthworkerproductivity</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="64" x="407.87" y="991.25" width="18" height="18">
+					<of>heatwavestressindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" uid="66" x="631.38" y="1002.92" width="18" height="18">
+					<of>floodingstressindex</of>
+				</alias>
+				<alias color="#00AA7F" background="#00AA7F" font_style="italic" font_color="#00AA7F" label_side="top" uid="63" x="491.71" y="912.75" width="18" height="18">
+					<of>compoundhazardstressindex</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" label_side="top" uid="67" x="302.71" y="505" width="45" height="35">
+					<shape type="rectangle" width="45" height="35"/>
+					<of>EarlyWarningPreparednessLevel_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="65" x="545.21" y="499.75" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>earlywarningclass_1</of>
+				</alias>
+				<alias color="blue" background="white" font_style="italic" uid="69" x="1129" y="948.33" width="18" height="18">
+					<shape type="circle" radius="18"/>
+					<of>climatewarningindex_1</of>
+				</alias>
+			</view>
+		</views>
+	</model>
+</xmile>
+

@@ -1,0 +1,4 @@
+indicator,value,unit,source,locator,scope
+routine delivery cycles per year,6,count/year,https://insupplyhealth.com/wp-content/uploads/2025/05/Zambia-FP-Supply-Chain-Assessment-Report_.pptx.pdf,transport and distribution,FP assessment; schedule not measured lead time
+emergency delivery lower reported average range,1,days,https://insupplyhealth.com/wp-content/uploads/2025/05/Zambia-FP-Supply-Chain-Assessment-Report_.pptx.pdf,emergency ordering,other provinces; not MCH district-specific
+emergency delivery upper reported average range,3,days,https://insupplyhealth.com/wp-content/uploads/2025/05/Zambia-FP-Supply-Chain-Assessment-Report_.pptx.pdf,emergency ordering,other provinces; not MCH district-specific

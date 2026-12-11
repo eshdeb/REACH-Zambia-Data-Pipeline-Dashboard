@@ -1,0 +1,209 @@
+variable,type,equation,unit,action,reason,applied
+floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+dayspermonth,aux,30.4375,Days/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+abilitytoaccessfacility,aux,"MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))",dimensionless,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+infrastructureavai\nlabilityaccessindex,aux,(abilitytoaccessfacility+clinicopeninghours+medicinesdeliveriestofacilities+ColdChainIntegrity/100+CleanWaterAvailability/100+CommunicationsIntegrity/100)/6,dimensionless,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+vaccineviabilityindex,aux,"MIN(1, MAX(0, ColdChainIntegrity/100))",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+commodityavailabilityindex,aux,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+waitingtimesatfacility,aux,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+Infants,stock,InitialInfants,People,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+NumberOfNewlyPregnantWomen,aux,FemaleReproductiveAdults * GeneralFertilityRate,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Toddlers,stock,InitialToddlers,People,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Above45MortalityRateProjected,aux,0.0039263435,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+TotalPopulation,aux, ObservedTotalPopulation,People,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+pregnantwomeninput,aux,NumberOfNewlyPregnantWomen/dayspermonth,People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+timelinessofcareseeking,aux,0.60,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+willingnesstotravel,aux,0.65,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+healthfacilityoperationsinput,aux,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+perceivedimportanceofanctohouseholds,aux,0.75,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+attendanc1,flow,pregnantwomeninput*anc1rate*ancserviceuptakeindex,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+continuetoanc3,flow,ANC1*anc3continuationrate*maternalserviceuptakeindex,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+dropoutafteranc1,flow,ANC1*anc1dropoutrate*(1-maternalserviceuptakeindex),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+institutionaldeliveryflow,flow,ANC3*facilitydeliveryrate*maternalserviceuptakeindex,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+homedeliveryflow,flow,ANC3*homedeliveryrate*(1-maternalserviceuptakeindex),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+postnatalcareflow,flow,InstitutionalDeliveries*pncrate*maternalserviceuptakeindex,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+leavewithoutpnc,flow,InstitutionalDeliveries*leavewithoutpncrate*(1-maternalserviceuptakeindex),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+completepnc,flow,PNC*pnccompletionrate,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+ancserviceuptakeindex,aux,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.15*willingnesstotravel)+(0.20*perceivedimportanceofanctohouseholds)+(0.15*healthfacilityoperationsinput)))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+maternalserviceuptakeindex,aux,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex)+(0.50*healthfacilityoperationsinput)))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+homedeliveries,aux,homedeliveryflow,people/month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+anc1rate,aux,1,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+anc3continuationrate,aux,anc3continuationratemonthly/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+anc1dropoutrate,aux,0.007/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+facilitydeliveryrate,aux,facilitydeliveryratemonthly/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+homedeliveryrate,aux,0.019/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+pncrate,aux,pncratemonthly/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+leavewithoutpncrate,aux, 0.009/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+pnccompletionrate,aux, 0.10/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+ANC1,stock,1074,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+ANC3,stock,2406,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+InstitutionalDeliveries,stock,1627,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+PNC,stock,0,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+FullyImmunizedUnder1,stock,791,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+immunizedbefore1,flow,vaccinationattendance*under1completionrate*viablevaccinedoses,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+agingoutofunder1,flow,FullyImmunizedUnder1/(under1retentiontime*dayspermonth),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+FullyImmunizedUnder2,stock,692,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+agingoutofunder2,flow,FullyImmunizedUnder2/(under2retentiontime*dayspermonth),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+immunizedbefore2,flow,toddlercohortinput*under2completionrate*immunisationserviceuptakeindex*viablevaccinedoses,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+infantcohortinput,aux,Infants/dayspermonth,People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+toddlercohortinput,aux,Toddlers/dayspermonth,People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+availabilityofoutr\neachhealthservices,aux,0.70,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+perceivedimportanceofv\naccinationtohouseholds,aux,0.75,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+immunisationserviceuptakeindex,aux,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.20*availabilityofoutr_eachhealthservices)+(0.20*perceivedimportanceofv_accinationtohouseholds)+(0.15*healthfacilityoperationsinput)))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+vaccinationattendance,aux,"infantcohortinput*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex)+(0.20*MIN(1,postnatalcareflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))+(0.15*MIN(1,institutionaldeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))-(0.10*MIN(1,homedeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))))",People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+dtp3coverage,aux,"MIN(1,MAX(0,immunizedbefore1/MAX(1,infantcohortinput)))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+averagemonthlycoverage,aux,"MIN(1,MAX(0,(maternalserviceuptakeindex+ancserviceuptakeindex+immunisationserviceuptakeindex)/3))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+totalimmunisationcoverage,aux,"MIN(1,MAX(0,(immunizedbefore1+immunizedbefore2)/MAX(1,infantcohortinput+toddlercohortinput)))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+under1completionrate,aux,under1completionratemonthly,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under2completionrate,aux,under2completionratemonthly,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under1retentiontime,aux,12,Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+under2retentiontime,aux,12,Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+viablevaccinedoses,aux,"MIN(1, MAX(0, vaccineviabilityindex))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+healthfacilityoperationalreadiness,aux,0,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+abilitytoaccessfacility 1,aux," MIN(1, MAX(0, abilitytoaccessfacility))",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+facilitydeliveryratemonthly,aux,0.06,1/Month,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+pncratemonthly,aux,0.08,1/Month,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under1completionratemonthly,aux,0.60,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under2completionratemonthly,aux,0.50,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+monthlyANC1attendance,aux,attendanc1*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyfacilitydeliveries,aux,institutionaldeliveryflow*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyPNCattendance,aux,postnatalcareflow*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyunder1immunised,aux,immunizedbefore1*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyunder2immunised,aux,immunizedbefore2*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+mchservicecontinuitylevel,aux,"MIN(1, MAX(0, (healthfacilityoperationsinput + ancserviceuptakeindex + maternalserviceuptakeindex + immunisationserviceuptakeindex)/4))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+climatehazardpressure,aux," MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+mchservicedisruptionlevel,aux,"MIN(1, MAX(0, 1-mchservicecontinuitylevel))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+smoothedclimatehazardpressure,aux,"SMTH1(climatehazardpressure, 30)",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+normalperformancelevel,aux,1,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+acceptableperformancelevel,aux,0.7,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+lowperformancelevel,aux,0.4,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+earlywarningservicesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+effectivecommodityavailabilityindex,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+effectivehealthworkerproductivity,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+mchservicecontinuitypercent,aux,100* mchservicecontinuitylevel,Percent,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+mchservicedisruptionpercent,aux,100*mchservicedisruptionlevel,Percent,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+baselinepopulation,aux,ObservedTotalPopulation,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+baselineallcauseattendance,aux,800,,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+monthlyvaccinationattendance,aux,vaccinationattendance * dayspermonth,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+scheduledmchattendance,aux,"monthlyANC1attendance
++ monthlyfacilitydeliveries
++ monthlyPNCattendance
++ monthlyvaccinationattendance",,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+climatehealthpressure,aux,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+backgroundattendance,aux,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+climatevisitperpersonmonth,aux,0.02,,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+climateextraattendances,aux,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+homedeliverycomplicationrate,aux,0.10,,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+maternalcomplicationattendances,aux,homedeliveryflow * dayspermonth * homedeliverycomplicationrate * (1 + climatehealthpressure),,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+serviceaccessindex,aux,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_1
++ 0.3*willingnesstotravel
++ 0.2*healthfacilityoperationsinput))",,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+initialscheduledmchattendance,aux,100,,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+delayedscheduledmchattendance,aux,"DELAY(scheduledmchattendance, dayspermonth, initialscheduledmchattendance)",,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Input,aux,scheduledmchattendance,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Delay time,aux,dayspermonth,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Initial value,aux,initialscheduledmchattendance,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+delayedmaternalcomplicationattendances,aux,"DELAY(maternalcomplicationattendances, 2*dayspermonth, 0)",,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+mchservicedemandfrompopulation,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+monthlycomplicationreturnvisits,aux,0,,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+anc3continuationratemonthly,aux,0.08,1/Month,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+pregnantwomeninput 1,aux,NumberOfNewlyPregnantWomen/dayspermonth,People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+timelinessofcareseeking 1,aux,0.60,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+willingnesstotravel 1,aux,0.65,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+healthfacilityoperationsinput 1,aux,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+perceivedimportanceofanctohouseholds 1,aux,0.75,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+attendanc1 1,flow,pregnantwomeninput_1*anc1rate_1*ancserviceuptakeindex_1,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+continuetoanc3 1,flow,ANC1_1*anc3continuationrate_1*maternalserviceuptakeindex_1,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+dropoutafteranc1 1,flow,ANC1_1*anc1dropoutrate_1*(1-maternalserviceuptakeindex_1),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+institutionaldeliveryflow 1,flow,ANC3_1*facilitydeliveryrate_1*maternalserviceuptakeindex_1,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+homedeliveryflow 1,flow,ANC3_1*homedeliveryrate_1*(1-maternalserviceuptakeindex_1),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+postnatalcareflow 1,flow,InstitutionalDeliveries_1*pncrate_1*maternalserviceuptakeindex_1,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+leavewithoutpnc 1,flow,InstitutionalDeliveries_1*leavewithoutpncrate_1*(1-maternalserviceuptakeindex_1),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+completepnc 1,flow,PNC_1*pnccompletionrate_1,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+ancserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.15*willingnesstotravel_1)+(0.20*perceivedimportanceofanctohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+maternalserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex_1)+(0.50*healthfacilityoperationsinput_1)))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+homedeliveries 1,aux,homedeliveryflow_1,people/month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+anc1rate 1,aux,1,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+anc3continuationrate 1,aux,anc3continuationratemonthly_1/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+anc1dropoutrate 1,aux,0.007/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+facilitydeliveryrate 1,aux,facilitydeliveryratemonthly_1/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+homedeliveryrate 1,aux,0.019/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+pncrate 1,aux,pncratemonthly_1/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+leavewithoutpncrate 1,aux, 0.009/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+pnccompletionrate 1,aux, 0.10/dayspermonth,1/Days,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+ANC1 1,stock,1074,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+ANC3 1,stock,2406,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+InstitutionalDeliveries 1,stock,1627,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+PNC 1,stock,0,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+FullyImmunizedUnder1 1,stock,791,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+immunizedbefore1 1,flow,vaccinationattendance_1*under1completionrate_1*viablevaccinedoses_1,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+agingoutofunder1 1,flow,FullyImmunizedUnder1_1/(under1retentiontime_1*dayspermonth),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+FullyImmunizedUnder2 1,stock,692,people,redefine stock,Initial reported service activity cannot initialise people-in-stage stock without cohort timing; ANC3 is not ANC4. Use due cohorts or explicit residence times.,False
+agingoutofunder2 1,flow,FullyImmunizedUnder2_1/(under2retentiontime_1*dayspermonth),People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+immunizedbefore2 1,flow,toddlercohortinput_1*under2completionrate_1*immunisationserviceuptakeindex_1*viablevaccinedoses_1,People/Month,retain mechanism; harmonise time and cohort,"Check people/day vs people/month, eligible denominator and conservation; do not use coverage as hazard.",False
+infantcohortinput 1,aux,Infants/dayspermonth,People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+toddlercohortinput 1,aux,Toddlers/dayspermonth,People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+availabilityofoutr\neachhealthservices 1,aux,0.70,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+perceivedimportanceofv\naccinationtohouseholds 1,aux,0.75,dmnl,merge or estimate from specific survey questions,Avoid independent subjective weights without matching observations; use ABM or measured access outcomes.,False
+immunisationserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.20*availabilityofoutr_eachhealthservices_1)+(0.20*perceivedimportanceofv_accinationtohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+vaccinationattendance 1,aux,"infantcohortinput_1*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex_1)+(0.20*MIN(1,postnatalcareflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))+(0.15*MIN(1,institutionaldeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))-(0.10*MIN(1,homedeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))))",People/Days,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+dtp3coverage 1,aux,"MIN(1,MAX(0,immunizedbefore1_1/MAX(1,infantcohortinput_1)))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+averagemonthlycoverage 1,aux,"MIN(1,MAX(0,(maternalserviceuptakeindex_1+ancserviceuptakeindex_1+immunisationserviceuptakeindex_1)/3))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+totalimmunisationcoverage 1,aux,"MIN(1,MAX(0,(immunizedbefore1_1+immunizedbefore2_1)/MAX(1,infantcohortinput_1+toddlercohortinput_1)))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+under1completionrate 1,aux,under1completionratemonthly_1,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under2completionrate 1,aux,under2completionratemonthly_1,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under1retentiontime 1,aux,12,Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+under2retentiontime 1,aux,12,Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+viablevaccinedoses 1,aux,"MIN(1, MAX(0, vaccineviabilityindex))",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+healthfacilityoperationalreadiness 1,aux,0,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+abilitytoaccessfacility 2,aux," MIN(1, MAX(0, abilitytoaccessfacility))",dmnl,link upstream once,"M02/M04/M05 or ABM; stock target attainment is not service fill, and M05 workforce still unresolved.",False
+facilitydeliveryratemonthly 1,aux,0.06,1/Month,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+pncratemonthly 1,aux,0.08,1/Month,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under1completionratemonthly 1,aux,0.60,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+under2completionratemonthly 1,aux,0.50,dmnl,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+monthlyANC1attendance 1,aux,attendanc1_1*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyfacilitydeliveries 1,aux,institutionaldeliveryflow_1*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyPNCattendance 1,aux,postnatalcareflow_1*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyunder1immunised 1,aux,immunizedbefore1_1*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+monthlyunder2immunised 1,aux,immunizedbefore2_1*dayspermonth,People/Month,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+mchservicecontinuitylevel 1,aux,"MIN(1, MAX(0, (healthfacilityoperationsinput_1 + ancserviceuptakeindex_1 + maternalserviceuptakeindex_1 + immunisationserviceuptakeindex_1)/4))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+mchservicedisruptionlevel 1,aux,"MIN(1, MAX(0, 1-mchservicecontinuitylevel_1))",dmnl,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+smoothedclimatehazardpressure 1,aux,"SMTH1(climatehazardpressure, 30)",dmnl,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+normalperformancelevel 1,aux,1,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+acceptableperformancelevel 1,aux,0.7,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+lowperformancelevel 1,aux,0.4,dmnl,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+mchservicecontinuitypercent 1,aux,100* mchservicecontinuitylevel_1,Percent,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+mchservicedisruptionpercent 1,aux,100*mchservicedisruptionlevel_1,Percent,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+baselineallcauseattendance 1,aux,800,,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+monthlyvaccinationattendance 1,aux,vaccinationattendance_1 * dayspermonth,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+scheduledmchattendance 1,aux,"monthlyANC1attendance_1
++ monthlyfacilitydeliveries_1
++ monthlyPNCattendance_1
++ monthlyvaccinationattendance_1",,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+climatehealthpressure 1,aux,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+backgroundattendance 1,aux,"baselineallcauseattendance_1 * (TotalPopulation / MAX(1, baselinepopulation))",,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+climatevisitperpersonmonth 1,aux,0.02,,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+climateextraattendances 1,aux,TotalPopulation * climatevisitperpersonmonth_1 * climatehealthpressure_1,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+homedeliverycomplicationrate 1,aux,0.10,,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False
+maternalcomplicationattendances 1,aux,homedeliveryflow_1 * dayspermonth * homedeliverycomplicationrate_1 * (1 + climatehealthpressure_1),,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+serviceaccessindex 1,aux,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_2
++ 0.3*willingnesstotravel_1
++ 0.2*healthfacilityoperationsinput_1))",,simplify composite,Weighted index not observed coverage; overlapping supply/access factors can double count. Use service-specific numerator/denominator and one capacity constraint.,False
+delayedscheduledmchattendance 1,aux,"DELAY(scheduledmchattendance_1, dayspermonth, initialscheduledmchattendance)",,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Input 1,aux,scheduledmchattendance_1,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Delay time 1,aux,dayspermonth,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+Initial value 1,aux,initialscheduledmchattendance,,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+delayedmaternalcomplicationattendances 1,aux,"DELAY(maternalcomplicationattendances_1, 2*dayspermonth, 0)",,retain/review dependencies,"Preserve original; verify units, scope and integration inputs.",False
+mchservicedemandfrompopulation 1,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,reconcile demand definitions,OPD is reported activity not demand or capacity; do not add MCH when already included. No arbitrary initial scheduled count.,False
+monthlycomplicationreturnvisits 1,aux,0,,defer or replace,Unverified fixed thresholds/defaults; keep only if downstream use or intervention requires them.,False
+anc3continuationratemonthly 1,aux,0.08,1/Month,re-estimate or leave unresolved,HMIS aggregate ratios and DHS coverage are not transition intensities or climate causal effects.,False

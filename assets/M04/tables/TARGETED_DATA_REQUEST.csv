@@ -1,0 +1,7 @@
+parameter,needed_evidence
+monthly requirements,"LMIS issues by item, pack size, unmet need, Penta2; district vs facility"
+initial and target stock,stock cards / LMIS and policy coverage
+procurement,"requested vs fulfilled quantity, commodity financing"
+lead time,order and receipt dates by item; routine vs emergency
+loss,"expiry/damage/cold chain rejection, batch and quantity"
+durable equipment,"asset inventory, failure and repair logs; do not count syringes as equipment assets"

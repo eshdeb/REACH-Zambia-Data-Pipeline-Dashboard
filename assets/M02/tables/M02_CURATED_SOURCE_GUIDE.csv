@@ -1,0 +1,6 @@
+﻿source,reference_or_file,use_in_module,scope_and_limitation
+District road and facility exposure,M02_ALL_INPUTS_MASTER_FINAL.csv; DISTRICT_AND_TRANSFER_BENCHMARKS.csv,"Mapped roads: 2,608.5 / 1,276.7 km; mapped facilities: 19 / 40 (Senanga / Sinazongwe)","Inventory/exposure, not observed damage."
+Zambia National Health Compact,https://thedocs.worldbank.org/en/doc/0273f33ab6ee48c5d842108b9b55c789-0140022025/related/National-Health-Compact-Zambia.pdf,Published infrastructure access benchmarks,Access does not equal uptime or integrity.
+UNICEF facility baseline,https://www.unicef.org/zambia/media/686/file/Zambia-MDGi-baseline-health-facility-2015.pdf,Facility functionality context,Cross-sectional; not event-specific repair durations.
+Road depth–speed relationship,https://doi.org/10.1016/j.trd.2017.06.020,Transferred functional disruption evidence,Not district structural damage calibration.
+M01 climate and model defaults,M02_HISTORICAL_FORCING_NATIVE.csv; M02_INPUT_PROVENANCE.csv,Native dimensionless indices; working damage/recovery ranges,Provisional conditional scenarios; no import approved.

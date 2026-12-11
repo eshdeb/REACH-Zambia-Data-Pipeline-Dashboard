@@ -1,0 +1,12 @@
+indicator,url,status,records,error
+birth_per_1000,https://api.worldbank.org/v2/country/ZMB/indicator/SP.DYN.CBRT.IN?format=json&date=1981:2026&per_page=1000,AVAILABLE,44,
+death_per_1000,https://api.worldbank.org/v2/country/ZMB/indicator/SP.DYN.CDRT.IN?format=json&date=1981:2026&per_page=1000,AVAILABLE,44,
+age_0_14_pct,https://api.worldbank.org/v2/country/ZMB/indicator/SP.POP.0014.TO.ZS?format=json&date=1981:2026&per_page=1000,AVAILABLE,45,
+age_15_64_pct,https://api.worldbank.org/v2/country/ZMB/indicator/SP.POP.1564.TO.ZS?format=json&date=1981:2026&per_page=1000,AVAILABLE,45,
+age_65_plus_pct,https://api.worldbank.org/v2/country/ZMB/indicator/SP.POP.65UP.TO.ZS?format=json&date=1981:2026&per_page=1000,AVAILABLE,45,
+female_pct,https://api.worldbank.org/v2/country/ZMB/indicator/SP.POP.TOTL.FE.ZS?format=json&date=1981:2026&per_page=1000,AVAILABLE,45,
+fertility_per_woman,https://api.worldbank.org/v2/country/ZMB/indicator/SP.DYN.TFRT.IN?format=json&date=1981:2026&per_page=1000,AVAILABLE,44,
+infant_deaths_per_1000,https://api.worldbank.org/v2/country/ZMB/indicator/SP.DYN.IMRT.IN?format=json&date=1981:2026&per_page=1000,AVAILABLE,44,
+electricity_access_pct,https://api.worldbank.org/v2/country/ZMB/indicator/EG.ELC.ACCS.ZS?format=json&date=1981:2026&per_page=1000,AVAILABLE,35,
+basic_water_pct,https://api.worldbank.org/v2/country/ZMB/indicator/SH.H2O.BASW.ZS?format=json&date=1981:2026&per_page=1000,AVAILABLE,25,
+health_spend_per_capita_usd,https://api.worldbank.org/v2/country/ZMB/indicator/SH.XPD.CHEX.PC.CD?format=json&date=1981:2026&per_page=1000,AVAILABLE,24,

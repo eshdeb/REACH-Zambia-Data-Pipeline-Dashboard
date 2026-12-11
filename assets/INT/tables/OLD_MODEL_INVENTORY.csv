@@ -1,0 +1,440 @@
+old_variable,latest_module_matches,old_equation,comparison
+selected district,1,1,matched by normalized name
+selected climatemodel,1,1,matched by normalized name
+selected scenario,1,1,matched by normalized name
+selected baseline,1,1,matched by normalized name
+heatwave on,1,1,matched by normalized name
+flood on,1,1,matched by normalized name
+imported tmax c,1,35,matched by normalized name
+ref tmax p95 obsbaseline,1,36.5,matched by normalized name
+heatwaveintensity,1,"MAX(0,(imported_tmax_c-ref_tmax_p95_obsbaseline)//MAX(ref_tmax_p95_obsbaseline,0.0001))",matched by normalized name
+imported heattrigger tx95,1,0,matched by normalized name
+increasestreak,1,imported_heattrigger_tx95*heatwave_on,matched by normalized name
+resetstreak,1,HeatwaveStreak*(1-imported_heattrigger_tx95),matched by normalized name
+imported heatwavestreak tx95 days,1,0,matched by normalized name
+heatwaveduration,1,"MAX(imported_heatwavestreak_tx95_days,HeatwaveStreak)",matched by normalized name
+imported heatseverity tx95,1,0,matched by normalized name
+heatwaveseverity,1,"MAX(0,(imported_tmax_c-35)//35)",matched by normalized name
+heatwaveaccumulation,1,heatwaveseverity*heatwave_on,matched by normalized name
+heatwaverecoveryrate,1,0.1,matched by normalized name
+heat recovery modifier,1,1,matched by normalized name
+heatwaverecovery,1,HeatwaveStress * heatwaverecoveryrate * heat_recovery_modifier,matched by normalized name
+imported p mm day,1,0,matched by normalized name
+ref rain p95 obsbaseline,1,35,matched by normalized name
+floodintensity,1,"MAX(0,(imported_p_mm_day-ref_rain_p95_obsbaseline)/MAX(ref_rain_p95_obsbaseline,0.0001))",matched by normalized name
+imported floodseverity combined,1,0,matched by normalized name
+floodseverity,1," MAX(imported_floodseverity_combined,floodintensity)",matched by normalized name
+imported floodtrigger any,1,0,matched by normalized name
+floodonset,1,floodseverity * flood_on * imported_floodtrigger_any,matched by normalized name
+floodrecoveryrate,1,0.05,matched by normalized name
+flood recovery modifier,1,1,matched by normalized name
+floodrecovery,1,FloodStress * floodrecoveryrate * flood_recovery_modifier,matched by normalized name
+imported compoundheatflood,1,0,matched by normalized name
+imported compoundseverity,1,0,matched by normalized name
+compoundstressmultiplier,1,1+(imported_compoundseverity*compound_on),matched by normalized name
+adjustedheatstress,1,HeatwaveStress*compoundstressmultiplier,matched by normalized name
+adjustedfloodstress,1,FloodStress*compoundstressmultiplier,matched by normalized name
+heat stress output,1;2;3,adjustedheatstress,matched by normalized name
+flood stress output,1;2;3,adjustedfloodstress,matched by normalized name
+compound stress output,1;2;3,imported_compoundseverity*compound_on,matched by normalized name
+imported tmean c,1,25,matched by normalized name
+imported tmin c,1,20,matched by normalized name
+imported td c,1,15,matched by normalized name
+imported rh percent,1,50,matched by normalized name
+imported dtr c,1,10,matched by normalized name
+imported hi c,1,32,matched by normalized name
+imported p 3day mm,1,0,matched by normalized name
+imported p 5day mm,1,0,matched by normalized name
+imported p 7day mm,1,0,matched by normalized name
+imported p 14day mm,1,0,matched by normalized name
+imported laggedrain 7d,1,0,matched by normalized name
+imported laggedrain 14d,1,0,matched by normalized name
+imported antecedentwetnessindex,1,0.5,matched by normalized name
+imported hotday 32c,1,0,matched by normalized name
+imported hotday 35c,1,0,matched by normalized name
+imported hotday 38c,1,0,matched by normalized name
+imported warmnight 20c,1,0,matched by normalized name
+imported heattrigger tx90,1,0,matched by normalized name
+imported heattrigger tx99,1,0,matched by normalized name
+imported heatwaveevent tx95 3day,1,0,matched by normalized name
+imported heatwaveevent\ntx95 5day,1,0,matched by normalized name
+imported heatwave cma strong,1,0,matched by normalized name
+imported heatwave cma extreme,1,0,matched by normalized name
+imported floodtrigger p95,1,0,matched by normalized name
+imported floodtrigger p99,1,0,matched by normalized name
+imported floodtrigger p3 95,1,0,matched by normalized name
+imported floodtrigger p5 95,1,0,matched by normalized name
+imported floodtrigger severe,1,0,matched by normalized name
+imported flooddurationproxy days,1,0,matched by normalized name
+imported floodseverity p95,1,0,matched by normalized name
+imported floodseverity p3,1,0,matched by normalized name
+ref baseline name,1,1,matched by normalized name
+HeatwaveStreak,1,0,matched by normalized name
+HeatwaveStress,1,0,matched by normalized name
+FloodStress,1,0,matched by normalized name
+isheatwaveactive,1,IF (heatwaveduration > 0) THEN 1 ELSE 0,matched by normalized name
+floodduration,1,imported_flooddurationproxy_days,matched by normalized name
+compoundactive,1,imported_compoundheatflood*heatwave_on*flood_on*compound_on,matched by normalized name
+display tmean c,1,imported_tmean_c,matched by normalized name
+display tmin c,1,imported_tmin_c,matched by normalized name
+display tmax c,1,imported_tmax_c,matched by normalized name
+display p mm day,1,imported_p_mm_day,matched by normalized name
+display p 3day mm,1,imported_p_3day_mm,matched by normalized name
+display p 5day mm,1,imported_p_5day_mm,matched by normalized name
+display heatseverity,1,heatwaveseverity,matched by normalized name
+display floodseverity,1,floodseverity,matched by normalized name
+display compoundseverity,1,imported_compoundseverity,matched by normalized name
+compound on,1,1,matched by normalized name
+floodingstressindex,1;2;3;7;8,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",matched by normalized name
+compoundhazardstressindex,1;2;3;8," MIN(1, MAX(0, compound_stress_output))",matched by normalized name
+heatwavestressindex,1;2;3;5;7;8,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",matched by normalized name
+referencefloodstress,1;2;3,1,matched by normalized name
+referenceheatstress,1;2;3,1,matched by normalized name
+monthlyfloodingstressindex,1,"SMTH1(floodingstressindex, dayspermonth)",matched by normalized name
+dayspermonth,1;3;4;5;7,30.4375,matched by normalized name
+monthindex,1,1 + (TIME - 1)/dayspermonth,matched by normalized name
+monthlyheatwavestressindex,1,"SMTH1(heatwavestressindex, dayspermonth)",matched by normalized name
+monthlycompoundhazardstressindex,1,"SMTH1(compoundhazardstressindex, dayspermonth)",matched by normalized name
+recoverysupportinput,,"MIN(1, MAX(0, fundingadequacyindex + earlywarningresponsesupport))",old-only; not automatically transferred
+climateinfrastructureshock,,"MIN(1, MAX(0, MAX(floodingstressindex, compoundhazardstressindex)))",old-only; not automatically transferred
+roadbridgehazardpressure,,"MIN(1, MAX(0, climateinfrastructureshock))",old-only; not automatically transferred
+facilityhazardpressure,,"MIN(1, MAX(0, climateinfrastructureshock))",old-only; not automatically transferred
+waterhazardpressure,," MIN(1, MAX(0, climatewaterstress))",old-only; not automatically transferred
+coldchainhazardpressure,,"MIN(1, MAX(0, coldchainclimatestress))",old-only; not automatically transferred
+communicationshazardpressure,,"MIN(1, MAX(0, climateinfrastructureshock))",old-only; not automatically transferred
+roadbridgerecovery,,"MAX(0, (100-RoadBridgeIntegrity)*roadrepairrate*roadrepairmobilisation)",old-only; not automatically transferred
+roadbridgedamage,,"MAX(0, RoadBridgeIntegrity*roadbridgehazardpressure*roaddamagerate*roaddamagefraction*(1-earlywarninginfrastructureprotection))",old-only; not automatically transferred
+healthfacilityrecovery,,"MAX(0, (100-HealthFacilityStructuralIntegrity)*facilityrepairrate*facilityrepairmobilisation)",old-only; not automatically transferred
+healthfacilitydamage,,"MAX(0, HealthFacilityStructuralIntegrity*facilityhazardpressure*facilitydamagerate*facilitydamagefraction*(1-earlywarninginfrastructureprotection))",old-only; not automatically transferred
+cleanwaterrecovery,,"MAX(0, (100-CleanWaterAvailability)*waterrepairrate*waterrepairmobilisation)",old-only; not automatically transferred
+cleanwaterdisruption,,"MAX(0, CleanWaterAvailability*waterhazardpressure*waterdamagerate*waterdisruptionfraction*(1-earlywarninginfrastructureprotection))",old-only; not automatically transferred
+coldchainrecovery,,"MAX(0, (100-ColdChainIntegrity)*coldchainrepairrate*coldchainrepairmobilisation)",old-only; not automatically transferred
+coldchaindamage,,"MAX(0, ColdChainIntegrity*coldchainhazardpressure*coldchaindamagerate*coldchaindamagefraction*(1-earlywarninginfrastructureprotection))",old-only; not automatically transferred
+communicationsrecovery,,"MAX(0, (100-CommunicationsIntegrity)*communicationsrepairrate*communicationsre_pairmobilisation)",old-only; not automatically transferred
+communicationsdisruption,,"MAX(0, CommunicationsIntegrity*communicationshazardpressure*communicationsdamagerate*commsdisruptionfraction*(1-earlywarninginfrastructureprotection))",old-only; not automatically transferred
+roadrepairmobilisation,,"MIN(1, MAX(0, 0.2 + 0.5*recoverysupportinput + 0.2*roadnetworkbridgerepairsperformed + 0.1*constructionofvillagestickbridges))",old-only; not automatically transferred
+facilityrepairmobilisation,,"MIN(1, MAX(0, 0.2 + 0.5*recoverysupportinput + 0.2*newhealthfacilitiesconstructed + 0.1*adaptationstoschoolsitestoprovidehealthservices))",old-only; not automatically transferred
+waterrepairmobilisation,,"MIN(1, MAX(0, 0.2 + 0.4*recoverysupportinput + 0.2*buildingofboreholes + 0.2*waterinfrastructureprovision))",old-only; not automatically transferred
+coldchainrepairmobilisation,,"MIN(1, MAX(0, 0.2 + 0.5*recoverysupportinput + 0.3*coldchaininfrastructureprovision))",old-only; not automatically transferred
+communicationsre\npairmobilisation,,"MIN(1, MAX(0, 0.2 + 0.8*recoverysupportinput))",old-only; not automatically transferred
+roadnetworkbridgerepairsperformed,,recoverysupportinput,old-only; not automatically transferred
+constructionofvillagestickbridges,,0.2*recoverysupportinput,old-only; not automatically transferred
+buildingofboreholes,,0.2*recoverysupportinput,old-only; not automatically transferred
+waterinfrastructureprovision,,0.2*recoverysupportinput,old-only; not automatically transferred
+coldchaininfrastructureprovision,,0.2*recoverysupportinput,old-only; not automatically transferred
+newhealthfacilitiesconstructed,,0.1*recoverysupportinput,old-only; not automatically transferred
+adaptationstoschoolsitestoprovidehealthservices,,0.1*recoverysupportinput,old-only; not automatically transferred
+roadaccessibility,2;4,"MIN(1, MAX(0, RoadBridgeIntegrity/100))",matched by normalized name
+boattransportavailability,,0.5,old-only; not automatically transferred
+effectivetraveldistance,,"basetraveldistance/MAX(0.1, roadaccessibility + 0.5*boattransportavailability)",old-only; not automatically transferred
+abilitytoaccessfacility,2;7,"MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))",matched by normalized name
+clinicopeninghours,2;5,"MIN(1, MAX(0, (HealthFacilityStructuralIntegrity + CleanWaterAvailability + CommunicationsIntegrity)/300))",matched by normalized name
+medicinesdeliveriestofacilities,2,"MIN(1, MAX(0, (RoadBridgeIntegrity + ColdChainIntegrity + CommunicationsIntegrity)/300))",matched by normalized name
+infrastructureavai\nlabilityaccessindex,7,(abilitytoaccessfacility+clinicopeninghours+medicinesdeliveriestofacilities+ColdChainIntegrity/100+CleanWaterAvailability/100+CommunicationsIntegrity/100)/6,matched by normalized name
+infrastructureto\noperationsoutput,, infrastructureavai_labilityaccessindex,old-only; not automatically transferred
+infrastructuretopopulationoutput,,abilitytoaccessfacility,old-only; not automatically transferred
+travelimpedanceoutput,,effectivetraveldistance,old-only; not automatically transferred
+RoadBridgeIntegrity,2,100,matched by normalized name
+HealthFacilityStructuralIntegrity,2,100,matched by normalized name
+CleanWaterAvailability,2,100,matched by normalized name
+ColdChainIntegrity,2;4,100,matched by normalized name
+CommunicationsIntegrity,2,100,matched by normalized name
+roaddamagerate,,0.20/dayspermonth,old-only; not automatically transferred
+facilitydamagerate,,0.12/dayspermonth,old-only; not automatically transferred
+waterdamagerate,,0.18/dayspermonth,old-only; not automatically transferred
+coldchaindamagerate,,0.15/dayspermonth,old-only; not automatically transferred
+communicationsdamagerate,,0.10/dayspermonth,old-only; not automatically transferred
+roadrepairrate,,1/(roadrepairdelay*dayspermonth),old-only; not automatically transferred
+facilityrepairrate,,1/(facilityrepairdelay*dayspermonth),old-only; not automatically transferred
+waterrepairrate,,1/(waterrepairdelay*dayspermonth),old-only; not automatically transferred
+coldchainrepairrate,,1/(coldchainrepairdelay*dayspermonth),old-only; not automatically transferred
+communicationsrepairrate,,1/(communicationsrepairdelay*dayspermonth),old-only; not automatically transferred
+roadrepairdelay,,6,old-only; not automatically transferred
+facilityrepairdelay,,9,old-only; not automatically transferred
+waterrepairdelay,,6,old-only; not automatically transferred
+coldchainrepairdelay,,4,old-only; not automatically transferred
+communicationsrepairdelay,,4,old-only; not automatically transferred
+basetraveldistance,,10,old-only; not automatically transferred
+roaddamagefraction,,1,old-only; not automatically transferred
+facilitydamagefraction,,1,old-only; not automatically transferred
+waterdisruptionfraction,,1,old-only; not automatically transferred
+coldchaindamagefraction,,1,old-only; not automatically transferred
+commsdisruptionfraction,,1,old-only; not automatically transferred
+availablemobilisedfunding,3,0,matched by normalized name
+governmentfundingrelease,3,"MAX(0, mohrequestforassistance*emergencyfundingneed*fundingmobilisationcapacity/(fundingreleasedelay*dayspermonth))",matched by normalized name
+cdfundingrelease,3,"MAX(0, localneedsidentified*0.2*emergencyfundingneed/(fundingreleasedelay*dayspermonth))",matched by normalized name
+ngofundingrelease,3,"MAX(0, dmmuneedsassessmenttriggered*0.3*emergencyfundingneed/(fundingreleasedelay*dayspermonth))",matched by normalized name
+spendingonfacilityoperations,3,"MAX(0, 0.30*fundingadequacyindex*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",matched by normalized name
+spendingonoutreachsupport,3,"MAX(0, 0.20*availablemobilisedfunding*((fundingadequacyindex+resultsbasedfinancingsupport+transportoroutreachsupport)/3)/(fundingreleasedelay*dayspermonth))",matched by normalized name
+spendingonrepairs,3,"MAX(0, 0.20*localneedsidentified*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",matched by normalized name
+spendingoncommodities,3,"MAX(0, 0.25*fundingadequacyindex*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",matched by normalized name
+fundinglossordelay,3,"MAX(0, 0.05*availablemobilisedfunding/(fundingreleasedelay*dayspermonth))",matched by normalized name
+localneedsidentified,3,"MIN(1, MAX(0, climateeventpressure))",matched by normalized name
+dmmuneedsassessmenttriggered,3,localneedsidentified,matched by normalized name
+disasterdeclaration,3,dmmuneedsassessmenttriggered,matched by normalized name
+mohrequestforassistance,3,disasterdeclaration,matched by normalized name
+emergencyfundingneed,3,"baselineemergencyfundingneed * localneedsidentified * MIN(1, MAX(0, 0.8*climateeventpressure + 0.2*heatwavestressindex))",matched by normalized name
+fundingreleasedelay,3,2,matched by normalized name
+fundingmobilisationcapacity,3,1,matched by normalized name
+fundingadequacyindex,3;4;5,"IF emergencyfundingneed > 0 THEN MIN(1, availablemobilisedfunding/emergencyfundingneed) ELSE 1",matched by normalized name
+resultsbasedfinancingsupport,3,0.2,matched by normalized name
+transportoroutreachsupport,3,0.2,matched by normalized name
+ordersintransit,4,0,matched by normalized name
+drugstockatfacilitylevel,4,200,matched by normalized name
+equipmentstockatfacilitylevel,4,160,matched by normalized name
+viablevaccinedosesfacilitylevel,4,240,matched by normalized name
+expiredwastedcommodities,4,0,matched by normalized name
+commodityorderingrate,4,"MAX(0, (((monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement)/dayspermonth) + ordergap/(deliverydelay*dayspermonth))*procurementcapacity*fundingavailability*emergencybufferpolicy)",matched by normalized name
+drugdeliveryrate,4,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlydrugrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0",matched by normalized name
+equipmentdeliveryrate,4,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyequipmentrequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*(1-costofrelayingdrugsandequipment)) ELSE 0",matched by normalized name
+vaccinedeliveryrate,4,"IF (monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement) > 0 THEN MAX(0, (ordersintransit/(deliverydelay*dayspermonth))*(monthlyvaccinerequirement/(monthlydrugrequirement + monthlyequipmentrequirement + monthlyvaccinerequirement))*(1-supplydisruptionindex)*vaccineviabilityindex) ELSE 0",matched by normalized name
+druguseforservices,4,"MIN(monthlydrugrequirement, drugstockatfacilitylevel/deliverydelay)",matched by normalized name
+equipmentuseforservices,4,"MIN(monthlyequipmentrequirement, equipmentstockatfacilitylevel/deliverydelay)",matched by normalized name
+vaccineuseforimmunisation,4,"MIN(monthlyvaccinerequirement, viablevaccinedosesfacilitylevel/deliverydelay)",matched by normalized name
+drugexpirywastage,4,"MAX(0, 0.02*drugstockatfacilitylevel/deliverydelay)",matched by normalized name
+equipmentdamageorloss,4,"MAX(0, 0.01*equipmentstockatfacilitylevel/deliverydelay)",matched by normalized name
+vaccinewastage,4,"MAX(0, MIN(1, 0.03 + (1-vaccineviabilityindex))*viablevaccinedosesfacilitylevel/deliverydelay)",matched by normalized name
+targetdrugstock,4,200,matched by normalized name
+targetequipmentstock,4,160,matched by normalized name
+targetvaccinestock,4,240,matched by normalized name
+monthlydrugrequirement,4,100,matched by normalized name
+monthlyequipmentrequirement,4,80,matched by normalized name
+monthlyvaccinerequirement,4,120,matched by normalized name
+ordergap,4,"MAX(0, targetdrugstock + targetequipmentstock + targetvaccinestock - drugstockatfacilitylevel - equipmentstockatfacilitylevel - viablevaccinedosesfacilitylevel)",matched by normalized name
+deliverydelay,4,2,matched by normalized name
+procurementcapacity,4,1,matched by normalized name
+fundingavailability,4,"MIN(1, MAX(0, fundingadequacyindex))",matched by normalized name
+emergencybufferpolicy,4,1,matched by normalized name
+supplydisruptionindex,4,"MIN(1, MAX(0, 1-roadaccessibility))",matched by normalized name
+costofrelayingdrugsandequipment,4,"MIN(1, MAX(0, supplydisruptionindex))",matched by normalized name
+coldchaininfrast\nructureprovision,4,1,matched by normalized name
+coldchainintegrity 1,4,"MIN(1, MAX(0, coldchaininfrast_ructureprovision))",matched by normalized name
+vaccineviabilityindex,4;7,"MIN(1, MAX(0, ColdChainIntegrity/100))",matched by normalized name
+commodityavailabilityindex,4;7;8,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",matched by normalized name
+inventorycoverageratio,4,commodityavailabilityindex,matched by normalized name
+stockoutpressure,4,"MAX(0, 1-commodityavailabilityindex)",matched by normalized name
+patientperceiveddrugstock,4,"MAX(0, MIN(1, 1-stockoutpressure))",matched by normalized name
+availablehealthworkers,5,20,matched by normalized name
+accumulatedworkstress,5,0,matched by normalized name
+staffrecruitmentrate,5,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",matched by normalized name
+staffreturnrate,5,"MAX(0, (numberofhealthcareworkersatdistrictlevel - availablehealthworkers)*fundingstaffsupport/(staffadjustmenttime*dayspermonth))",matched by normalized name
+staffabsenteerate,5,"MAX(0, availablehealthworkers*(0.01 + 0.05*heatwave + 0.04*dehydration + 0.04*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",matched by normalized name
+staffattritionrate,5,"MAX(0, availablehealthworkers*(0.002 + 0.005*accumulatedworkstress)/(staffprocesscycle*dayspermonth))",matched by normalized name
+workstressaccumulationrate,5,"MAX(0, (0.4*workloadpressure + 0.3*heatwave + 0.3*riskofdehydration)*(1-accumulatedworkstress)/(workstressrecoverytime*dayspermonth))",matched by normalized name
+workstressrecoveryrate,5,"MAX(0, accumulatedworkstress/(workstressrecoverytime*dayspermonth))",matched by normalized name
+numberofhealthcareworkersatdistrictlevel,5,20,matched by normalized name
+healthfacilityattendancesallcause,5,"MAX(0,
+backgroundattendance
++ mchservicedemandfrompopulation
++ climateextraattendances
++ monthlycomplicationreturnvisits)",matched by normalized name
+heatwave,5,"MIN(1, MAX(0, heatwavestressindex))",matched by normalized name
+dehydration,5,riskofdehydration,matched by normalized name
+riskofdehydration,5,heatwave,matched by normalized name
+fundingstaffsupport,5,"MIN(1, MAX(0, fundingadequacyindex))",matched by normalized name
+healthworkerworkload,5,IF availablehealthworkers*healthworkerproductivity > 0 THEN healthfacilityattendancesallcause/(availablehealthworkers*healthworkerproductivity) ELSE 999,matched by normalized name
+workloadpressure,5,"MIN(1, healthworkerworkload/monthlyvisitsperworker)",matched by normalized name
+healthworkerproductivity,5;7;8,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",matched by normalized name
+effectiveconsultationcapacity,5,availablehealthworkers*healthworkerproductivity*clinicopeninghours*monthlyvisitsperworker,matched by normalized name
+waitingtimesatfacility,5;7,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",matched by normalized name
+absenteeismpressure,5,"MIN(1, staffabsenteerate/MAX(1, availablehealthworkers))",matched by normalized name
+patientperceivedhealthworkermotivation,5,"MAX(0, MIN(1, staffmotivationindex*healthworkerproductivity*(1-0.5*accumulatedworkstress)))",matched by normalized name
+staffmotivationindex,5,1,matched by normalized name
+workstressrecoverytime,5,3,matched by normalized name
+staffadjustmenttime,5,6,matched by normalized name
+staffprocesscycle,5,1,matched by normalized name
+monthlyvisitsperworker,5,60,matched by normalized name
+AdultsAbove45,,InitialAdultsAbove45,old-only; not automatically transferred
+GrowAbove45,,ReproductiveAgeAdults/DurationReprod,old-only; not automatically transferred
+DyingAbove45,,AdultsAbove45*Above45MortalityRate,old-only; not automatically transferred
+Above45MortalityRate,, IF UseProjectedInputs = 1 THEN Above45MortalityRateProjected ELSE Above45MortalityRateHistorical,old-only; not automatically transferred
+ReproductiveAgeAdults,6,InitialReproductiveAgeAdults,matched by normalized name
+GrowtoReproductiveAge,6,Children/DurationChildren,matched by normalized name
+DurationReprod,6,360,matched by normalized name
+ReprodAgeMortalityRate,6, IF UseProjectedInputs = 1 THEN ReprodAgeMortalityRateProjected ELSE ReprodAgeMortalityRateHistorical,matched by normalized name
+Children,6,InitialChildren,matched by normalized name
+DyingChildren,6,Children*ChildrenMortalityRate,matched by normalized name
+GrowToToddlers,,Infants/DurationInfant,old-only; not automatically transferred
+DurationToddlers,,48,old-only; not automatically transferred
+Infants,6;7,InitialInfants,matched by normalized name
+DyingInfants,6,Infants*InfantMortalityRate,matched by normalized name
+GrowToInfant,6,Neonates/DurationNeonate,matched by normalized name
+DurationInfant,6,11,matched by normalized name
+Neonates,6,InitialNeonates,matched by normalized name
+NeonatesBeingBorn,6, NumberOfNewlyPregnantWomen/dayspermonth,matched by normalized name
+DyingNeonates,6,Neonates*NeonateMortalityRate,matched by normalized name
+GeneralFertilityRate,6,TFT/DurationReprod,matched by normalized name
+NeonateMortalityRate,6, IF UseProjectedInputs = 1 THEN NeonateMortalityRateProjected ELSE NeonateMortalityRateHistorical,matched by normalized name
+FemaleReproductiveAdults,6,ReproductiveAgeAdults*FractionOfReproductiveAgeAdultsFemale,matched by normalized name
+FractionOfReproductiveAgeAdultsFemale,6,0.5,matched by normalized name
+NumberOfNewlyPregnantWomen,6;7,FemaleReproductiveAdults * GeneralFertilityRate,matched by normalized name
+Toddlers,7,InitialToddlers,matched by normalized name
+DyingToddlers,,Toddlers*ToddlersMortalityRate,old-only; not automatically transferred
+GrowToChildren,,Toddlers/DurationToddlers,old-only; not automatically transferred
+DurationChildren,,120,old-only; not automatically transferred
+DurationNeonate,,1,old-only; not automatically transferred
+InfantMortalityRate,, IF UseProjectedInputs = 1 THEN InfantMortalityRateProjected ELSE InfantMortalityRateHistorical,old-only; not automatically transferred
+ToddlersMortalityRate,, IF UseProjectedInputs = 1 THEN ToddlersMortalityRateProjected ELSE ToddlersMortalityRateHistorical,old-only; not automatically transferred
+ChildrenMortalityRate,, IF UseProjectedInputs = 1 THEN ChildrenMortalityRateProjected ELSE ChildrenMortalityRateHistorical,old-only; not automatically transferred
+DyingReprodAge,,ReproductiveAgeAdults*ReprodAgeMortalityRate,old-only; not automatically transferred
+TFTHistorical,,5.2,old-only; not automatically transferred
+TFTProjected,,5.2,old-only; not automatically transferred
+NeonateMortalityRateProjected,,0.0171461588,old-only; not automatically transferred
+InfantMortalityRateHistorical,,0.0035029954,old-only; not automatically transferred
+ChildrenMortalityRateHistorical,,0.0000833333,old-only; not automatically transferred
+UseProjectedInputs,,IF TIME < 540 THEN 0 ELSE 1,old-only; not automatically transferred
+TFT,6,IF UseProjectedInputs = 1 THEN TFTProjected ELSE TFTHistorical,matched by normalized name
+NeonateMortalityRateHistorical,, 0.0171461588,old-only; not automatically transferred
+InfantMortalityRateProjected,,0.0035029954,old-only; not automatically transferred
+ToddlersMortalityRateHistorical,,0.0002831657,old-only; not automatically transferred
+ToddlersMortalityRateProjected,,0.0002831657,old-only; not automatically transferred
+ChildrenMortalityRateProjected,,0.0000833333,old-only; not automatically transferred
+ReprodAgeMortalityRateHistorical,,0.0001666667,old-only; not automatically transferred
+ReprodAgeMortalityRateProjected,,0.0001666667,old-only; not automatically transferred
+Above45MortalityRateHistorical,,0.0039263435,old-only; not automatically transferred
+Above45MortalityRateProjected,7,0.0039263435,matched by normalized name
+InitialNeonates,,100,old-only; not automatically transferred
+InitialInfants,,50,old-only; not automatically transferred
+InitialToddlers,,1000,old-only; not automatically transferred
+InitialChildren,,1500,old-only; not automatically transferred
+InitialReproductiveAgeAdults,,2500,old-only; not automatically transferred
+InitialAdultsAbove45,,3000,old-only; not automatically transferred
+ObservedTotalPopulation,,InitialNeonates + InitialInfants + InitialToddlers + InitialChildren + InitialReproductiveAgeAdults + InitialAdultsAbove45,old-only; not automatically transferred
+TotalPopulation,7, ObservedTotalPopulation,matched by normalized name
+CalendarYear,,1981 + INT(TIME / 12),old-only; not automatically transferred
+PeriodSwitch,,IF TIME < 540 THEN 0 ELSE 1,old-only; not automatically transferred
+pregnantwomeninput,7,NumberOfNewlyPregnantWomen/dayspermonth,matched by normalized name
+timelinessofcareseeking,7,0.60,matched by normalized name
+willingnesstotravel,7,0.65,matched by normalized name
+healthfacilityoperationsinput,7,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",matched by normalized name
+perceivedimportanceofanctohouseholds,7,0.75,matched by normalized name
+attendanc1,7,pregnantwomeninput*anc1rate*ancserviceuptakeindex,matched by normalized name
+continuetoanc3,7,ANC1*anc3continuationrate*maternalserviceuptakeindex,matched by normalized name
+dropoutafteranc1,7,ANC1*anc1dropoutrate*(1-maternalserviceuptakeindex),matched by normalized name
+institutionaldeliveryflow,7,ANC3*facilitydeliveryrate*maternalserviceuptakeindex,matched by normalized name
+homedeliveryflow,7,ANC3*homedeliveryrate*(1-maternalserviceuptakeindex),matched by normalized name
+postnatalcareflow,7,InstitutionalDeliveries*pncrate*maternalserviceuptakeindex,matched by normalized name
+leavewithoutpnc,7,InstitutionalDeliveries*leavewithoutpncrate*(1-maternalserviceuptakeindex),matched by normalized name
+completepnc,7,PNC*pnccompletionrate,matched by normalized name
+ancserviceuptakeindex,7,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.15*willingnesstotravel)+(0.20*perceivedimportanceofanctohouseholds)+(0.15*healthfacilityoperationsinput)))",matched by normalized name
+maternalserviceuptakeindex,7,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex)+(0.50*healthfacilityoperationsinput)))",matched by normalized name
+homedeliveries,7,homedeliveryflow,matched by normalized name
+anc1rate,7,1,matched by normalized name
+anc3continuationrate,7,anc3continuationratemonthly/dayspermonth,matched by normalized name
+anc1dropoutrate,7,0.007/dayspermonth,matched by normalized name
+facilitydeliveryrate,7,facilitydeliveryratemonthly/dayspermonth,matched by normalized name
+homedeliveryrate,7,0.019/dayspermonth,matched by normalized name
+pncrate,7,pncratemonthly/dayspermonth,matched by normalized name
+leavewithoutpncrate,7, 0.009/dayspermonth,matched by normalized name
+pnccompletionrate,7, 0.10/dayspermonth,matched by normalized name
+ANC1,7,1074,matched by normalized name
+ANC3,7,2406,matched by normalized name
+InstitutionalDeliveries,7,1627,matched by normalized name
+PNC,7,0,matched by normalized name
+FullyImmunizedUnder1,7,791,matched by normalized name
+immunizedbefore1,7,vaccinationattendance*under1completionrate*viablevaccinedoses,matched by normalized name
+agingoutofunder1,7,FullyImmunizedUnder1/(under1retentiontime*dayspermonth),matched by normalized name
+FullyImmunizedUnder2,7,692,matched by normalized name
+agingoutofunder2,7,FullyImmunizedUnder2/(under2retentiontime*dayspermonth),matched by normalized name
+immunizedbefore2,7,toddlercohortinput*under2completionrate*immunisationserviceuptakeindex*viablevaccinedoses,matched by normalized name
+infantcohortinput,7,Infants/dayspermonth,matched by normalized name
+toddlercohortinput,7,Toddlers/dayspermonth,matched by normalized name
+availabilityofoutr\neachhealthservices,7,0.70,matched by normalized name
+perceivedimportanceofv\naccinationtohouseholds,7,0.75,matched by normalized name
+immunisationserviceuptakeindex,7,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.20*availabilityofoutr_eachhealthservices)+(0.20*perceivedimportanceofv_accinationtohouseholds)+(0.15*healthfacilityoperationsinput)))",matched by normalized name
+vaccinationattendance,7,"infantcohortinput*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex)+(0.20*MIN(1,postnatalcareflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))+(0.15*MIN(1,institutionaldeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))-(0.10*MIN(1,homedeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))))",matched by normalized name
+dtp3coverage,7,"MIN(1,MAX(0,immunizedbefore1/MAX(1,infantcohortinput)))",matched by normalized name
+averagemonthlycoverage,7,"MIN(1,MAX(0,(maternalserviceuptakeindex+ancserviceuptakeindex+immunisationserviceuptakeindex)/3))",matched by normalized name
+totalimmunisationcoverage,7,"MIN(1,MAX(0,(immunizedbefore1+immunizedbefore2)/MAX(1,infantcohortinput+toddlercohortinput)))",matched by normalized name
+under1completionrate,7,under1completionratemonthly,matched by normalized name
+under2completionrate,7,under2completionratemonthly,matched by normalized name
+under1retentiontime,7,12,matched by normalized name
+under2retentiontime,7,12,matched by normalized name
+viablevaccinedoses,7,"MIN(1, MAX(0, vaccineviabilityindex))",matched by normalized name
+healthfacilityoperationalreadiness,7,0,matched by normalized name
+climatewaterstress,,"MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))",old-only; not automatically transferred
+coldchainclimatestress,,"MIN(1, MAX(0, MAX(heatwavestressindex, compoundhazardstressindex)))",old-only; not automatically transferred
+climateeventpressure,3,"MIN(1, MAX(0, MAX(floodingstressindex, compoundhazardstressindex)))",matched by normalized name
+baselineemergencyfundingneed,3,100000,matched by normalized name
+abilitytoaccessfacility 1,7," MIN(1, MAX(0, abilitytoaccessfacility))",matched by normalized name
+facilitydeliveryratemonthly,7,0.06,matched by normalized name
+pncratemonthly,7,0.08,matched by normalized name
+under1completionratemonthly,7,0.60,matched by normalized name
+under2completionratemonthly,7,0.50,matched by normalized name
+monthlyANC1attendance,7,attendanc1*dayspermonth,matched by normalized name
+monthlyfacilitydeliveries,7,institutionaldeliveryflow*dayspermonth,matched by normalized name
+monthlyPNCattendance,7,postnatalcareflow*dayspermonth,matched by normalized name
+monthlyunder1immunised,7,immunizedbefore1*dayspermonth,matched by normalized name
+monthlyunder2immunised,7,immunizedbefore2*dayspermonth,matched by normalized name
+mchservicecontinuitylevel,7,"MIN(1, MAX(0, (healthfacilityoperationsinput + ancserviceuptakeindex + maternalserviceuptakeindex + immunisationserviceuptakeindex)/4))",matched by normalized name
+climatehazardpressure,7," MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))",matched by normalized name
+mchservicedisruptionlevel,7,"MIN(1, MAX(0, 1-mchservicecontinuitylevel))",matched by normalized name
+smoothedclimatehazardpressure,7,"SMTH1(climatehazardpressure, 30)",matched by normalized name
+normalperformancelevel,7,1,matched by normalized name
+acceptableperformancelevel,7,0.7,matched by normalized name
+lowperformancelevel,7,0.4,matched by normalized name
+earlywarningon,8,1,matched by normalized name
+heatwarningthreshold,8,0.5,matched by normalized name
+floodwarningthreshold,8,0.5,matched by normalized name
+compoundwarningthreshold,8,0.4,matched by normalized name
+generalwarningthreshold,8,0.5,matched by normalized name
+heatwarningtrigger,8,IF earlywarningon = 1 THEN IF heatwavestressindex >= heatwarningthreshold THEN 1 ELSE 0 ELSE 0,matched by normalized name
+floodwarningtrigger,8,IF earlywarningon = 1 THEN IF floodingstressindex >= floodwarningthreshold THEN 1 ELSE 0 ELSE 0,matched by normalized name
+compoundwarningtrigger,8,IF earlywarningon = 1 THEN IF compoundhazardstressindex >= compoundwarningthreshold THEN 1 ELSE 0 ELSE 0,matched by normalized name
+earlywarningtrigger,8,IF earlywarningon = 1 THEN IF earlywarningclass >= 3 THEN 1 ELSE 0 ELSE 0,matched by normalized name
+EarlyWarningPreparednessLevel,8,0,matched by normalized name
+preparednessbuild,8,earlywarningtrigger * (1 - EarlyWarningPreparednessLevel) / warningbuildtime,matched by normalized name
+warningbuildtime,8,7,matched by normalized name
+preparednessdecay,8,(1-earlywarningtrigger)*EarlyWarningPreparednessLevel/warningdecaytime,matched by normalized name
+warningdecaytime,8,30,matched by normalized name
+earlywarningeffectiveness,8,0.4,matched by normalized name
+earlywarninginfrastructureprotection,2;8,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",matched by normalized name
+earlywarningresponsesupport,8,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",matched by normalized name
+earlywarningcommoditysupport,8,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",matched by normalized name
+earlywarningstaffreadinesssupport,8,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness)",matched by normalized name
+earlywarningservicesupport,7;8,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",matched by normalized name
+effectivecommodityavailabilityindex,7;8,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",matched by normalized name
+effectivehealthworkerproductivity,7;8,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",matched by normalized name
+smoothedwarningindex,8,"SMTH1(climatewarningindex, warningmemorytime)",matched by normalized name
+climatewarningindex,8,"MAX(heatwavestressindex, MAX(floodingstressindex, compoundhazardstressindex))",matched by normalized name
+earlywarningclass,8,IF smoothedwarningindex < 0.25 THEN 1 ELSE IF smoothedwarningindex < 0.5 THEN 2 ELSE IF smoothedwarningindex < 0.75 THEN 3 ELSE 4,matched by normalized name
+warningclassresponsemultiplier,8,IF earlywarningclass = 1 THEN 0 ELSE IF earlywarningclass = 2 THEN 0.25 ELSE IF earlywarningclass = 3 THEN 0.75 ELSE 1,matched by normalized name
+warningmemorytime,8,14,matched by normalized name
+mchservicecontinuitypercent,7,100* mchservicecontinuitylevel,matched by normalized name
+mchservicedisruptionpercent,7,100*mchservicedisruptionlevel,matched by normalized name
+heatwavewarningsignal,8, heatwavestressindex,matched by normalized name
+floodwarningsignal,8, floodingstressindex,matched by normalized name
+compoundwarningsignal,8, compoundhazardstressindex,matched by normalized name
+watchminorlevel,8,0.25,matched by normalized name
+warningmajorlevel,8,0.5,matched by normalized name
+severeextremelevel,8,0.75,matched by normalized name
+baselinepopulation,7,ObservedTotalPopulation,matched by normalized name
+baselineallcauseattendance,5;7,800,matched by normalized name
+monthlyvaccinationattendance,7,vaccinationattendance * dayspermonth,matched by normalized name
+scheduledmchattendance,7,"monthlyANC1attendance
++ monthlyfacilitydeliveries
++ monthlyPNCattendance
++ monthlyvaccinationattendance",matched by normalized name
+climatehealthpressure,7,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",matched by normalized name
+backgroundattendance,5;7,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",matched by normalized name
+climatevisitperpersonmonth,7,0.02,matched by normalized name
+climateextraattendances,5;7,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,matched by normalized name
+homedeliverycomplicationrate,7,0.10,matched by normalized name
+maternalcomplicationattendances,7,homedeliveryflow * dayspermonth * homedeliverycomplicationrate * (1 + climatehealthpressure),matched by normalized name
+serviceaccessindex,7,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_1
++ 0.3*willingnesstotravel
++ 0.2*healthfacilityoperationsinput))",matched by normalized name
+initialscheduledmchattendance,5;7,100,matched by normalized name
+baselinenonmchattendance,5,"MAX(0, baselineallcauseattendance - initialscheduledmchattendance)",matched by normalized name
+delayedscheduledmchattendance,7,"DELAY(scheduledmchattendance, dayspermonth, initialscheduledmchattendance)",matched by normalized name
+Input,7,scheduledmchattendance,matched by normalized name
+Delay time,7,dayspermonth,matched by normalized name
+Initial value,7,initialscheduledmchattendance,matched by normalized name
+delayedmaternalcomplicationattendances,7,"DELAY(maternalcomplicationattendances, 2*dayspermonth, 0)",matched by normalized name
+mchservicedemandfrompopulation,5;7,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",matched by normalized name
+monthlycomplicationreturnvisits,5;7,0,matched by normalized name
+anc3continuationratemonthly,7,0.08,matched by normalized name

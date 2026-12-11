@@ -1,0 +1,5 @@
+facility_key,district,facility,status,registry_name,registry_id,source
+SEN_LUI,Senanga,Lui Wanyau Health Post,unique name and district candidate,Lui-Wanyau Health Post,ZHFR-03236-3,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M05_FINAL_DATA\PUBLIC_SOURCE_CACHE\registry.csv
+SEN_MUM,Senanga,Mumbula Health Post,unique name and district candidate,Mumbula Health Post,ZHFR-01310-1,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M05_FINAL_DATA\PUBLIC_SOURCE_CACHE\registry.csv
+SIN_KAF,Sinazongwe,Kafwambila Rural Health Centre,unique name and district candidate,Kafwambila Rural Health Centre,ZHFR-01029-0,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M05_FINAL_DATA\PUBLIC_SOURCE_CACHE\registry.csv
+SIN_SIM,Sinazongwe,Sinamalima Rural Health Centre,unique name and district candidate,Sinamalima Rural Health Centre,ZHFR-01125-4,D:\SDM_Final_Model\Climate_Data\All_Module_Data\REACH_ZAMBIA_DATA_PIPELINE\outputs\M05_FINAL_DATA\PUBLIC_SOURCE_CACHE\registry.csv

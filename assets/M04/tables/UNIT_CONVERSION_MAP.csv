@@ -1,0 +1,21 @@
+variable,original_unit,unit,divide_display_by
+dayspermonth,Days/Month,Days/Month,1
+ColdChainIntegrity,percent,percent,1
+ordersintransit,CommodityUnits,CommodityUnits,1
+drugstockatfacilitylevel,CommodityUnits,CommodityUnits,1
+equipmentstockatfacilitylevel,CommodityUnits,CommodityUnits,1
+viablevaccinedosesfacilitylevel,CommodityUnits,CommodityUnits,1
+expiredwastedcommodities,CommodityUnits,CommodityUnits,1
+targetdrugstock,CommodityUnits,CommodityUnits,1
+targetequipmentstock,CommodityUnits,CommodityUnits,1
+targetvaccinestock,CommodityUnits,CommodityUnits,1
+monthlydrugrequirement,CommodityUnits/Months,CommodityUnits/Months,1
+monthlyequipmentrequirement,CommodityUnits/Months,CommodityUnits/Months,1
+monthlyvaccinerequirement,CommodityUnits/Months,CommodityUnits/Months,1
+deliverydelay,Days,days (daily diagnostic only),1
+procurementcapacity,dmnl,%,100
+emergencybufferpolicy,dmnl,dimensionless policy multiplier,1
+coldchaininfrast\nructureprovision,dmnl,%,100
+RoadBridgeIntegrity,%,%,1
+emergencyfundingneed,ZMW,ZMW,1
+availablemobilisedfunding,ZMW,ZMW,1

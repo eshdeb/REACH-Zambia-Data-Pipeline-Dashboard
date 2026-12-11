@@ -1,0 +1,9 @@
+district,threshold,flood_days,heat_days,coincident_days,original_compound_nonzero,role
+Senanga,0.0,15668,15553,15553,0,DIAGNOSTIC; not an approved compound driver
+Senanga,0.25,934,745,35,0,DIAGNOSTIC; not an approved compound driver
+Senanga,0.5,282,332,18,0,DIAGNOSTIC; not an approved compound driver
+Senanga,1.0,56,119,0,0,DIAGNOSTIC; not an approved compound driver
+Sinazongwe,0.0,15693,15256,15256,0,DIAGNOSTIC; not an approved compound driver
+Sinazongwe,0.25,578,662,2,0,DIAGNOSTIC; not an approved compound driver
+Sinazongwe,0.5,176,355,0,0,DIAGNOSTIC; not an approved compound driver
+Sinazongwe,1.0,22,129,0,0,DIAGNOSTIC; not an approved compound driver

@@ -1,0 +1,11 @@
+issue,original_model,proposed_review_NOT_APPLIED
+Time base,"Original Months, dt 0.25; ordering and deliveries divide by dayspermonth while use/waste do not",Use daily time base consistently at integration; no edits applied
+Delivery delay,2 Days declared but multiplied by dayspermonth for deliveries,"Define actual lead time in days; diagnostic central 30.4375 days, not an observation"
+Commodity scope,"Generic commodities combine doses, ampoules and devices","Tracers only; separate classes, equipment proxy is disposable syringes, not durable equipment"
+Inventory gap,Pooled deficit omits outstanding pipeline and cross-category substitution,Diagnostic uses item-class inventory position and separate pipelines
+Road disruption,"RoadBridgeIntegrity undefined locally; disruption also copied to transport-cost factor, squaring road accessibility for drugs/equipment",Explicit road interface; diagnostic uses one road throughput factor
+Funding,emergencyfundingneed and availablemobilisedfunding undefined locally,"Use M03 emergency stock ratio as proxy only, not observed commodity budget"
+Cold chain,ColdChainIntegrity is a fixed stock with no flows; provision converter not connected to vaccine viability,Link M02 cold chain at integration; diagnostic treats it as exogenous
+Loss,Embedded 0.02/0.01/0.03 coefficients lack calibration; vaccine viability is applied at delivery and wastage,Diagnostic uses tracer planning wastage once plus separate cold-chain loss assumption
+Availability,Equal-weight target attainment is not true stockout prevalence or patient perception,Report target attainment and service fill separately
+Emergency buffer,"Multiplier on ordering, not target stock",Diagnostic applies buffer to stock target; separate proposed interpretation

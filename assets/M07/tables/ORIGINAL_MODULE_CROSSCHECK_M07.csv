@@ -1,0 +1,218 @@
+module,latest_variable,type,latest_equation,latest_units,old_matching_variable,old_equation,comparison,equation_text_identical
+7,floodingstressindex,aux,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",dmnl,floodingstressindex,"MIN(1, MAX(0, flood_stress_output/referencefloodstress))",exact normalised name; equation comparison,True
+7,heatwavestressindex,aux,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",dmnl,heatwavestressindex,"MIN(1, MAX(0, heat_stress_output/referenceheatstress))",exact normalised name; equation comparison,True
+7,dayspermonth,aux,30.4375,Days/Month,dayspermonth,30.4375,exact normalised name; equation comparison,True
+7,abilitytoaccessfacility,aux,"MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))",dimensionless,abilitytoaccessfacility,"MIN(1, MAX(0, ((roadaccessibility + boattransportavailability + HealthFacilityStructuralIntegrity/100 + CommunicationsIntegrity/100)/4)*MIN(1, basetraveldistance/MAX(0.1, effectivetraveldistance))))",exact normalised name; equation comparison,True
+7,infrastructureavai\nlabilityaccessindex,aux,(abilitytoaccessfacility+clinicopeninghours+medicinesdeliveriestofacilities+ColdChainIntegrity/100+CleanWaterAvailability/100+CommunicationsIntegrity/100)/6,dimensionless,infrastructureavai\nlabilityaccessindex,(abilitytoaccessfacility+clinicopeninghours+medicinesdeliveriestofacilities+ColdChainIntegrity/100+CleanWaterAvailability/100+CommunicationsIntegrity/100)/6,exact normalised name; equation comparison,True
+7,vaccineviabilityindex,aux,"MIN(1, MAX(0, ColdChainIntegrity/100))",dmnl,vaccineviabilityindex,"MIN(1, MAX(0, ColdChainIntegrity/100))",exact normalised name; equation comparison,True
+7,commodityavailabilityindex,aux,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",dmnl,commodityavailabilityindex,"MIN(1, (MIN(1, drugstockatfacilitylevel/targetdrugstock) + MIN(1, equipmentstockatfacilitylevel/targetequipmentstock) + MIN(1, viablevaccinedosesfacilitylevel/targetvaccinestock))/3)",exact normalised name; equation comparison,True
+7,healthworkerproductivity,aux,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",dmnl,healthworkerproductivity,"MAX(0.1, MIN(1, staffmotivationindex*(1-0.4*accumulatedworkstress)*(1-0.3*dehydration)*(1-0.2*heatwave)))",exact normalised name; equation comparison,True
+7,waitingtimesatfacility,aux,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",dmnl,waitingtimesatfacility,"MIN(1, IF effectiveconsultationcapacity > 0 THEN MAX(0, (healthfacilityattendancesallcause/effectiveconsultationcapacity)*(1+workloadpressure)/3) ELSE 1)",exact normalised name; equation comparison,True
+7,Infants,stock,InitialInfants,People,Infants,InitialInfants,exact normalised name; equation comparison,True
+7,NumberOfNewlyPregnantWomen,aux,FemaleReproductiveAdults * GeneralFertilityRate,People/Month,NumberOfNewlyPregnantWomen,FemaleReproductiveAdults * GeneralFertilityRate,exact normalised name; equation comparison,True
+7,Toddlers,stock,InitialToddlers,People,Toddlers,InitialToddlers,exact normalised name; equation comparison,True
+7,Above45MortalityRateProjected,aux,0.0039263435,,Above45MortalityRateProjected,0.0039263435,exact normalised name; equation comparison,True
+7,TotalPopulation,aux, ObservedTotalPopulation,People,TotalPopulation, ObservedTotalPopulation,exact normalised name; equation comparison,True
+7,pregnantwomeninput,aux,NumberOfNewlyPregnantWomen/dayspermonth,People/Days,pregnantwomeninput,NumberOfNewlyPregnantWomen/dayspermonth,exact normalised name; equation comparison,True
+7,timelinessofcareseeking,aux,0.60,dmnl,timelinessofcareseeking,0.60,exact normalised name; equation comparison,True
+7,willingnesstotravel,aux,0.65,dmnl,willingnesstotravel,0.65,exact normalised name; equation comparison,True
+7,healthfacilityoperationsinput,aux,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",dmnl,healthfacilityoperationsinput,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",exact normalised name; equation comparison,True
+7,perceivedimportanceofanctohouseholds,aux,0.75,dmnl,perceivedimportanceofanctohouseholds,0.75,exact normalised name; equation comparison,True
+7,attendanc1,flow,pregnantwomeninput*anc1rate*ancserviceuptakeindex,People/Month,attendanc1,pregnantwomeninput*anc1rate*ancserviceuptakeindex,exact normalised name; equation comparison,True
+7,continuetoanc3,flow,ANC1*anc3continuationrate*maternalserviceuptakeindex,People/Month,continuetoanc3,ANC1*anc3continuationrate*maternalserviceuptakeindex,exact normalised name; equation comparison,True
+7,dropoutafteranc1,flow,ANC1*anc1dropoutrate*(1-maternalserviceuptakeindex),People/Month,dropoutafteranc1,ANC1*anc1dropoutrate*(1-maternalserviceuptakeindex),exact normalised name; equation comparison,True
+7,institutionaldeliveryflow,flow,ANC3*facilitydeliveryrate*maternalserviceuptakeindex,People/Month,institutionaldeliveryflow,ANC3*facilitydeliveryrate*maternalserviceuptakeindex,exact normalised name; equation comparison,True
+7,homedeliveryflow,flow,ANC3*homedeliveryrate*(1-maternalserviceuptakeindex),People/Month,homedeliveryflow,ANC3*homedeliveryrate*(1-maternalserviceuptakeindex),exact normalised name; equation comparison,True
+7,postnatalcareflow,flow,InstitutionalDeliveries*pncrate*maternalserviceuptakeindex,People/Month,postnatalcareflow,InstitutionalDeliveries*pncrate*maternalserviceuptakeindex,exact normalised name; equation comparison,True
+7,leavewithoutpnc,flow,InstitutionalDeliveries*leavewithoutpncrate*(1-maternalserviceuptakeindex),People/Month,leavewithoutpnc,InstitutionalDeliveries*leavewithoutpncrate*(1-maternalserviceuptakeindex),exact normalised name; equation comparison,True
+7,completepnc,flow,PNC*pnccompletionrate,People/Month,completepnc,PNC*pnccompletionrate,exact normalised name; equation comparison,True
+7,ancserviceuptakeindex,aux,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.15*willingnesstotravel)+(0.20*perceivedimportanceofanctohouseholds)+(0.15*healthfacilityoperationsinput)))",dmnl,ancserviceuptakeindex,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.15*willingnesstotravel)+(0.20*perceivedimportanceofanctohouseholds)+(0.15*healthfacilityoperationsinput)))",exact normalised name; equation comparison,True
+7,maternalserviceuptakeindex,aux,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex)+(0.50*healthfacilityoperationsinput)))",dmnl,maternalserviceuptakeindex,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex)+(0.50*healthfacilityoperationsinput)))",exact normalised name; equation comparison,True
+7,homedeliveries,aux,homedeliveryflow,people/month,homedeliveries,homedeliveryflow,exact normalised name; equation comparison,True
+7,anc1rate,aux,1,dmnl,anc1rate,1,exact normalised name; equation comparison,True
+7,anc3continuationrate,aux,anc3continuationratemonthly/dayspermonth,1/Days,anc3continuationrate,anc3continuationratemonthly/dayspermonth,exact normalised name; equation comparison,True
+7,anc1dropoutrate,aux,0.007/dayspermonth,1/Days,anc1dropoutrate,0.007/dayspermonth,exact normalised name; equation comparison,True
+7,facilitydeliveryrate,aux,facilitydeliveryratemonthly/dayspermonth,1/Days,facilitydeliveryrate,facilitydeliveryratemonthly/dayspermonth,exact normalised name; equation comparison,True
+7,homedeliveryrate,aux,0.019/dayspermonth,1/Days,homedeliveryrate,0.019/dayspermonth,exact normalised name; equation comparison,True
+7,pncrate,aux,pncratemonthly/dayspermonth,1/Days,pncrate,pncratemonthly/dayspermonth,exact normalised name; equation comparison,True
+7,leavewithoutpncrate,aux, 0.009/dayspermonth,1/Days,leavewithoutpncrate, 0.009/dayspermonth,exact normalised name; equation comparison,True
+7,pnccompletionrate,aux, 0.10/dayspermonth,1/Days,pnccompletionrate, 0.10/dayspermonth,exact normalised name; equation comparison,True
+7,ANC1,stock,1074,people,ANC1,1074,exact normalised name; equation comparison,True
+7,ANC3,stock,2406,people,ANC3,2406,exact normalised name; equation comparison,True
+7,InstitutionalDeliveries,stock,1627,people,InstitutionalDeliveries,1627,exact normalised name; equation comparison,True
+7,PNC,stock,0,people,PNC,0,exact normalised name; equation comparison,True
+7,FullyImmunizedUnder1,stock,791,people,FullyImmunizedUnder1,791,exact normalised name; equation comparison,True
+7,immunizedbefore1,flow,vaccinationattendance*under1completionrate*viablevaccinedoses,People/Month,immunizedbefore1,vaccinationattendance*under1completionrate*viablevaccinedoses,exact normalised name; equation comparison,True
+7,agingoutofunder1,flow,FullyImmunizedUnder1/(under1retentiontime*dayspermonth),People/Month,agingoutofunder1,FullyImmunizedUnder1/(under1retentiontime*dayspermonth),exact normalised name; equation comparison,True
+7,FullyImmunizedUnder2,stock,692,people,FullyImmunizedUnder2,692,exact normalised name; equation comparison,True
+7,agingoutofunder2,flow,FullyImmunizedUnder2/(under2retentiontime*dayspermonth),People/Month,agingoutofunder2,FullyImmunizedUnder2/(under2retentiontime*dayspermonth),exact normalised name; equation comparison,True
+7,immunizedbefore2,flow,toddlercohortinput*under2completionrate*immunisationserviceuptakeindex*viablevaccinedoses,People/Month,immunizedbefore2,toddlercohortinput*under2completionrate*immunisationserviceuptakeindex*viablevaccinedoses,exact normalised name; equation comparison,True
+7,infantcohortinput,aux,Infants/dayspermonth,People/Days,infantcohortinput,Infants/dayspermonth,exact normalised name; equation comparison,True
+7,toddlercohortinput,aux,Toddlers/dayspermonth,People/Days,toddlercohortinput,Toddlers/dayspermonth,exact normalised name; equation comparison,True
+7,availabilityofoutr\neachhealthservices,aux,0.70,dmnl,availabilityofoutr\neachhealthservices,0.70,exact normalised name; equation comparison,True
+7,perceivedimportanceofv\naccinationtohouseholds,aux,0.75,dmnl,perceivedimportanceofv\naccinationtohouseholds,0.75,exact normalised name; equation comparison,True
+7,immunisationserviceuptakeindex,aux,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.20*availabilityofoutr_eachhealthservices)+(0.20*perceivedimportanceofv_accinationtohouseholds)+(0.15*healthfacilityoperationsinput)))",dmnl,immunisationserviceuptakeindex,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_1)+(0.20*timelinessofcareseeking)+(0.20*availabilityofoutr_eachhealthservices)+(0.20*perceivedimportanceofv_accinationtohouseholds)+(0.15*healthfacilityoperationsinput)))",exact normalised name; equation comparison,True
+7,vaccinationattendance,aux,"infantcohortinput*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex)+(0.20*MIN(1,postnatalcareflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))+(0.15*MIN(1,institutionaldeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))-(0.10*MIN(1,homedeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))))",People/Days,vaccinationattendance,"infantcohortinput*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex)+(0.20*MIN(1,postnatalcareflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))+(0.15*MIN(1,institutionaldeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))-(0.10*MIN(1,homedeliveryflow/MAX(1,institutionaldeliveryflow+homedeliveryflow)))))",exact normalised name; equation comparison,True
+7,dtp3coverage,aux,"MIN(1,MAX(0,immunizedbefore1/MAX(1,infantcohortinput)))",dmnl,dtp3coverage,"MIN(1,MAX(0,immunizedbefore1/MAX(1,infantcohortinput)))",exact normalised name; equation comparison,True
+7,averagemonthlycoverage,aux,"MIN(1,MAX(0,(maternalserviceuptakeindex+ancserviceuptakeindex+immunisationserviceuptakeindex)/3))",dmnl,averagemonthlycoverage,"MIN(1,MAX(0,(maternalserviceuptakeindex+ancserviceuptakeindex+immunisationserviceuptakeindex)/3))",exact normalised name; equation comparison,True
+7,totalimmunisationcoverage,aux,"MIN(1,MAX(0,(immunizedbefore1+immunizedbefore2)/MAX(1,infantcohortinput+toddlercohortinput)))",dmnl,totalimmunisationcoverage,"MIN(1,MAX(0,(immunizedbefore1+immunizedbefore2)/MAX(1,infantcohortinput+toddlercohortinput)))",exact normalised name; equation comparison,True
+7,under1completionrate,aux,under1completionratemonthly,dmnl,under1completionrate,under1completionratemonthly,exact normalised name; equation comparison,True
+7,under2completionrate,aux,under2completionratemonthly,dmnl,under2completionrate,under2completionratemonthly,exact normalised name; equation comparison,True
+7,under1retentiontime,aux,12,Month,under1retentiontime,12,exact normalised name; equation comparison,True
+7,under2retentiontime,aux,12,Month,under2retentiontime,12,exact normalised name; equation comparison,True
+7,viablevaccinedoses,aux,"MIN(1, MAX(0, vaccineviabilityindex))",dmnl,viablevaccinedoses,"MIN(1, MAX(0, vaccineviabilityindex))",exact normalised name; equation comparison,True
+7,healthfacilityoperationalreadiness,aux,0,dmnl,healthfacilityoperationalreadiness,0,exact normalised name; equation comparison,True
+7,abilitytoaccessfacility 1,aux," MIN(1, MAX(0, abilitytoaccessfacility))",dmnl,abilitytoaccessfacility 1," MIN(1, MAX(0, abilitytoaccessfacility))",exact normalised name; equation comparison,True
+7,facilitydeliveryratemonthly,aux,0.06,1/Month,facilitydeliveryratemonthly,0.06,exact normalised name; equation comparison,True
+7,pncratemonthly,aux,0.08,1/Month,pncratemonthly,0.08,exact normalised name; equation comparison,True
+7,under1completionratemonthly,aux,0.60,dmnl,under1completionratemonthly,0.60,exact normalised name; equation comparison,True
+7,under2completionratemonthly,aux,0.50,dmnl,under2completionratemonthly,0.50,exact normalised name; equation comparison,True
+7,monthlyANC1attendance,aux,attendanc1*dayspermonth,People/Month,monthlyANC1attendance,attendanc1*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyfacilitydeliveries,aux,institutionaldeliveryflow*dayspermonth,People/Month,monthlyfacilitydeliveries,institutionaldeliveryflow*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyPNCattendance,aux,postnatalcareflow*dayspermonth,People/Month,monthlyPNCattendance,postnatalcareflow*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyunder1immunised,aux,immunizedbefore1*dayspermonth,People/Month,monthlyunder1immunised,immunizedbefore1*dayspermonth,exact normalised name; equation comparison,True
+7,monthlyunder2immunised,aux,immunizedbefore2*dayspermonth,People/Month,monthlyunder2immunised,immunizedbefore2*dayspermonth,exact normalised name; equation comparison,True
+7,mchservicecontinuitylevel,aux,"MIN(1, MAX(0, (healthfacilityoperationsinput + ancserviceuptakeindex + maternalserviceuptakeindex + immunisationserviceuptakeindex)/4))",dmnl,mchservicecontinuitylevel,"MIN(1, MAX(0, (healthfacilityoperationsinput + ancserviceuptakeindex + maternalserviceuptakeindex + immunisationserviceuptakeindex)/4))",exact normalised name; equation comparison,True
+7,climatehazardpressure,aux," MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))",dmnl,climatehazardpressure," MIN(1, MAX(0, MAX(floodingstressindex, MAX(heatwavestressindex, compoundhazardstressindex))))",exact normalised name; equation comparison,True
+7,mchservicedisruptionlevel,aux,"MIN(1, MAX(0, 1-mchservicecontinuitylevel))",dmnl,mchservicedisruptionlevel,"MIN(1, MAX(0, 1-mchservicecontinuitylevel))",exact normalised name; equation comparison,True
+7,smoothedclimatehazardpressure,aux,"SMTH1(climatehazardpressure, 30)",dmnl,smoothedclimatehazardpressure,"SMTH1(climatehazardpressure, 30)",exact normalised name; equation comparison,True
+7,normalperformancelevel,aux,1,dmnl,normalperformancelevel,1,exact normalised name; equation comparison,True
+7,acceptableperformancelevel,aux,0.7,dmnl,acceptableperformancelevel,0.7,exact normalised name; equation comparison,True
+7,lowperformancelevel,aux,0.4,dmnl,lowperformancelevel,0.4,exact normalised name; equation comparison,True
+7,earlywarningservicesupport,aux,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",dmnl,earlywarningservicesupport,"MIN(0.5, EarlyWarningPreparednessLevel*earlywarningeffectiveness*warningclassresponsemultiplier)",exact normalised name; equation comparison,True
+7,effectivecommodityavailabilityindex,aux,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",dmnl,effectivecommodityavailabilityindex,"MIN(1, MAX(0, commodityavailabilityindex + earlywarningcommoditysupport))",exact normalised name; equation comparison,True
+7,effectivehealthworkerproductivity,aux,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",dmnl,effectivehealthworkerproductivity,"MIN(1, MAX(0, healthworkerproductivity + earlywarningstaffreadinesssupport))",exact normalised name; equation comparison,True
+7,mchservicecontinuitypercent,aux,100* mchservicecontinuitylevel,Percent,mchservicecontinuitypercent,100* mchservicecontinuitylevel,exact normalised name; equation comparison,True
+7,mchservicedisruptionpercent,aux,100*mchservicedisruptionlevel,Percent,mchservicedisruptionpercent,100*mchservicedisruptionlevel,exact normalised name; equation comparison,True
+7,baselinepopulation,aux,ObservedTotalPopulation,,baselinepopulation,ObservedTotalPopulation,exact normalised name; equation comparison,True
+7,baselineallcauseattendance,aux,800,,baselineallcauseattendance,800,exact normalised name; equation comparison,True
+7,monthlyvaccinationattendance,aux,vaccinationattendance * dayspermonth,,monthlyvaccinationattendance,vaccinationattendance * dayspermonth,exact normalised name; equation comparison,True
+7,scheduledmchattendance,aux,"monthlyANC1attendance
++ monthlyfacilitydeliveries
++ monthlyPNCattendance
++ monthlyvaccinationattendance",,scheduledmchattendance,"monthlyANC1attendance
++ monthlyfacilitydeliveries
++ monthlyPNCattendance
++ monthlyvaccinationattendance",exact normalised name; equation comparison,True
+7,climatehealthpressure,aux,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",,climatehealthpressure,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",exact normalised name; equation comparison,True
+7,backgroundattendance,aux,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",,backgroundattendance,"baselineallcauseattendance * (TotalPopulation / MAX(1, baselinepopulation))",exact normalised name; equation comparison,True
+7,climatevisitperpersonmonth,aux,0.02,,climatevisitperpersonmonth,0.02,exact normalised name; equation comparison,True
+7,climateextraattendances,aux,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,,climateextraattendances,TotalPopulation * climatevisitperpersonmonth * climatehealthpressure,exact normalised name; equation comparison,True
+7,homedeliverycomplicationrate,aux,0.10,,homedeliverycomplicationrate,0.10,exact normalised name; equation comparison,True
+7,maternalcomplicationattendances,aux,homedeliveryflow * dayspermonth * homedeliverycomplicationrate * (1 + climatehealthpressure),,maternalcomplicationattendances,homedeliveryflow * dayspermonth * homedeliverycomplicationrate * (1 + climatehealthpressure),exact normalised name; equation comparison,True
+7,serviceaccessindex,aux,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_1
++ 0.3*willingnesstotravel
++ 0.2*healthfacilityoperationsinput))",,serviceaccessindex,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_1
++ 0.3*willingnesstotravel
++ 0.2*healthfacilityoperationsinput))",exact normalised name; equation comparison,True
+7,initialscheduledmchattendance,aux,100,,initialscheduledmchattendance,100,exact normalised name; equation comparison,True
+7,delayedscheduledmchattendance,aux,"DELAY(scheduledmchattendance, dayspermonth, initialscheduledmchattendance)",,delayedscheduledmchattendance,"DELAY(scheduledmchattendance, dayspermonth, initialscheduledmchattendance)",exact normalised name; equation comparison,True
+7,Input,aux,scheduledmchattendance,,Input,scheduledmchattendance,exact normalised name; equation comparison,True
+7,Delay time,aux,dayspermonth,,Delay time,dayspermonth,exact normalised name; equation comparison,True
+7,Initial value,aux,initialscheduledmchattendance,,Initial value,initialscheduledmchattendance,exact normalised name; equation comparison,True
+7,delayedmaternalcomplicationattendances,aux,"DELAY(maternalcomplicationattendances, 2*dayspermonth, 0)",,delayedmaternalcomplicationattendances,"DELAY(maternalcomplicationattendances, 2*dayspermonth, 0)",exact normalised name; equation comparison,True
+7,mchservicedemandfrompopulation,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,mchservicedemandfrompopulation,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",exact normalised name; equation comparison,True
+7,monthlycomplicationreturnvisits,aux,0,,monthlycomplicationreturnvisits,0,exact normalised name; equation comparison,True
+7,anc3continuationratemonthly,aux,0.08,1/Month,anc3continuationratemonthly,0.08,exact normalised name; equation comparison,True
+7,pregnantwomeninput 1,aux,NumberOfNewlyPregnantWomen/dayspermonth,People/Days,,,not present by exact normalised name,False
+7,timelinessofcareseeking 1,aux,0.60,dmnl,,,not present by exact normalised name,False
+7,willingnesstotravel 1,aux,0.65,dmnl,,,not present by exact normalised name,False
+7,healthfacilityoperationsinput 1,aux,"MIN(1, MAX(0, 0.30*infrastructureavai_labilityaccessindex + 0.25*effectivecommodityavailabilityindex + 0.20*effectivehealthworkerproductivity + 0.15*(1-waitingtimesatfacility) + 0.10*earlywarningservicesupport))",dmnl,,,not present by exact normalised name,False
+7,perceivedimportanceofanctohouseholds 1,aux,0.75,dmnl,,,not present by exact normalised name,False
+7,attendanc1 1,flow,pregnantwomeninput_1*anc1rate_1*ancserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,continuetoanc3 1,flow,ANC1_1*anc3continuationrate_1*maternalserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,dropoutafteranc1 1,flow,ANC1_1*anc1dropoutrate_1*(1-maternalserviceuptakeindex_1),People/Month,,,not present by exact normalised name,False
+7,institutionaldeliveryflow 1,flow,ANC3_1*facilitydeliveryrate_1*maternalserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,homedeliveryflow 1,flow,ANC3_1*homedeliveryrate_1*(1-maternalserviceuptakeindex_1),People/Month,,,not present by exact normalised name,False
+7,postnatalcareflow 1,flow,InstitutionalDeliveries_1*pncrate_1*maternalserviceuptakeindex_1,People/Month,,,not present by exact normalised name,False
+7,leavewithoutpnc 1,flow,InstitutionalDeliveries_1*leavewithoutpncrate_1*(1-maternalserviceuptakeindex_1),People/Month,,,not present by exact normalised name,False
+7,completepnc 1,flow,PNC_1*pnccompletionrate_1,People/Month,,,not present by exact normalised name,False
+7,ancserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.30*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.15*willingnesstotravel_1)+(0.20*perceivedimportanceofanctohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))",dmnl,,,not present by exact normalised name,False
+7,maternalserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.50*ancserviceuptakeindex_1)+(0.50*healthfacilityoperationsinput_1)))",dmnl,,,not present by exact normalised name,False
+7,homedeliveries 1,aux,homedeliveryflow_1,people/month,,,not present by exact normalised name,False
+7,anc1rate 1,aux,1,dmnl,,,not present by exact normalised name,False
+7,anc3continuationrate 1,aux,anc3continuationratemonthly_1/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,anc1dropoutrate 1,aux,0.007/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,facilitydeliveryrate 1,aux,facilitydeliveryratemonthly_1/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,homedeliveryrate 1,aux,0.019/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,pncrate 1,aux,pncratemonthly_1/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,leavewithoutpncrate 1,aux, 0.009/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,pnccompletionrate 1,aux, 0.10/dayspermonth,1/Days,,,not present by exact normalised name,False
+7,ANC1 1,stock,1074,people,,,not present by exact normalised name,False
+7,ANC3 1,stock,2406,people,,,not present by exact normalised name,False
+7,InstitutionalDeliveries 1,stock,1627,people,,,not present by exact normalised name,False
+7,PNC 1,stock,0,people,,,not present by exact normalised name,False
+7,FullyImmunizedUnder1 1,stock,791,people,,,not present by exact normalised name,False
+7,immunizedbefore1 1,flow,vaccinationattendance_1*under1completionrate_1*viablevaccinedoses_1,People/Month,,,not present by exact normalised name,False
+7,agingoutofunder1 1,flow,FullyImmunizedUnder1_1/(under1retentiontime_1*dayspermonth),People/Month,,,not present by exact normalised name,False
+7,FullyImmunizedUnder2 1,stock,692,people,,,not present by exact normalised name,False
+7,agingoutofunder2 1,flow,FullyImmunizedUnder2_1/(under2retentiontime_1*dayspermonth),People/Month,,,not present by exact normalised name,False
+7,immunizedbefore2 1,flow,toddlercohortinput_1*under2completionrate_1*immunisationserviceuptakeindex_1*viablevaccinedoses_1,People/Month,,,not present by exact normalised name,False
+7,infantcohortinput 1,aux,Infants/dayspermonth,People/Days,,,not present by exact normalised name,False
+7,toddlercohortinput 1,aux,Toddlers/dayspermonth,People/Days,,,not present by exact normalised name,False
+7,availabilityofoutr\neachhealthservices 1,aux,0.70,dmnl,,,not present by exact normalised name,False
+7,perceivedimportanceofv\naccinationtohouseholds 1,aux,0.75,dmnl,,,not present by exact normalised name,False
+7,immunisationserviceuptakeindex 1,aux,"MIN(1,MAX(0,(0.25*abilitytoaccessfacility_2)+(0.20*timelinessofcareseeking_1)+(0.20*availabilityofoutr_eachhealthservices_1)+(0.20*perceivedimportanceofv_accinationtohouseholds_1)+(0.15*healthfacilityoperationsinput_1)))",dmnl,,,not present by exact normalised name,False
+7,vaccinationattendance 1,aux,"infantcohortinput_1*MIN(1,MAX(0,(0.55*immunisationserviceuptakeindex_1)+(0.20*MIN(1,postnatalcareflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))+(0.15*MIN(1,institutionaldeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))-(0.10*MIN(1,homedeliveryflow_1/MAX(1,institutionaldeliveryflow_1+homedeliveryflow_1)))))",People/Days,,,not present by exact normalised name,False
+7,dtp3coverage 1,aux,"MIN(1,MAX(0,immunizedbefore1_1/MAX(1,infantcohortinput_1)))",dmnl,,,not present by exact normalised name,False
+7,averagemonthlycoverage 1,aux,"MIN(1,MAX(0,(maternalserviceuptakeindex_1+ancserviceuptakeindex_1+immunisationserviceuptakeindex_1)/3))",dmnl,,,not present by exact normalised name,False
+7,totalimmunisationcoverage 1,aux,"MIN(1,MAX(0,(immunizedbefore1_1+immunizedbefore2_1)/MAX(1,infantcohortinput_1+toddlercohortinput_1)))",dmnl,,,not present by exact normalised name,False
+7,under1completionrate 1,aux,under1completionratemonthly_1,dmnl,,,not present by exact normalised name,False
+7,under2completionrate 1,aux,under2completionratemonthly_1,dmnl,,,not present by exact normalised name,False
+7,under1retentiontime 1,aux,12,Month,,,not present by exact normalised name,False
+7,under2retentiontime 1,aux,12,Month,,,not present by exact normalised name,False
+7,viablevaccinedoses 1,aux,"MIN(1, MAX(0, vaccineviabilityindex))",dmnl,,,not present by exact normalised name,False
+7,healthfacilityoperationalreadiness 1,aux,0,dmnl,,,not present by exact normalised name,False
+7,abilitytoaccessfacility 2,aux," MIN(1, MAX(0, abilitytoaccessfacility))",dmnl,,,not present by exact normalised name,False
+7,facilitydeliveryratemonthly 1,aux,0.06,1/Month,,,not present by exact normalised name,False
+7,pncratemonthly 1,aux,0.08,1/Month,,,not present by exact normalised name,False
+7,under1completionratemonthly 1,aux,0.60,dmnl,,,not present by exact normalised name,False
+7,under2completionratemonthly 1,aux,0.50,dmnl,,,not present by exact normalised name,False
+7,monthlyANC1attendance 1,aux,attendanc1_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyfacilitydeliveries 1,aux,institutionaldeliveryflow_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyPNCattendance 1,aux,postnatalcareflow_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyunder1immunised 1,aux,immunizedbefore1_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,monthlyunder2immunised 1,aux,immunizedbefore2_1*dayspermonth,People/Month,,,not present by exact normalised name,False
+7,mchservicecontinuitylevel 1,aux,"MIN(1, MAX(0, (healthfacilityoperationsinput_1 + ancserviceuptakeindex_1 + maternalserviceuptakeindex_1 + immunisationserviceuptakeindex_1)/4))",dmnl,,,not present by exact normalised name,False
+7,mchservicedisruptionlevel 1,aux,"MIN(1, MAX(0, 1-mchservicecontinuitylevel_1))",dmnl,,,not present by exact normalised name,False
+7,smoothedclimatehazardpressure 1,aux,"SMTH1(climatehazardpressure, 30)",dmnl,,,not present by exact normalised name,False
+7,normalperformancelevel 1,aux,1,dmnl,,,not present by exact normalised name,False
+7,acceptableperformancelevel 1,aux,0.7,dmnl,,,not present by exact normalised name,False
+7,lowperformancelevel 1,aux,0.4,dmnl,,,not present by exact normalised name,False
+7,mchservicecontinuitypercent 1,aux,100* mchservicecontinuitylevel_1,Percent,,,not present by exact normalised name,False
+7,mchservicedisruptionpercent 1,aux,100*mchservicedisruptionlevel_1,Percent,,,not present by exact normalised name,False
+7,baselineallcauseattendance 1,aux,800,,,,not present by exact normalised name,False
+7,monthlyvaccinationattendance 1,aux,vaccinationattendance_1 * dayspermonth,,,,not present by exact normalised name,False
+7,scheduledmchattendance 1,aux,"monthlyANC1attendance_1
++ monthlyfacilitydeliveries_1
++ monthlyPNCattendance_1
++ monthlyvaccinationattendance_1",,,,not present by exact normalised name,False
+7,climatehealthpressure 1,aux,"MIN(1, MAX(0, MAX(heatwavestressindex, floodingstressindex)))",,,,not present by exact normalised name,False
+7,backgroundattendance 1,aux,"baselineallcauseattendance_1 * (TotalPopulation / MAX(1, baselinepopulation))",,,,not present by exact normalised name,False
+7,climatevisitperpersonmonth 1,aux,0.02,,,,not present by exact normalised name,False
+7,climateextraattendances 1,aux,TotalPopulation * climatevisitperpersonmonth_1 * climatehealthpressure_1,,,,not present by exact normalised name,False
+7,homedeliverycomplicationrate 1,aux,0.10,,,,not present by exact normalised name,False
+7,maternalcomplicationattendances 1,aux,homedeliveryflow_1 * dayspermonth * homedeliverycomplicationrate_1 * (1 + climatehealthpressure_1),,,,not present by exact normalised name,False
+7,serviceaccessindex 1,aux,"MIN(1, MAX(0.2,
+0.5*abilitytoaccessfacility_2
++ 0.3*willingnesstotravel_1
++ 0.2*healthfacilityoperationsinput_1))",,,,not present by exact normalised name,False
+7,delayedscheduledmchattendance 1,aux,"DELAY(scheduledmchattendance_1, dayspermonth, initialscheduledmchattendance)",,,,not present by exact normalised name,False
+7,Input 1,aux,scheduledmchattendance_1,,,,not present by exact normalised name,False
+7,Delay time 1,aux,dayspermonth,,,,not present by exact normalised name,False
+7,Initial value 1,aux,initialscheduledmchattendance,,,,not present by exact normalised name,False
+7,delayedmaternalcomplicationattendances 1,aux,"DELAY(maternalcomplicationattendances_1, 2*dayspermonth, 0)",,,,not present by exact normalised name,False
+7,mchservicedemandfrompopulation 1,aux,"MAX(0,
+NumberOfNewlyPregnantWomen
++ Infants*0.10
++ Toddlers*0.02)",Visits/Months,,,not present by exact normalised name,False
+7,monthlycomplicationreturnvisits 1,aux,0,,,,not present by exact normalised name,False
+7,anc3continuationratemonthly 1,aux,0.08,1/Month,,,not present by exact normalised name,False

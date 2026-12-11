@@ -1,0 +1,15 @@
+check,status,detail
+39 variables and original model hash,PASS,a34f2b4b0a7e4a896435167de4a4690978663fb4e95e9f5f377d7900b425737d
+original model time-unit consistency,REVIEW,See equation review; diagnostic is not an exact STELLA replay
+12 unique district-tracer records,PASS,12
+tracer gross demand arithmetic,PASS,
+"31,410 aligned daily records",PASS,31410
+upstream percentages bounded,PASS,
+unique master records,PASS,40
+daily alternative stock conservation Senanga,PASS,1.1641532182693481e-10
+daily alternative stock conservation Sinazongwe,PASS,2.3283064365386963e-10
+diagnostic percentage bounds,PASS,
+empirical stock and procurement calibration,REVIEW,"Need item-level LMIS stock, issues, receipts, losses, lead times, facility denominators; Penta2 missing"
+future climate forcing,REVIEW,Not linked
+STELLA execution verification,REVIEW,Original file unchanged; daily model is proposed alternative
+eight figures in three formats,PASS,

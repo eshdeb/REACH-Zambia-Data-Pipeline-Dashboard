@@ -1,0 +1,21 @@
+district,parameter,outcome,spearman_rho,method
+Senanga,lead_days,mean_availability_pct,-0.5937356946669717,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,lead_days,mean_service_fill_pct,-0.4924723226915267,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,coverage_days,mean_availability_pct,0.4655777924010071,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,coverage_days,mean_service_fill_pct,0.5942512310237993,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,procurement_pct,mean_availability_pct,0.6579802300297551,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,procurement_pct,mean_service_fill_pct,0.5574083111947478,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,buffer_multiplier,mean_availability_pct,0.14262202449073016,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,buffer_multiplier,mean_service_fill_pct,0.21970254077218257,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,cold_loss_multiplier,mean_availability_pct,-0.03851710917830165,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Senanga,cold_loss_multiplier,mean_service_fill_pct,-0.022061206669551796,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,lead_days,mean_availability_pct,-0.5889176585030899,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,lead_days,mean_service_fill_pct,-0.4519014813125159,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,coverage_days,mean_availability_pct,0.4642402437628747,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,coverage_days,mean_service_fill_pct,0.6176973987774284,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,procurement_pct,mean_availability_pct,0.6649462119478142,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,procurement_pct,mean_service_fill_pct,0.5538231073783912,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,buffer_multiplier,mean_availability_pct,0.14209558823529408,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,buffer_multiplier,mean_service_fill_pct,0.23724600882810196,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,cold_loss_multiplier,mean_availability_pct,-0.036182478828107094,rank screening over analyst-selected uniform ranges; not Sobol or CI
+Sinazongwe,cold_loss_multiplier,mean_service_fill_pct,-0.024772302326987912,rank screening over analyst-selected uniform ranges; not Sobol or CI

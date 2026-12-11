@@ -1,0 +1,51 @@
+district,module,variable,value,unit,lower,upper,source,evidence_status,approved_for_import
+Senanga,2,SEN_power_susceptibility,25.0,%/day,12.5,50.0,M02 master: power_susceptibility_factor,Provisional scenario,False
+Senanga,2,SEN_power_delay,3.0,Days,1.5,6.0,M02 master: power_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_backup_pct,0.0,%,0.0,20.0,M02 master: backup_readiness_fraction,Provisional scenario,False
+Senanga,2,SEN_road_susceptibility,0.657077,%/day,0.0095986233525593,1.314154,M02 master: road_flood_susceptibility,Provisional scenario,False
+Senanga,2,SEN_road_delay,182.625,Days,91.3125,365.25,M02 master: road_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_water_power_pct,50.0,%,30.0,70.0,M02 master: water_power_dependency,Provisional scenario,False
+Senanga,2,SEN_water_susceptibility,0.59137,%/day,0.295685,1.18274,M02 master: water_vulnerability_factor,Provisional scenario,False
+Senanga,2,SEN_water_delay,182.625,Days,91.3125,365.25,M02 master: water_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_cold_heat_pct,40.0,%,20.0,60.0,M02 master: cold_chain_heat_sensitivity,Provisional scenario,False
+Senanga,2,SEN_cold_power_pct,60.0,%,40.0,80.0,M02 master: cold_chain_power_dependency,Provisional scenario,False
+Senanga,2,SEN_cold_susceptibility,0.4928079999999999,%/day,0.2464039999999999,0.985616,M02 master: cold_chain_disruption_factor,Provisional scenario,False
+Senanga,2,SEN_cold_delay,121.75,Days,60.875,243.5,M02 master: cold_chain_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_comms_power_pct,70.0,%,50.0,90.0,M02 master: communications_power_dependency,Provisional scenario,False
+Senanga,2,SEN_comms_susceptibility,0.328539,%/day,0.1642695,0.657078,M02 master: communications_disruption_factor,Provisional scenario,False
+Senanga,2,SEN_comms_delay,121.75,Days,60.875,243.5,M02 master: communications_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_facility_susceptibility,0.394246,%/day,0.197123,0.788492,M02 master: facility_damage_susceptibility,Provisional scenario,False
+Senanga,2,SEN_facility_delay,273.9375,Days,136.96875,547.875,M02 master: facility_restoration_delay,Provisional scenario,False
+Senanga,2,SEN_mapped_road_length,2608.536462374845,kilometres,2608.536462374845,2608.536462374845,M02 master: mapped_road_length,Reference or reviewed candidate (not approved),False
+Senanga,2,SEN_mapped_facility_count,19.0,facilities,19.0,19.0,M02 master: mapped_facility_count,Reference or reviewed candidate (not approved),False
+Senanga,2,SEN_power_initial_pct,100.0,%,80.0,100.0,M02 master: Power_Service_Availability,Provisional scenario,False
+Senanga,2,SEN_road_initial_pct,80.0,%,0.0,100.0,M02 master: Road_Bridge_Integrity,Provisional scenario,False
+Senanga,2,SEN_facility_initial_pct,100.0,%,80.0,100.0,M02 master: Health_Facility_Structural_Integrity,Provisional scenario,False
+Senanga,2,SEN_water_initial_pct,100.0,%,80.0,100.0,M02 master: Clean_Water_Availability,Provisional scenario,False
+Senanga,2,SEN_cold_initial_pct,100.0,%,80.0,100.0,M02 master: Cold_Chain_Integrity,Provisional scenario,False
+Senanga,2,SEN_comms_initial_pct,100.0,%,80.0,100.0,M02 master: Communications_Integrity,Provisional scenario,False
+Sinazongwe,2,SIN_power_susceptibility,25.0,%/day,12.5,50.0,M02 master: power_susceptibility_factor,Provisional scenario,False
+Sinazongwe,2,SIN_power_delay,3.0,Days,1.5,6.0,M02 master: power_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_backup_pct,0.0,%,0.0,20.0,M02 master: backup_readiness_fraction,Provisional scenario,False
+Sinazongwe,2,SIN_road_susceptibility,0.657077,%/day,0.0018803166394509,1.314154,M02 master: road_flood_susceptibility,Provisional scenario,False
+Sinazongwe,2,SIN_road_delay,182.625,Days,91.3125,365.25,M02 master: road_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_water_power_pct,50.0,%,30.0,70.0,M02 master: water_power_dependency,Provisional scenario,False
+Sinazongwe,2,SIN_water_susceptibility,0.59137,%/day,0.295685,1.18274,M02 master: water_vulnerability_factor,Provisional scenario,False
+Sinazongwe,2,SIN_water_delay,182.625,Days,91.3125,365.25,M02 master: water_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_cold_heat_pct,40.0,%,20.0,60.0,M02 master: cold_chain_heat_sensitivity,Provisional scenario,False
+Sinazongwe,2,SIN_cold_power_pct,60.0,%,40.0,80.0,M02 master: cold_chain_power_dependency,Provisional scenario,False
+Sinazongwe,2,SIN_cold_susceptibility,0.4928079999999999,%/day,0.2464039999999999,0.985616,M02 master: cold_chain_disruption_factor,Provisional scenario,False
+Sinazongwe,2,SIN_cold_delay,121.75,Days,60.875,243.5,M02 master: cold_chain_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_comms_power_pct,70.0,%,50.0,90.0,M02 master: communications_power_dependency,Provisional scenario,False
+Sinazongwe,2,SIN_comms_susceptibility,0.328539,%/day,0.1642695,0.657078,M02 master: communications_disruption_factor,Provisional scenario,False
+Sinazongwe,2,SIN_comms_delay,121.75,Days,60.875,243.5,M02 master: communications_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_facility_susceptibility,0.394246,%/day,0.197123,0.788492,M02 master: facility_damage_susceptibility,Provisional scenario,False
+Sinazongwe,2,SIN_facility_delay,273.9375,Days,136.96875,547.875,M02 master: facility_restoration_delay,Provisional scenario,False
+Sinazongwe,2,SIN_mapped_road_length,1276.6611403960303,kilometres,1276.6611403960303,1276.6611403960303,M02 master: mapped_road_length,Reference or reviewed candidate (not approved),False
+Sinazongwe,2,SIN_mapped_facility_count,40.0,facilities,40.0,40.0,M02 master: mapped_facility_count,Reference or reviewed candidate (not approved),False
+Sinazongwe,2,SIN_power_initial_pct,100.0,%,80.0,100.0,M02 master: Power_Service_Availability,Provisional scenario,False
+Sinazongwe,2,SIN_road_initial_pct,80.0,%,0.0,100.0,M02 master: Road_Bridge_Integrity,Provisional scenario,False
+Sinazongwe,2,SIN_facility_initial_pct,100.0,%,80.0,100.0,M02 master: Health_Facility_Structural_Integrity,Provisional scenario,False
+Sinazongwe,2,SIN_water_initial_pct,100.0,%,80.0,100.0,M02 master: Clean_Water_Availability,Provisional scenario,False
+Sinazongwe,2,SIN_cold_initial_pct,100.0,%,80.0,100.0,M02 master: Cold_Chain_Integrity,Provisional scenario,False
+Sinazongwe,2,SIN_comms_initial_pct,100.0,%,80.0,100.0,M02 master: Communications_Integrity,Provisional scenario,False

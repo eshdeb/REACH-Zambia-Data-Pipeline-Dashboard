@@ -1,0 +1,22 @@
+check,status,detail
+embedded input checksums,PASS,36
+HMIS unique district month indicator,PASS,2160
+population unique district scenario year,PASS,480
+upstream daily coverage,PASS,31410
+DHS coverage bounds,PASS,196
+delivery categories conserve birth reference,PASS,312
+event IDs unique and dates valid,PASS,732
+catalogue categories expected,PASS,"<StringArray>
+['HEAT', 'HEAVY_RAIN', 'EXTREME_RAIN']
+Length: 3, dtype: str"
+all events classified,PASS,
+daily event windows complete and unique,PASS,31410
+both districts have original daily intensity data,REVIEW,"[{'district': 'Senanga', 'status': 'daily CSV available; Time 1 mapped to 1981-01-01 (assumption)', 'source': 'embedded original Senanga daily CSV', 'sha256': '6c57ea06dd72b2d7e09c6385c016d66ad16ec3d420aacd059ca42fad4266576e'}, {'district': 'Sinazongwe', 'status': 'daily M01 intensities missing; catalogue-only flags used in comparative analysis', 'source': 'missing; catalogue-only exposure', 'sha256': ''}]"
+physical flood events confirmed,REVIEW,Rainfall proxy only; not observed inundation
+monthly union day counts within calendar month,PASS,1032
+held-out observations restricted to 2022–2023,PASS,432
+no automatic imports approved,PASS,5183
+future SSP event forcing linked,REVIEW,Future daily event data/catalogues not supplied; M06 scenario demographics preserved but no future hazard simulations
+original STELLA execution and calibrated model,REVIEW,Original unchanged; monthly regression and survey scenarios are not STELLA execution or causal impact
+full immunisation and facility-level data,REVIEW,"Need joint child vaccination histories, actual facility HMIS and M05 workforce; no automatic substitution"
+event day time alignment confirmed by user,REVIEW,Senanga Time=1 assumed 1981-01-01; catalogue dates explicit; no daily Sinazongwe original unless optional file provided

@@ -1,0 +1,37 @@
+district,variable,value,unit,source,status,approved_for_import
+Senanga,home_delivery_pct,16.938832923895667,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,named_facility_delivery_pct,80.67183540539767,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,other_or_unclassified_delivery_pct,2.389331670706679,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,ANC1plus_pct,99.65583173149632,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,ANC3plus_pct,94.67230403333447,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,ANC4plus_pct,83.82377476765677,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,ANC8plus_pct,1.984713549037135,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,BCG_reported_pct,93.12308374025825,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,DPT_Penta3_reported_pct,86.30866276515782,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,Measles1_reported_pct,87.2735579685979,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Senanga,full_immunisation_under1_pct,,review,,unresolved; no substitution,False
+Senanga,full_immunisation_under2_pct,,review,,unresolved; no substitution,False
+Senanga,initial_ANC_due_cohort,,review,,unresolved; no substitution,False
+Senanga,initial_PNC_due_cohort,,review,,unresolved; no substitution,False
+Senanga,home_delivery_complication_probability,,review,,unresolved; no substitution,False
+Senanga,facility_staff_capacity,,review,,unresolved; no substitution,False
+Senanga,facility_HMIS_attendance,,review,,unresolved; no substitution,False
+Senanga,climate_visit_incidence,,review,,unresolved; no substitution,False
+Sinazongwe,home_delivery_pct,6.926431991551535,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,named_facility_delivery_pct,91.99490449080389,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,other_or_unclassified_delivery_pct,1.0786635176445882,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,ANC1plus_pct,97.32708998816102,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,ANC3plus_pct,94.8271239164703,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,ANC4plus_pct,82.48646484541649,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,ANC8plus_pct,7.372618963827711,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,BCG_reported_pct,94.26941361709189,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,DPT_Penta3_reported_pct,91.90289043695343,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,Measles1_reported_pct,92.16853686433979,%,DHS 2024 extracted provincial distribution,proposed new coverage input; not exact existing STELLA rate,False
+Sinazongwe,full_immunisation_under1_pct,,review,,unresolved; no substitution,False
+Sinazongwe,full_immunisation_under2_pct,,review,,unresolved; no substitution,False
+Sinazongwe,initial_ANC_due_cohort,,review,,unresolved; no substitution,False
+Sinazongwe,initial_PNC_due_cohort,,review,,unresolved; no substitution,False
+Sinazongwe,home_delivery_complication_probability,,review,,unresolved; no substitution,False
+Sinazongwe,facility_staff_capacity,,review,,unresolved; no substitution,False
+Sinazongwe,facility_HMIS_attendance,,review,,unresolved; no substitution,False
+Sinazongwe,climate_visit_incidence,,review,,unresolved; no substitution,False

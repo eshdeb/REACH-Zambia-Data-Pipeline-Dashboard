@@ -1,0 +1,19 @@
+district,indicator,train_n,test_n,baseline_MAE,event_MAE,baseline_RMSE,event_RMSE,event_improves_MAE,train_heat_event_months,train_rain_event_months,status
+Senanga,anc1,84,24,111.6777196528465,101.89570197632294,120.71097258552186,114.35134184163574,True,14,27,associative held-out evaluation; not causal calibration
+Senanga,anc4,84,24,165.34854838460686,142.6962656165456,181.76347235761958,157.63915565935636,True,14,27,associative held-out evaluation; not causal calibration
+Senanga,bcg,84,24,70.85430333574361,71.91625087091505,88.2769200960098,90.51135150223915,False,14,27,associative held-out evaluation; not causal calibration
+Senanga,idelv,84,24,85.94763603234556,74.67799604631706,90.68225133804785,80.45651391884883,True,14,27,associative held-out evaluation; not causal calibration
+Senanga,measles1,84,24,85.26742501985565,90.04065368848978,113.22057844643054,116.87613194330831,False,14,27,associative held-out evaluation; not causal calibration
+Senanga,opd_total,60,24,3713.4741590778754,4085.53740240685,4643.012773686531,5280.999589908092,False,12,19,associative held-out evaluation; not causal calibration
+Senanga,penta1,84,24,97.70814738155663,102.30350112916153,121.45376318163373,122.66400591248974,False,14,27,associative held-out evaluation; not causal calibration
+Senanga,penta3,84,24,74.48465394394309,74.0422677374148,96.0695537674935,90.4035817977435,True,14,27,associative held-out evaluation; not causal calibration
+Senanga,pnc48h,84,24,36.61107270215995,33.98761245180072,46.88303052469754,43.02728064075791,True,14,27,associative held-out evaluation; not causal calibration
+Sinazongwe,anc1,96,24,144.1675554356369,141.60822009045935,158.40208037507003,159.68815326384492,True,11,19,associative held-out evaluation; not causal calibration
+Sinazongwe,anc4,96,24,284.38236783221635,282.7821412889013,341.573478750659,338.92452422351306,True,11,19,associative held-out evaluation; not causal calibration
+Sinazongwe,bcg,96,24,232.45827102145424,223.97231246222114,243.6161298275822,240.22109069816156,True,11,19,associative held-out evaluation; not causal calibration
+Sinazongwe,idelv,96,24,155.19536216173188,153.82943555736583,158.29240258052997,158.99240238156534,True,11,19,associative held-out evaluation; not causal calibration
+Sinazongwe,measles1,96,24,131.51693143832605,135.15501492974124,153.92883640432876,157.65089162843816,False,11,19,associative held-out evaluation; not causal calibration
+Sinazongwe,opd_total,72,24,2361.227302009099,2602.6765646568083,2897.143390157445,3017.0993307412623,False,10,14,associative held-out evaluation; not causal calibration
+Sinazongwe,penta1,96,24,145.2863984656402,149.18542725878504,164.00529946193348,169.54716425938878,False,11,19,associative held-out evaluation; not causal calibration
+Sinazongwe,penta3,96,24,133.87674322173308,133.89067585305364,145.88464269415346,145.19965971656907,False,11,19,associative held-out evaluation; not causal calibration
+Sinazongwe,pnc48h,96,24,38.45063645929876,39.62760114369499,44.31574872243201,46.718893254434946,False,11,19,associative held-out evaluation; not causal calibration
